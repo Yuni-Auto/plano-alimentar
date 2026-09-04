@@ -4356,6 +4356,7 @@ pullFromGitHub(false);
 var NOTIF_KEY = 'notificacoes_v1';
 var NOTIF_FIRED_KEY = 'notificacoes_disparadas_v1';
 var notifTickTimer = null;
+var notifLastCheckMs = 0;
 
 function defaultAlimentacaoHorarios() {
   var sugestoes = {
@@ -4445,13 +4446,23 @@ function fireNotif(tag, title, body) {
   try { new Notification(title, { body: body, tag: tag }); } catch (e) {}
 }
 
-/* Roda a cada minuto enquanto os lembretes estiverem ativos */
+function notifHorarioDue(horario, now, lastCheckMs) {
+  var parts = horario.split(':');
+  var scheduled = new Date(now);
+  scheduled.setHours(Number(parts[0]), Number(parts[1]), 0, 0);
+  return scheduled.getTime() > lastCheckMs && scheduled.getTime() <= now.getTime();
+}
+
+/* Roda com frequência suficiente para não perder um horário exato. */
 function notifTick() {
   updateNotifStatusUI();
   var settings = getNotifSettings();
   if (!settings.enabled || Notification.permission !== 'granted') return;
 
   var now = new Date();
+  var lastCheckMs = notifLastCheckMs || now.getTime();
+  if (new Date(lastCheckMs).toDateString() !== now.toDateString()) lastCheckMs = now.getTime();
+  notifLastCheckMs = now.getTime();
   var hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
   var today = todayStr();
   var fired = getNotifFired();
@@ -4477,7 +4488,7 @@ function notifTick() {
   if (settings.suplementos.enabled) {
     (settings.suplementos.horarios || []).forEach(function(h) {
       var key = 'supl-' + h;
-      if (hhmm === h && !fired[key]) {
+      if (notifHorarioDue(h, now, lastCheckMs) && !fired[key]) {
         var totals = getSuplDoseTotals(today);
         if (totals.total > 0 && totals.done < totals.total) {
           fireNotif(key, '💊 Hora dos suplementos', (totals.total - totals.done) + ' dose(s) pendente(s) hoje.');
@@ -4493,7 +4504,7 @@ function notifTick() {
     (settings.alimentacao.refeicoes || []).forEach(function(ref) {
       if (!ref.enabled || !ref.horario) return;
       var key = 'alim-' + ref.mealId;
-      if (hhmm === ref.horario && !fired[key]) {
+      if (notifHorarioDue(ref.horario, now, lastCheckMs) && !fired[key]) {
         var jaMarcou = Object.keys(checked).some(function(id) { return id.indexOf(ref.mealId + '-') === 0; });
         if (!jaMarcou) {
           fireNotif(key, ref.icon + ' ' + ref.label, 'Não esqueça de registrar sua refeição no plano.');
@@ -4510,8 +4521,9 @@ function setupNotifTimer() {
   clearInterval(notifTickTimer);
   var settings = getNotifSettings();
   if (settings.enabled && 'Notification' in window && Notification.permission === 'granted') {
+    if (!notifLastCheckMs) notifLastCheckMs = Date.now();
     notifTick();
-    notifTickTimer = setInterval(notifTick, 60000);
+    notifTickTimer = setInterval(notifTick, 10000);
   }
 }
 
