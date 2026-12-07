@@ -473,6 +473,9 @@
     "2026-11-02": {
       "alim_1": true,
       "oracao_1": true
+    },
+    "2026-12-07": {
+      "oracao_0": true
     }
   },
   "suplementos": {
@@ -1465,5 +1468,5 @@
   "pesoMeta": 65,
   "treinoLog": {},
   "evolucao": {},
-  "_updatedAt": "2026-12-07T18:41:00.822Z"
+  "_updatedAt": "2026-12-07T21:51:03.758Z"
 }
