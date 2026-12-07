@@ -1338,6 +1338,20 @@
           "icon": "🥤",
           "ml": 300,
           "effective": 255
+        },
+        {
+          "id": "agua-1796680368505",
+          "name": "Refrigerante",
+          "icon": "🥤",
+          "ml": 300,
+          "effective": 255
+        },
+        {
+          "id": "agua-1796680372326",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 300,
+          "effective": 300
         }
       ]
     }
@@ -1346,7 +1360,7 @@
   "aguaHist": [
     {
       "date": "07/12/2026",
-      "ml": 855,
+      "ml": 1410,
       "meta": 2500
     },
     {
@@ -1473,5 +1487,5 @@
   "pesoMeta": 65,
   "treinoLog": {},
   "evolucao": {},
-  "_updatedAt": "2026-12-07T21:51:21.460Z"
+  "_updatedAt": "2026-12-07T21:52:54.831Z"
 }
