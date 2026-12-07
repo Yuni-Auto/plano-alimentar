@@ -1,13 +1,14 @@
 {
   "checked": {
     "alm-1": 215,
-    "alm-2": 105
+    "alm-2": 105,
+    "alm-4": 65
   },
   "checkedDate": "2026-12-7",
   "hist": [
     {
       "date": "07/12/2026",
-      "kcal": 320
+      "kcal": 385
     },
     {
       "date": "29/10/2026",
@@ -1464,5 +1465,5 @@
   "pesoMeta": 65,
   "treinoLog": {},
   "evolucao": {},
-  "_updatedAt": "2026-12-07T18:40:44.572Z"
+  "_updatedAt": "2026-12-07T18:41:00.822Z"
 }
