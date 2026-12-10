@@ -1,15 +1,6 @@
 {
-  "checked": {
-    "alm-1": 215,
-    "alm-2": 105,
-    "alm-4": 65,
-    "alm-3": 85,
-    "lt-2": 200,
-    "jan-1": 215,
-    "jan-2": 65,
-    "jan-3": 70
-  },
-  "checkedDate": "2026-12-7",
+  "checked": {},
+  "checkedDate": "2026-12-10",
   "hist": [
     {
       "date": "07/12/2026",
@@ -605,6 +596,11 @@
       "creatina": [
         0
       ]
+    },
+    "10/12/2026": {
+      "creatina": [
+        0
+      ]
     }
   },
   "suplItens": [
@@ -640,6 +636,11 @@
     }
   ],
   "suplHist": [
+    {
+      "date": "10/12/2026",
+      "done": 1,
+      "total": 4
+    },
     {
       "date": "19/10/2026",
       "done": 1,
@@ -1353,11 +1354,39 @@
           "ml": 300,
           "effective": 300
         }
+      ],
+      "3": [
+        {
+          "id": "agua-1796928337538",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 900,
+          "effective": 900
+        },
+        {
+          "id": "agua-1796928340551",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 250,
+          "effective": 213
+        },
+        {
+          "id": "agua-1796928343066",
+          "name": "Refrigerante",
+          "icon": "🥤",
+          "ml": 250,
+          "effective": 213
+        }
       ]
     }
   },
   "aguaMeta": 2500,
   "aguaHist": [
+    {
+      "date": "10/12/2026",
+      "ml": 1326,
+      "meta": 2500
+    },
     {
       "date": "07/12/2026",
       "ml": 1410,
@@ -1485,7 +1514,5 @@
     }
   ],
   "pesoMeta": 65,
-  "treinoLog": {},
-  "evolucao": {},
-  "_updatedAt": "2026-12-07T21:52:54.831Z"
+  "_updatedAt": "2026-12-10T18:45:45.571Z"
 }
