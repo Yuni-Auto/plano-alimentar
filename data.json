@@ -471,7 +471,8 @@
       "oracao_1": true
     },
     "2026-12-07": {
-      "oracao_0": true
+      "oracao_0": true,
+      "agua_5": true
     }
   },
   "suplementos": {
@@ -1536,5 +1537,5 @@
   "evolucao": {},
   "meusAlimentos": [],
   "extrasRaw": {},
-  "_updatedAt": "2026-12-13T15:32:08.353Z"
+  "_updatedAt": "2026-12-13T15:32:36.841Z"
 }
