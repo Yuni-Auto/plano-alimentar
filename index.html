@@ -406,6 +406,25 @@ header p { font-size: 14px; color: var(--muted); }
 }
 .divider-line { width: 100%; height: 1px; background: var(--border); margin: 10px 0; }
 
+/* Registro rápido */
+.qr-btn {
+  margin-left: auto; text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600;
+  border: 1px solid #5C6E3F; color: #5C6E3F; background: transparent; border-radius: 99px;
+  padding: 3px 12px; cursor: pointer; font-family: inherit;
+}
+.option-label:has(.qr-btn) { display: flex; align-items: center; gap: 8px; }
+.qr-btn.done { background: #5C6E3F; color: #fff; }
+.qr-top { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.qr-top .qr-btn { margin: 0; }
+.qr-status { font-size: 12px; font-weight: 600; color: #5C6E3F; white-space: nowrap; }
+.qr-fab {
+  position: fixed; right: 18px; bottom: 22px; z-index: 900;
+  width: 56px; height: 56px; border-radius: 50%; border: none;
+  background: #5C6E3F; color: #fff; font-size: 28px; line-height: 1;
+  box-shadow: 0 6px 18px rgba(30,28,24,0.28); cursor: pointer;
+}
+.qr-fab:active { transform: scale(0.94); }
+
 /* Checkable items */
 .item {
   display: flex;
@@ -1172,6 +1191,114 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
   .suplem-grid { grid-template-columns: 1fr; }
   .macro-grid { grid-template-columns: repeat(3, 1fr); }
 }
+/* ── Modal fora da dieta ── */
+.fd-modal { max-width: 520px; }
+.fd-meals { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin: 10px 0 12px; scrollbar-width: none; }
+.fd-chip { flex-shrink: 0; border: 1px solid var(--border); background: var(--bg); border-radius: 20px; padding: 6px 11px; font-family: 'DM Sans', sans-serif; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+.fd-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.fd-input { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; font-family: 'DM Sans', sans-serif; font-size: 15px; background: var(--bg); color: var(--text); box-sizing: border-box; }
+.fd-input:focus { outline: none; border-color: var(--accent); }
+.fd-row { display: flex; gap: 8px; margin-top: 8px; }
+.fd-kcal-in { max-width: 140px; }
+.fd-lista { margin-top: 8px; max-height: 50vh; overflow-y: auto; }
+.fd-sec { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 12px 0 4px; }
+.fd-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; cursor: pointer; }
+.fd-item:hover { background: var(--bg); }
+.fd-item-nome { font-size: 14px; color: var(--text); }
+.fd-item-por { font-size: 12px; color: var(--muted); }
+.fd-item-kcal { font-size: 13px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.fd-manual { border: 1px dashed var(--border); margin-top: 10px; font-size: 13px; color: var(--muted); justify-content: flex-start; }
+.fd-vazio, .fd-off-status { font-size: 12.5px; color: var(--muted); padding: 10px 4px; }
+.fd-sel-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.fd-voltar { border: none; background: none; color: var(--accent); font-family: 'DM Sans', sans-serif; font-size: 13px; cursor: pointer; padding: 0; }
+.fd-sel-cat { font-size: 11.5px; color: var(--muted); }
+.fd-sel-nome { font-family: 'Lora', serif; font-size: 17px; font-weight: 600; }
+.fd-qtd-wrap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 14px 0 10px; }
+.fd-stepper { display: flex; align-items: center; gap: 6px; }
+.fd-stepper button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); font-size: 18px; cursor: pointer; color: var(--text); }
+.fd-stepper input { width: 64px; text-align: center; border: 1px solid var(--border); border-radius: 8px; padding: 7px 4px; font-size: 15px; font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); }
+.fd-stepper span { font-size: 12px; color: var(--muted); }
+.fd-total-wrap { background: var(--accent-light); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+.fd-total-wrap b { font-size: 18px; }
+.fd-pct { font-size: 12px; color: var(--muted); margin-left: 6px; }
+.fd-check { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); margin-top: 10px; }
+.fd-footer { display: flex; gap: 8px; margin-top: 14px; }
+.fd-footer .sync-btn { flex: 1; }
+.fd-footer .sync-btn:disabled { opacity: .5; cursor: not-allowed; }
+.fd-open-btn { border: 1px dashed var(--accent2); background: var(--accent2-light); color: var(--accent2); border-radius: 10px; padding: 8px 12px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 10px; }
+.fd-fora-hoje { font-size: 12px; color: var(--accent2); margin-top: 6px; text-align: center; }
+.extra-item .fd-tag { font-size: 10.5px; color: var(--accent2); margin-left: 4px; }
+/* ── Mini metas ── */
+.minimetas-list { display: flex; flex-direction: column; gap: 4px; }
+.minimeta { display: flex; align-items: baseline; gap: 10px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; background: var(--card); }
+.minimeta .mm-st { width: 18px; text-align: center; }
+.minimeta .mm-kg { font-weight: 600; min-width: 62px; }
+.minimeta .mm-d { color: var(--muted); font-size: 12px; }
+.minimeta.ok { background: var(--accent-light); border-color: var(--accent); }
+.minimeta.prox { border-color: var(--accent2); background: var(--accent2-light); }
+.minimeta.atraso .mm-d { color: var(--accent2); }
+/* ── Agenda (Dia/Semana/Mês) ── */
+.cal-card { padding: 0 !important; overflow: hidden; }
+.cal-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.cal-left, .cal-right { display: flex; align-items: center; gap: 10px; }
+.cal-title { font-family: 'Lora', serif; font-weight: 600; font-size: 16px; }
+.cal-seg { display: flex; gap: 2px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
+.cal-seg button { border: none; background: transparent; padding: 6px 12px; border-radius: 7px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--muted); cursor: pointer; }
+.cal-seg button.active { background: var(--card); color: var(--accent); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.cal-btn { border: 1px solid var(--border); background: var(--card); border-radius: 8px; padding: 6px 11px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text); cursor: pointer; }
+.cal-btn:hover { border-color: var(--accent); }
+#cal-range { font-size: 13px; color: var(--muted); min-width: 120px; text-align: center; }
+.cal-gbar { padding: 8px 18px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--border); background: var(--bg); }
+.cal-gbar a { color: var(--accent); }
+.cal-gerr { color: #C0392B; }
+.cal-gdot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--border); margin-right: 6px; vertical-align: middle; }
+.cal-gdot.ok { background: #7BB661; } .cal-gdot.warn { background: #E0A030; }
+#cal-body { padding: 18px; }
+.cal-day-head { text-align: center; margin-bottom: 16px; }
+.cal-day-name { font-family: 'Lora', serif; font-size: 18px; font-weight: 600; }
+.cal-hoje-pill { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-light); border-radius: 20px; padding: 2px 10px; margin-left: 6px; vertical-align: middle; }
+.cal-day-date { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.cal-day-list { max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+.cal-ev { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 11px 14px; background: var(--card); }
+.cal-ev.compacto { padding: 7px 14px; background: var(--bg); }
+.cal-ev { position: relative; }
+.cal-ev.passou { opacity: .5; }
+.cal-ev.agora { box-shadow: 0 0 0 2px var(--accent); }
+.cal-agora { position: absolute; top: -8px; right: 12px; background: var(--accent); color: #fff; font-size: 10.5px; font-weight: 600; border-radius: 10px; padding: 1px 8px; }
+.cal-ev-title { font-weight: 600; font-size: 14px; color: var(--text); }
+.cal-ev.compacto .cal-ev-title { font-weight: 500; font-size: 13px; }
+.cal-ev-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-top: 4px; }
+.cal-chip { font-size: 12px; color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; }
+.cal-ev-sub { font-size: 12px; color: var(--muted); }
+.cal-ev-tag { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.cal-allday { font-size: 12.5px; border: 1px solid; border-radius: 8px; padding: 5px 10px; background: var(--card); }
+.cal-allday span { color: var(--muted); }
+.cal-hint { border: 1px dashed var(--border); border-radius: 12px; padding: 10px 14px; font-size: 13px; color: var(--muted); background: var(--bg); }
+.cal-hint b { color: var(--text); font-weight: 600; }
+.cal-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal-wk-col { border: 1px solid var(--border); border-radius: 10px; padding: 6px; min-height: 120px; cursor: pointer; background: var(--card); }
+.cal-wk-col.hoje { border-color: var(--accent); background: var(--accent-light); }
+.cal-wk-head { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.cal-wk-head b { color: var(--text); font-size: 14px; }
+.cal-wk-ev { font-size: 11px; border-left: 3px solid var(--accent); padding: 2px 5px; margin-bottom: 4px; background: var(--bg); border-radius: 4px; line-height: 1.3; overflow: hidden; }
+.cal-wk-ev span { color: var(--muted); }
+.cal-wk-hint { font-size: 10.5px; color: var(--muted); }
+.cal-month { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-m-dow { font-size: 11px; color: var(--muted); text-align: center; padding-bottom: 4px; }
+.cal-m-cell { border: 1px solid var(--border); border-radius: 8px; min-height: 74px; padding: 4px; cursor: pointer; background: var(--card); overflow: hidden; }
+.cal-m-cell.fora { opacity: .45; }
+.cal-m-cell.hoje { border-color: var(--accent); background: var(--accent-light); }
+.cal-m-num { font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+.cal-m-tag { display: inline-block; color: #fff; font-size: 10px; font-weight: 600; border-radius: 4px; padding: 0 5px; margin-bottom: 2px; }
+.cal-m-ev { display: block; font-size: 10px; border-left: 2px solid; padding-left: 4px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+@media (max-width: 640px) {
+  .cal-top { padding: 12px; } #cal-body { padding: 14px 10px; } .cal-gbar { padding: 8px 12px; }
+  .cal-right { width: 100%; justify-content: space-between; }
+  .cal-week { grid-template-columns: 1fr; }
+  .cal-wk-col { min-height: 0; }
+  .cal-m-cell { min-height: 54px; } .cal-m-ev { display: none; }
+  .cal-ev { flex-direction: column; gap: 4px; } .cal-ev-tag { align-self: flex-start; }
+}
 </style>
 </head>
 <body>
@@ -1180,6 +1307,7 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
   <header>
     <h1>Plano Alimentar</h1>
     <p>Clique nos itens para registrar o que comeu</p>
+    <p style="margin-top:4px;font-size:12px;">🎯 Meta: 71 → 65 kg · ~1.550 kcal · ~125 g de proteína/dia · protocolo Geisi Bell (out/2026) + treino Fase 2.1</p>
     <div class="header-actions">
       <button class="sync-status" id="sync-status-btn" onclick="openSyncModal()">
         <span class="sync-dot sync-syncing" id="sync-dot"></span>
@@ -1207,7 +1335,43 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
       </thead>
       <tbody id="rotina-body"></tbody>
     </table>
-    <div class="tip">💡 Marque os dias fixos da sua semana (escritório, pós, treino) — isso atualiza o indicador do dia lá em cima.</div>
+    <div class="tip">💡 Marque os dias fixos da sua semana (escritório, pós/estudo, treino) — isso atualiza o indicador do dia lá em cima.</div>
+  </div>
+
+  <!-- AGENDA -->
+  <div class="summary-card cal-card" id="agenda-section">
+    <div class="cal-top">
+      <div class="cal-left">
+        <span class="cal-title" id="cal-title">Dia</span>
+        <div class="cal-seg" id="cal-seg">
+          <button data-v="dia" onclick="calSetView('dia')">Dia</button>
+          <button data-v="semana" onclick="calSetView('semana')">Semana</button>
+          <button data-v="mes" onclick="calSetView('mes')">Mês</button>
+        </div>
+      </div>
+      <div class="cal-right">
+        <button class="cal-btn" onclick="calHoje()">Hoje</button>
+        <button class="cal-btn" onclick="calNav(-1)" aria-label="Anterior">‹</button>
+        <span id="cal-range"></span>
+        <button class="cal-btn" onclick="calNav(1)" aria-label="Próximo">›</button>
+      </div>
+    </div>
+    <div class="cal-gbar" id="cal-gbar"></div>
+    <div id="cal-body"></div>
+  </div>
+
+  <!-- TREINOS -->
+  <div class="summary-card hist-section" id="treino-section" data-hist-id="treino">
+    <div class="hist-header" onclick="toggleHistSection(this)">
+      <div class="hist-title">🏋🏾‍♀️ Treinos — Fase 2.1</div>
+      <span class="hist-chevron">▾</span>
+    </div>
+    <div class="hist-body-wrap">
+      <div class="tip" style="margin-bottom:10px;">Redução de gordura / hipertrofia · intermediário. Anote a carga que usou em cada exercício — fica salvo por data e aparece a última carga como referência.</div>
+      <div class="mrm-tabs" id="treino-tabs"></div>
+      <div id="treino-body"></div>
+      <div id="treino-hist"></div>
+    </div>
   </div>
 
   <!-- MARMITAS DA SEMANA -->
@@ -1225,80 +1389,11 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
 
     <!-- CARDÁPIO -->
     <div class="mrm-panel active" id="mrm-panel-cardapio">
-    <div class="mrm-batch-tip">🧊 <strong>Prepare tudo de uma vez</strong> — domingo à noite ou segunda em home office. Cozinhe as 3 proteínas, os carboidratos e os vegetais juntos, monte as 3 marmitas e guarde na geladeira (ou congele se for usar depois de 2 dias). Assim seg/ter/qua ficam resolvidos sem decisão de última hora.</div>
-
-    <div class="mrm-day-card">
-      <div class="mrm-day-head">
-        <span class="mrm-day-emoji">🐔</span>
-        <span class="mrm-day-name">Segunda-feira</span>
-        <span class="mrm-day-kcal">~215 + 130 + 65 kcal</span>
-      </div>
-      <div class="mrm-combo-row">
-        <span class="mrm-combo-tag">Proteína</span>
-        <span class="mrm-combo-text">Frango grelhado <span class="mrm-combo-qty">(120 g prontos · ~150 g cru)</span></span>
-      </div>
-      <div class="mrm-combo-row">
-        <span class="mrm-combo-tag">Carboidrato</span>
-        <span class="mrm-combo-text">Arroz branco <span class="mrm-combo-qty">(100 g prontos)</span></span>
-      </div>
-      <div class="mrm-combo-row">
-        <span class="mrm-combo-tag">Vegetal</span>
-        <span class="mrm-combo-text">Brócolis e cenoura no vapor <span class="mrm-combo-qty">(~65 g)</span></span>
-      </div>
-      <div class="mrm-prep-check" onclick="mrmTogglePrep(this,'seg')">
-        <div class="mrm-prep-box"></div>
-        <span class="mrm-prep-label">Marmita preparada</span>
-      </div>
-    </div>
-
-    <div class="mrm-day-card">
-      <div class="mrm-day-head">
-        <span class="mrm-day-emoji">🥩</span>
-        <span class="mrm-day-name">Terça-feira</span>
-        <span class="mrm-day-kcal">~215 + 130 + 65 kcal</span>
-      </div>
-      <div class="mrm-combo-row">
-        <span class="mrm-combo-tag">Proteína</span>
-        <span class="mrm-combo-text">Carne magra desfiada (patinho/coxão mole) <span class="mrm-combo-qty">(120 g prontos · ~150 g cru)</span></span>
-      </div>
-      <div class="mrm-combo-row">
-        <span class="mrm-combo-tag">Carboidrato</span>
-        <span class="mrm-combo-text">Macarrão <span class="mrm-combo-qty">(100 g prontos)</span></span>
-      </div>
-      <div class="mrm-combo-row">
-        <span class="mrm-combo-tag">Vegetal</span>
-        <span class="mrm-combo-text">Legumes variados (abobrinha, vagem, cenoura) <span class="mrm-combo-qty">(~65 g)</span></span>
-      </div>
-      <div class="mrm-day-note">🥗 Se quiser salada nessa, leve à parte num potinho separado — folhas não congelam/aguentam bem dentro da marmita.</div>
-      <div class="mrm-prep-check" onclick="mrmTogglePrep(this,'ter')">
-        <div class="mrm-prep-box"></div>
-        <span class="mrm-prep-label">Marmita preparada</span>
-      </div>
-    </div>
-
-    <div class="mrm-day-card">
-      <div class="mrm-day-head">
-        <span class="mrm-day-emoji">🐟</span>
-        <span class="mrm-day-name">Quarta-feira</span>
-        <span class="mrm-day-kcal">~215 + 130 + 65 kcal</span>
-      </div>
-      <div class="mrm-combo-row">
-        <span class="mrm-combo-tag">Proteína</span>
-        <span class="mrm-combo-text">Peixe assado (tilápia) <span class="mrm-combo-qty">(120 g prontos · ~150 g cru)</span></span>
-      </div>
-      <div class="mrm-combo-row">
-        <span class="mrm-combo-tag">Carboidrato</span>
-        <span class="mrm-combo-text">Arroz branco <span class="mrm-combo-qty">(100 g prontos)</span></span>
-      </div>
-      <div class="mrm-combo-row">
-        <span class="mrm-combo-tag">Vegetal</span>
-        <span class="mrm-combo-text">Abóbora assada <span class="mrm-combo-qty">(~65 g)</span></span>
-      </div>
-      <div class="mrm-prep-check" onclick="mrmTogglePrep(this,'qua')">
-        <div class="mrm-prep-box"></div>
-        <span class="mrm-prep-label">Marmita preparada</span>
-      </div>
-    </div>
+    <div class="mrm-batch-tip">🧊 <strong>Dois preparos por semana</strong> — porções do protocolo: <strong>almoço</strong> 120 g de proteína + 80 g de arroz + 100 g de feijão + legumes à vontade + salada; <strong>jantar</strong> 120 g de proteína + 50 g de arroz (ou 1 batata ~120 g) + 150 g de legumes.<br>
+    <strong>Lote 1 · domingo 17h:</strong> segunda → almoço de quinta (7 marmitas; congele as de quarta e quinta).<br>
+    <strong>Lote 2 · quinta no almoço</strong> (home office; à noite tem treino + natação): jantar de quinta → almoço de domingo (6 marmitas). Arroz e feijão podem sair do lote 1 congelado.<br>
+    Nos dias de presencial (ter/qua) leve o almoço + fruta e castanha + lanche da tarde. Salada vai em pote separado.</div>
+    <div id="mrm-cardapio-dias"></div>
     </div>
 
     <!-- LISTA DE COMPRAS -->
@@ -1415,17 +1510,19 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
         <div class="progress-bar-wrap">
           <div class="progress-bar-fill" id="progress-fill"></div>
         </div>
-        <div class="tracker-estimado" id="tracker-pct">0% da meta (1.600 kcal)</div>
+        <div class="tracker-estimado" id="tracker-pct">0% da meta (1.550 kcal)</div>
       </div>
       <button class="btn-reset" onclick="resetAll()">Resetar</button>
     </div>
+    <button class="fd-open-btn" onclick="abrirForaDieta()">🍫 Comi algo fora da dieta</button>
+    <div class="fd-fora-hoje" id="fd-fora-hoje"></div>
 
   <!-- CAFÉ DA MANHÃ -->
   <div class="meal" data-meal-id="cafe">
     <div class="meal-header" onclick="toggleMeal(this)">
       <span class="meal-emoji">☕</span>
       <span class="meal-title">Café da manhã</span>
-      <span class="kcal-pill">300–450 kcal</span>
+      <span class="kcal-pill">~220–270 kcal · ~7h</span>
       <span class="meal-chevron">▾</span>
     </div>
     <div class="card" data-meal="cafe">
@@ -1442,7 +1539,7 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
       </div>
       <div class="item" onclick="toggle(this)" data-kcal="55" data-id="cafe-3">
         <div class="item-checkbox"></div>
-        <span class="item-name">Café com ou sem leite</span>
+        <span class="item-name">Café com ou sem leite (sem exagerar no açúcar)</span>
         <span class="item-kcal">~55 kcal</span>
       </div>
       <div class="divider-line"></div>
@@ -1454,26 +1551,26 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
       </div>
       <div class="divider-line"></div>
       <div class="option-label">Opção 3</div>
-      <div class="item" onclick="toggle(this)" data-kcal="80" data-id="cafe-5">
+      <div class="item" onclick="toggle(this)" data-kcal="120" data-id="cafe-5">
         <div class="item-checkbox"></div>
-        <span class="item-name">Aveia (2 colheres de sopa)</span>
-        <span class="item-kcal">~80 kcal</span>
+        <span class="item-name">Aveia (3 colheres de sopa)</span>
+        <span class="item-kcal">~120 kcal</span>
       </div>
-      <div class="item" onclick="toggle(this)" data-kcal="90" data-id="cafe-6">
+      <div class="item" onclick="toggle(this)" data-kcal="90" data-id="cafe-8">
         <div class="item-checkbox"></div>
-        <span class="item-name">Leite</span>
+        <span class="item-name">1 ovo mexido</span>
         <span class="item-kcal">~90 kcal</span>
       </div>
-      <div class="item" onclick="toggle(this)" data-kcal="62" data-id="cafe-7">
+      <div class="item" onclick="toggle(this)" data-kcal="60" data-id="cafe-7">
         <div class="item-checkbox"></div>
-        <span class="item-name">Mamão ou uva</span>
-        <span class="item-kcal">~62 kcal</span>
+        <span class="item-name">1 fruta pequena (mamão ou uva)</span>
+        <span class="item-kcal">~60 kcal</span>
       </div>
-      <div class="tip">💡 Pode revezar entre queijo e ovo, ou adicionar os dois, conforme fome e treino.</div>
-      <div class="tip" id="tip-cafe-horario">⏰ Hoje: 7h30–8h. Proteína aprox.: 15–20g.</div>
+      <div class="tip">💡 Escolha 1 opção. Em dia de presencial, coma antes de sair.</div>
+      <div class="tip" id="tip-cafe-horario">⏰ Hoje: 7h. Proteína aprox.: 15–20g.</div>
       <div id="extra-list-cafe" class="extra-list"></div>
       <button class="extra-toggle" onclick="toggleExtraForm('cafe')">
-        <span class="extra-toggle-icon">+</span> Adicionar alimento
+        <span class="extra-toggle-icon">+</span> Adicionar alimento (busca)
       </button>
       <div class="extra-form" id="extra-form-cafe">
         <div class="extra-inputs">
@@ -1491,46 +1588,24 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
     <div class="meal-header" onclick="toggleMeal(this)">
       <span class="meal-emoji">🍎</span>
       <span class="meal-title">Lanche da manhã</span>
-      <span class="kcal-pill">150–220 kcal</span>
+      <span class="kcal-pill">~105 kcal · ~10h</span>
       <span class="meal-chevron">▾</span>
     </div>
     <div class="card" data-meal="lanche-manha">
       <div class="item" onclick="toggle(this)" data-kcal="75" data-id="lm-1">
         <div class="item-checkbox"></div>
-        <span class="item-name">Fruta de preferência (mamão, uva, ameixa…)</span>
+        <span class="item-name">1 fruta de preferência (mamão, uva ou ameixa)</span>
         <span class="item-kcal">~75 kcal</span>
       </div>
-      <div class="divider-line"></div>
-      <div class="option-label">Opções práticas</div>
-      <div class="item" onclick="toggle(this)" data-kcal="250" data-id="lm-2">
+      <div class="item" onclick="toggle(this)" data-kcal="30" data-id="lm-7">
         <div class="item-checkbox"></div>
-        <span class="item-name">Banana + iogurte com whey + aveia</span>
-        <span class="item-kcal">~250 kcal</span>
+        <span class="item-name">1 castanha-do-pará (saciedade)</span>
+        <span class="item-kcal">~30 kcal</span>
       </div>
-      <div class="item" onclick="toggle(this)" data-kcal="200" data-id="lm-3">
-        <div class="item-checkbox"></div>
-        <span class="item-name">Pão com queijo e fruta (banana)</span>
-        <span class="item-kcal">~200 kcal</span>
-      </div>
-      <div class="item" onclick="toggle(this)" data-kcal="190" data-id="lm-4">
-        <div class="item-checkbox"></div>
-        <span class="item-name">Pão com ovo + fruta</span>
-        <span class="item-kcal">~190 kcal</span>
-      </div>
-      <div class="item" onclick="toggle(this)" data-kcal="220" data-id="lm-5">
-        <div class="item-checkbox"></div>
-        <span class="item-name">Tapioca com frango ou ovo</span>
-        <span class="item-kcal">~220 kcal</span>
-      </div>
-      <div class="item" onclick="toggle(this)" data-kcal="210" data-id="lm-6">
-        <div class="item-checkbox"></div>
-        <span class="item-name">Banana com pasta de amendoim</span>
-        <span class="item-kcal">~210 kcal</span>
-      </div>
-      <div class="tip" id="tip-lanchemanha-esc">💡 Em dia de escritório ou de pós, leve pronto num potinho (fruta + pasta de amendoim, ou pão com queijo embalado) — evita parar em conveniência. Horário: por volta das 10h. Proteína aprox.: 10–20g (whey ou ovo puxam mais).</div>
+      <div class="tip" id="tip-lanchemanha-esc">💡 Em dia de presencial, leve a fruta e a castanha num potinho.</div>
       <div id="extra-list-lanche-manha" class="extra-list"></div>
       <button class="extra-toggle" onclick="toggleExtraForm('lanche-manha')">
-        <span class="extra-toggle-icon">+</span> Adicionar alimento
+        <span class="extra-toggle-icon">+</span> Adicionar alimento (busca)
       </button>
       <div class="extra-form" id="extra-form-lanche-manha">
         <div class="extra-inputs">
@@ -1548,7 +1623,7 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
     <div class="meal-header" onclick="toggleMeal(this)">
       <span class="meal-emoji">🍚</span>
       <span class="meal-title">Almoço</span>
-      <span class="kcal-pill">500–600 kcal</span>
+      <span class="kcal-pill">~510 kcal · ~12h</span>
       <span class="meal-chevron">▾</span>
     </div>
     <div class="card" data-meal="almoco">
@@ -1560,15 +1635,10 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
       </div>
       <div class="divider-line"></div>
       <div class="option-label">Acompanhamentos</div>
-      <div class="item" onclick="toggle(this)" data-kcal="130" data-id="alm-2">
+      <div class="item" onclick="toggle(this)" data-kcal="105" data-id="alm-2">
         <div class="item-checkbox"></div>
-        <span class="item-name">Arroz cozido (100 g)</span>
-        <span class="item-kcal">~130 kcal</span>
-      </div>
-      <div class="item" onclick="toggle(this)" data-kcal="130" data-id="alm-6">
-        <div class="item-checkbox"></div>
-        <span class="item-name">Macarrão cozido (100 g)</span>
-        <span class="item-kcal">~130 kcal</span>
+        <span class="item-name">Arroz cozido (80 g)</span>
+        <span class="item-kcal">~105 kcal</span>
       </div>
       <div class="item" onclick="toggle(this)" data-kcal="85" data-id="alm-3">
         <div class="item-checkbox"></div>
@@ -1577,7 +1647,7 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
       </div>
       <div class="item" onclick="toggle(this)" data-kcal="65" data-id="alm-4">
         <div class="item-checkbox"></div>
-        <span class="item-name">Legumes à vontade (abóbora, cenoura, brócolis…)</span>
+        <span class="item-name">Legumes à vontade (abóbora, cenoura, brócolis, couve-flor, repolho, vagem)</span>
         <span class="item-kcal">~65 kcal</span>
       </div>
       <div class="item" onclick="toggle(this)" data-kcal="40" data-id="alm-5">
@@ -1585,11 +1655,11 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
         <span class="item-name">Salada variada com azeite (1 fio)</span>
         <span class="item-kcal">~40 kcal</span>
       </div>
-      <div class="tip">💡 Alternar proteínas e legumes ao longo da semana.</div>
-      <div class="tip" id="tip-almoco-esc">🍱 Em dias de escritório, pós ou cansaço, use sempre uma marmita pronta (ver sugestões no card de marmitas) — evita decisão de última hora e comida cara/de rua. Horário: 12h30–13h. Proteína aprox.: 30–35g.</div>
+      <div class="tip">💡 Prato fixo: proteína + arroz + feijão + legumes + salada. Alterne as proteínas ao longo da semana.</div>
+      <div class="tip" id="tip-almoco-esc">🍱 Em dia de presencial, leve a marmita do cardápio da semana. Horário: 12h. Proteína aprox.: 30–35g.</div>
       <div id="extra-list-almoco" class="extra-list"></div>
       <button class="extra-toggle" onclick="toggleExtraForm('almoco')">
-        <span class="extra-toggle-icon">+</span> Adicionar alimento
+        <span class="extra-toggle-icon">+</span> Adicionar alimento (busca)
       </button>
       <div class="extra-form" id="extra-form-almoco">
         <div class="extra-inputs">
@@ -1607,31 +1677,40 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
     <div class="meal-header" onclick="toggleMeal(this)">
       <span class="meal-emoji">🍿</span>
       <span class="meal-title">Lanche da tarde</span>
-      <span class="kcal-pill">150–220 kcal</span>
+      <span class="kcal-pill">~150–230 kcal · 16h–16h30</span>
       <span class="meal-chevron">▾</span>
     </div>
     <div class="card" data-meal="lanche-tarde">
-      <div class="option-label">Escolher 1</div>
-      <div class="item" onclick="toggle(this)" data-kcal="135" data-id="lt-1">
+      <div class="option-label">Opção 1</div>
+      <div class="item" onclick="toggle(this)" data-kcal="150" data-id="lt-4">
         <div class="item-checkbox"></div>
-        <span class="item-name">Pipoca sem óleo (ou com pouco óleo)</span>
-        <span class="item-kcal">~135 kcal</span>
+        <span class="item-name">Crepioca doce (1 ovo + 1 col. goma de tapioca + 1 col. cacau 100% + adoçante)</span>
+        <span class="item-kcal">~150 kcal</span>
       </div>
+      <div class="divider-line"></div>
+      <div class="option-label">Opção 2</div>
       <div class="item" onclick="toggle(this)" data-kcal="200" data-id="lt-2">
         <div class="item-checkbox"></div>
         <span class="item-name">Pão integral com queijo</span>
         <span class="item-kcal">~200 kcal</span>
       </div>
+      <div class="item" onclick="toggle(this)" data-kcal="30" data-id="lt-5">
+        <div class="item-checkbox"></div>
+        <span class="item-name">+ 1 quadradinho de chocolate amargo 70%+</span>
+        <span class="item-kcal">~30 kcal</span>
+      </div>
+      <div class="divider-line"></div>
+      <div class="option-label">Opção 3</div>
       <div class="item" onclick="toggle(this)" data-kcal="200" data-id="lt-3">
         <div class="item-checkbox"></div>
-        <span class="item-name">Whey protein com leite</span>
+        <span class="item-name">Whey protein batido com leite e gelo</span>
         <span class="item-kcal">~200 kcal</span>
       </div>
-      <div class="tip">🥪 Em dias de mais correria: banana + pasta de amendoim · pão com ovo · whey + leite · tapioca com frango desfiado (da marmita) · pipoca sem óleo · pão com queijo + fruta.</div>
-      <div class="tip" id="tip-lanchetarde-treino">⏰ Hoje: ~15h30, à vontade entre as opções. Proteína aprox.: 15–20g.</div>
+      <div class="tip">🍫 Foco em matar a vontade de doce de forma saudável: crepioca doce, OU pão integral com queijo + chocolate 70%, OU whey.</div>
+      <div class="tip" id="tip-lanchetarde-treino">⏰ Hoje: ~16h30. Proteína aprox.: 15–25g.</div>
       <div id="extra-list-lanche-tarde" class="extra-list"></div>
       <button class="extra-toggle" onclick="toggleExtraForm('lanche-tarde')">
-        <span class="extra-toggle-icon">+</span> Adicionar alimento
+        <span class="extra-toggle-icon">+</span> Adicionar alimento (busca)
       </button>
       <div class="extra-form" id="extra-form-lanche-tarde">
         <div class="extra-inputs">
@@ -1649,7 +1728,7 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
     <div class="meal-header" onclick="toggleMeal(this)">
       <span class="meal-emoji">🍗</span>
       <span class="meal-title">Jantar</span>
-      <span class="kcal-pill">330–420 kcal</span>
+      <span class="kcal-pill">~350–375 kcal · ~20h</span>
       <span class="meal-chevron">▾</span>
     </div>
     <div class="card" data-meal="jantar">
@@ -1658,14 +1737,14 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
         <span class="item-name">Frango desfiado ou carne magra (120 g)</span>
         <span class="item-kcal">~215 kcal</span>
       </div>
-      <div class="item" onclick="toggle(this)" data-kcal="90" data-id="jan-2">
+      <div class="item" onclick="toggle(this)" data-kcal="65" data-id="jan-2">
         <div class="item-checkbox"></div>
-        <span class="item-name">Arroz cozido (70 g)</span>
-        <span class="item-kcal">~90 kcal</span>
+        <span class="item-name">Arroz cozido (50 g)</span>
+        <span class="item-kcal">~65 kcal</span>
       </div>
-      <div class="item" onclick="toggle(this)" data-kcal="90" data-id="jan-4">
+      <div class="item" onclick="toggle(this)" data-kcal="90" data-id="jan-5">
         <div class="item-checkbox"></div>
-        <span class="item-name">Macarrão cozido (70 g)</span>
+        <span class="item-name">OU 1 batata inglesa média cozida (~120 g)</span>
         <span class="item-kcal">~90 kcal</span>
       </div>
       <div class="item" onclick="toggle(this)" data-kcal="70" data-id="jan-3">
@@ -1673,10 +1752,10 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
         <span class="item-name">Legumes variados (150 g)</span>
         <span class="item-kcal">~70 kcal</span>
       </div>
-      <div class="tip" id="tip-jantar-treino">⏰ Hoje: 19h30–20h30. Proteína aprox.: 30–35g.</div>
+      <div class="tip" id="tip-jantar-treino">⏰ Hoje: 20h (21h15 se treinar às 19h30). Proteína aprox.: 30–35g.</div>
       <div id="extra-list-jantar" class="extra-list"></div>
       <button class="extra-toggle" onclick="toggleExtraForm('jantar')">
-        <span class="extra-toggle-icon">+</span> Adicionar alimento
+        <span class="extra-toggle-icon">+</span> Adicionar alimento (busca)
       </button>
       <div class="extra-form" id="extra-form-jantar">
         <div class="extra-inputs">
@@ -1694,25 +1773,27 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
     <div class="meal-header" onclick="toggleMeal(this)">
       <span class="meal-emoji">🌙</span>
       <span class="meal-title">Ceia <span style="font-weight:300; font-size:13px; color:#7A7570;">(opcional)</span></span>
-      <span class="kcal-pill">60–150 kcal</span>
+      <span class="kcal-pill">~70–135 kcal · ~22h</span>
       <span class="meal-chevron">▾</span>
     </div>
     <div class="card" data-meal="ceia">
-      <div class="option-label">Escolher 1</div>
+      <div class="option-label">Opção 1</div>
       <div class="item" onclick="toggle(this)" data-kcal="135" data-id="cei-1">
         <div class="item-checkbox"></div>
         <span class="item-name">Leite ou iogurte natural + 1 colher de aveia</span>
         <span class="item-kcal">~135 kcal</span>
       </div>
+      <div class="divider-line"></div>
+      <div class="option-label">Opção 2</div>
       <div class="item" onclick="toggle(this)" data-kcal="70" data-id="cei-2">
         <div class="item-checkbox"></div>
         <span class="item-name">1 fruta pequena</span>
         <span class="item-kcal">~70 kcal</span>
       </div>
-      <div class="tip" id="tip-ceia-treino">💡 Use em dias de mais fome, TPM ou treino puxado. Se estiver editando conteúdo até tarde, deixe pelo menos 1h de intervalo entre a ceia e a hora de dormir — sono ruim é o que mais derruba a adesão no dia seguinte.</div>
+      <div class="tip" id="tip-ceia-treino">💡 Opcional. Se jantou depois das 21h (treino às 19h30), pule a ceia — a não ser que esteja com fome.</div>
       <div id="extra-list-ceia" class="extra-list"></div>
       <button class="extra-toggle" onclick="toggleExtraForm('ceia')">
-        <span class="extra-toggle-icon">+</span> Adicionar alimento
+        <span class="extra-toggle-icon">+</span> Adicionar alimento (busca)
       </button>
       <div class="extra-form" id="extra-form-ceia">
         <div class="extra-inputs">
@@ -1729,33 +1810,11 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
   <div class="meal" data-meal-id="doce">
     <div class="meal-header" onclick="toggleMeal(this)">
       <span class="meal-emoji">🍫</span>
-      <span class="meal-title">Doce do dia <span style="font-weight:300; font-size:13px; color:#7A7570;">(1 opção)</span></span>
+      <span class="meal-title">Doce <span style="font-weight:300; font-size:13px; color:#7A7570;">(já incluso no lanche da tarde)</span></span>
       <span class="meal-chevron">▾</span>
     </div>
     <div class="card">
-      <div class="sweet-grid">
-        <div class="sweet-item item" onclick="toggle(this)" data-kcal="50" data-id="doc-1">
-          <div class="item-checkbox"></div>
-          <span>1 quadrado de chocolate (~50 kcal)</span>
-        </div>
-        <div class="sweet-item item" onclick="toggle(this)" data-kcal="65" data-id="doc-2">
-          <div class="item-checkbox"></div>
-          <span>1 bombom (~65 kcal)</span>
-        </div>
-        <div class="sweet-item item" onclick="toggle(this)" data-kcal="100" data-id="doc-3">
-          <div class="item-checkbox"></div>
-          <span>Banana com canela + leite condensado (~100 kcal)</span>
-        </div>
-        <div class="sweet-item item" onclick="toggle(this)" data-kcal="80" data-id="doc-4">
-          <div class="item-checkbox"></div>
-          <span>Morango + leite condensado (~80 kcal)</span>
-        </div>
-        <div class="sweet-item item" onclick="toggle(this)" data-kcal="70" data-id="doc-5">
-          <div class="item-checkbox"></div>
-          <span>1 colher de doce de leite (~70 kcal)</span>
-        </div>
-      </div>
-      <div class="tip">💡 Fixo todo dia, inclusive na TPM ou em saída social — comer o doce planejado não é "sair da dieta", é parte do plano. Pode ser um bom fechamento depois de uma sessão de gravação/edição.</div>
+      <div class="tip">🍫 No protocolo novo o doce já está no <strong>lanche da tarde</strong> (crepioca doce ou chocolate 70%). Fora disso, a orientação da nutri é reduzir doces, fast-food e ultraprocessados. Se sair do plano, registre em "Adicionar alimento" na refeição mais próxima.</div>
     </div>
   </div>
 
@@ -1769,7 +1828,7 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
     <div class="totals-grid">
       <div class="total-box estimado">
         <div class="total-box-label">Meta estimada</div>
-        <div class="total-box-val">1.550–1.650 kcal</div>
+        <div class="total-box-val">~1.550 kcal</div>
       </div>
       <div class="total-box comido">
         <div class="total-box-label">Comido até agora</div>
@@ -1778,8 +1837,8 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
     </div>
 
     <div class="macro-grid">
-      <div class="macro-card"><div class="macro-val">~120 g</div><div class="macro-lbl">Proteínas (30%)</div></div>
-      <div class="macro-card"><div class="macro-val">45%</div><div class="macro-lbl">Carboidratos</div></div>
+      <div class="macro-card"><div class="macro-val">~125 g</div><div class="macro-lbl">Proteínas (~32%)</div></div>
+      <div class="macro-card"><div class="macro-val">~43%</div><div class="macro-lbl">Carboidratos</div></div>
       <div class="macro-card"><div class="macro-val">25%</div><div class="macro-lbl">Gorduras</div></div>
     </div>
   </div>
@@ -1811,12 +1870,14 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
     <table class="checkin-table" id="checkin-table">
       <thead>
         <tr>
-          <th class="row-header" style="width:38%"></th>
+          <th class="row-header" style="width:34%"></th>
           <th id="th-0">Seg</th>
           <th id="th-1">Ter</th>
           <th id="th-2">Qua</th>
           <th id="th-3">Qui</th>
           <th id="th-4">Sex</th>
+          <th id="th-5">Sáb</th>
+          <th id="th-6">Dom</th>
         </tr>
       </thead>
       <tbody id="checkin-body"></tbody>
@@ -1836,6 +1897,7 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
     </div>
 
     <div class="peso-stats-grid" id="peso-stats-grid"></div>
+    <div class="tip" id="peso-projecao" style="margin-bottom:10px;"></div>
 
     <div class="peso-input-row">
       <input type="number" step="0.1" min="20" max="400" class="peso-input" id="peso-input" placeholder="Seu peso hoje">
@@ -1844,6 +1906,7 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
     </div>
 
     <div class="peso-chart-wrap" id="peso-chart-wrap"></div>
+    <div id="minimetas" style="margin-top:14px;"></div>
   </div>
 
   <!-- HISTÓRICO DE PESO -->
@@ -1861,6 +1924,20 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
 </div>
 
 <!-- Horários por tipo de dia Modal -->
+<div class="sync-modal-overlay" id="fd-modal" onclick="if(event.target===this) fecharForaDieta()">
+  <div class="sync-modal fd-modal" role="dialog" aria-modal="true" aria-labelledby="fd-title">
+    <div class="sync-modal-title" id="fd-title">🍫 Adicionar alimento</div>
+    <div class="fd-meals" id="fd-meals"></div>
+    <div id="fd-busca-wrap"><input class="fd-input" id="fd-busca" placeholder="O que você comeu? (coxinha, pizza, cerveja…)" oninput="fdOnBusca()" autocomplete="off"></div>
+    <div class="fd-lista" id="fd-lista"></div>
+    <div id="fd-sel" style="display:none"></div>
+    <div class="fd-footer" id="fd-footer" style="display:none">
+      <button class="sync-btn" type="button" onclick="fecharForaDieta()">Cancelar</button>
+      <button class="sync-btn sync-btn-primary" id="fd-add" type="button" onclick="fdConfirmar()">Adicionar</button>
+    </div>
+  </div>
+</div>
+
 <div class="sync-modal-overlay" id="schedule-modal" onclick="if(event.target===this) closeScheduleModal()">
   <div class="sync-modal schedule-modal" role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title">
     <div class="summary-title" id="schedule-modal-title">🗓️ Horários por tipo de dia</div>
@@ -2049,7 +2126,7 @@ button, .item, .ci-dot, .suplem-dot, .agua-item, .week-nav-btn, .extra-toggle {
 <script>
 // ── Plano alimentar ──
 const STORAGE_KEY = 'plano_alimentar_checked';
-const META = 1600;
+const META = 1550;
 
 function getChecked() {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
@@ -2311,15 +2388,36 @@ renderHist();
 
 // ── Check-in semanal ──
 var CI_KEY = 'checkin_semanal_v2';
+// Igual ao plano: refeições marcadas (1.550 kcal), proteína, água, creatina, treino do Hevy, cardio/aula e sono.
+// "treino" e "cardio" só contam nos dias em que há treino/aula no plano (domingo e feriados = descanso).
 var CI_ROWS = [
-  { id: 'agua',    icon: '💧', name: 'Água', sub: '2L – 3L' },
-  { id: 'treino',  icon: '🏋️', name: 'Treino', sub: '' },
-  { id: 'cardio',  icon: '❤️', name: 'Cardio', sub: '' },
-  { id: 'alim',    icon: '🥗', name: 'Alimentação', sub: 'Boa e limpa' },
-  { id: 'oracao',  icon: '🙏', name: 'Oração', sub: '' },
-  { id: 'leitura', icon: '📖', name: 'Leitura', sub: 'Bíblia ou livro cristão' }
+  { id: 'alim',     icon: '🍽️', name: 'Refeições marcadas', sub: '~1.550 kcal · sáb: jantar livre' },
+  { id: 'proteina', icon: '🍗', name: 'Proteína', sub: '~125 g no dia' },
+  { id: 'agua',     icon: '💧', name: 'Água', sub: 'meta 2,5 L' },
+  { id: 'creatina', icon: '💪', name: 'Creatina', sub: '1 dose (com o café)' },
+  { id: 'treino',   icon: '🏋️', name: 'Treino do dia', sub: 'salvo no Hevy', soDiaDeTreino: true },
+  { id: 'cardio',   icon: '❤️', name: 'Cardio / aula', sub: 'escada, natação, CrossFit…', soDiaDeTreino: true },
+  { id: 'sono',     icon: '😴', name: 'Sono 7–8 h', sub: 'deitar até 22h' },
+  { id: 'oracao',   icon: '🙏', name: 'Oração', sub: '' },
+  { id: 'leitura',  icon: '📖', name: 'Leitura', sub: 'Bíblia ou livro cristão' }
 ];
-var DAYS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'];
+var DAYS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+// O que o plano prevê em cada dia da semana exibida (rótulo curto + se tem treino/aula)
+function ciPlanoDoDia(offset, i) {
+  var d = getWeekStart(offset); d.setDate(d.getDate() + i); d.setHours(12, 0, 0, 0);
+  var antes = window.__calBase;
+  window.__calBase = d;
+  var slot = null;
+  try { slot = getTreinoSlot(i); } catch (e) {}
+  window.__calBase = antes;
+  var extras = [];
+  try { extras = extrasDoDia(d); } catch (e) {}
+  var nada = extras.some(function(x) { return /Nata/.test(x.nome); });
+  var rot = slot ? slot.id : (nada ? '🏊' : '—');
+  if (slot && nada) rot += '+🏊';
+  return { rotulo: rot, temTreino: !!slot || extras.length > 0 };
+}
+function ciAplicavel(row, plano) { return !row.soDiaDeTreino || plano.temTreino; }
 var ciWeekOffset = 0;
 
 function getWeekStart(offset) {
@@ -2350,8 +2448,7 @@ function saveCiData(obj) {
 
 function todayDayIndex() {
   var d = new Date().getDay();
-  if (d === 0 || d === 6) return -1;
-  return d - 1;
+  return d === 0 ? 6 : d - 1;
 }
 
 function renderCheckin() {
@@ -2363,16 +2460,18 @@ function renderCheckin() {
   // Week label
   var mon = getWeekStart(ciWeekOffset);
   var fri = new Date(mon);
-  fri.setDate(mon.getDate() + 4);
+  fri.setDate(mon.getDate() + 6);
   var fmt = function(d) {
     return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
   };
   document.getElementById('week-label').textContent = fmt(mon) + ' – ' + fmt(fri);
+  var planos = DAYS.map(function(_, i) { return ciPlanoDoDia(ciWeekOffset, i); });
 
-  // Column header highlights
-  for (var i = 0; i < 5; i++) {
+  // Column header highlights + treino previsto no dia
+  for (var i = 0; i < DAYS.length; i++) {
     var th = document.getElementById('th-' + i);
     if (th) {
+      th.innerHTML = DAYS[i] + '<br><span style="font-size:9.5px;font-weight:500;color:var(--muted)">' + planos[i].rotulo + '</span>';
       th.style.color = (i === todayIdx) ? 'var(--gold)' : 'var(--muted)';
       th.style.fontWeight = (i === todayIdx) ? '600' : '500';
     }
@@ -2400,15 +2499,20 @@ function renderCheckin() {
     tr.appendChild(tdLabel);
 
     // Day dot cells
-    for (var i = 0; i < 5; i++) {
+    for (var i = 0; i < DAYS.length; i++) {
       var td = document.createElement('td');
-      td.style.padding = '8px 4px';
+      td.style.padding = '8px 2px';
       td.style.textAlign = 'center';
       td.style.verticalAlign = 'middle';
+      if (!ciAplicavel(row, planos[i])) {
+        td.innerHTML = '<span style="color:var(--muted);font-size:12px" title="Descanso no plano">–</span>';
+        tr.appendChild(td);
+        continue;
+      }
 
       var dot = document.createElement('div');
-      dot.style.width = '26px';
-      dot.style.height = '26px';
+      dot.style.width = '24px';
+      dot.style.height = '24px';
       dot.style.borderRadius = '50%';
       dot.style.border = '1.5px solid ' + (i === todayIdx ? 'var(--gold)' : 'var(--border)');
       dot.style.background = 'var(--card)';
@@ -2458,24 +2562,30 @@ function renderCheckin() {
   renderCiSummary(weekData);
 }
 
-function renderCiSummary(weekData) {
-  var total = Object.keys(weekData).length;
-  var maxPossible = CI_ROWS.length * 5;
-  var pct = Math.round((total / maxPossible) * 100);
-
-  var dayTotals = [0, 0, 0, 0, 0];
-  Object.keys(weekData).forEach(function(k) {
-    var parts = k.split('_');
-    var idx = parseInt(parts[parts.length - 1]);
-    if (!isNaN(idx) && idx >= 0 && idx < 5) dayTotals[idx]++;
+// Conta só as linhas atuais e os dias em que o item vale (ignora dados antigos de linhas que saíram)
+function ciContagem(weekData, offset) {
+  var planos = DAYS.map(function(_, i) { return ciPlanoDoDia(offset, i); });
+  var total = 0, max = 0, dayTotals = DAYS.map(function() { return 0; }), dayMax = DAYS.map(function() { return 0; });
+  CI_ROWS.forEach(function(row) {
+    DAYS.forEach(function(_, i) {
+      if (!ciAplicavel(row, planos[i])) return;
+      max++; dayMax[i]++;
+      if (weekData[row.id + '_' + i]) { total++; dayTotals[i]++; }
+    });
   });
-  var bestDay = Math.max.apply(null, dayTotals);
+  var best = 0, bestMax = CI_ROWS.length;
+  dayTotals.forEach(function(v, i) { if (v > best) { best = v; bestMax = dayMax[i]; } });
+  return { total: total, max: max, pct: max ? Math.round(total / max * 100) : 0, best: best, bestMax: bestMax };
+}
+function renderCiSummary(weekData) {
+  var c = ciContagem(weekData, ciWeekOffset);
+  var total = c.total, pct = c.pct;
 
   var summary = document.getElementById('ci-summary');
   summary.innerHTML =
     '<div class="ci-stat"><div class="ci-stat-val">' + total + '</div><div class="ci-stat-lbl">Itens marcados</div></div>' +
     '<div class="ci-stat"><div class="ci-stat-val">' + pct + '%</div><div class="ci-stat-lbl">da semana</div></div>' +
-    '<div class="ci-stat"><div class="ci-stat-val">' + bestDay + '/' + CI_ROWS.length + '</div><div class="ci-stat-lbl">Melhor dia</div></div>';
+    '<div class="ci-stat"><div class="ci-stat-val">' + c.best + '/' + c.bestMax + '</div><div class="ci-stat-lbl">Melhor dia</div></div>';
 }
 
 
@@ -2485,7 +2595,8 @@ function buildReportHTML() {
   var weekData = data[wk] || {};
   var mon = getWeekStart(ciWeekOffset);
   var fri = new Date(mon);
-  fri.setDate(mon.getDate() + 4);
+  fri.setDate(mon.getDate() + 6);
+  var planosR = DAYS.map(function(_, i) { return ciPlanoDoDia(ciWeekOffset, i); });
   var fmt = function(d) {
     return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
   };
@@ -2493,6 +2604,7 @@ function buildReportHTML() {
 
   var htmlRows = CI_ROWS.map(function(row) {
     var cells = DAYS.map(function(_, dayIdx) {
+      if (!ciAplicavel(row, planosR[dayIdx])) return '<td>–</td>';
       var checked = weekData[row.id + '_' + dayIdx];
       return '<td><span class="report-dot' + (checked ? ' done' : '') + '"></span></td>';
     }).join('');
@@ -2503,16 +2615,9 @@ function buildReportHTML() {
       '</tr>';
   }).join('');
 
-  var total = Object.keys(weekData).length;
-  var pct = Math.round((total / (CI_ROWS.length * 5)) * 100);
-  var dayTotals = [0, 0, 0, 0, 0];
-  Object.keys(weekData).forEach(function(k) {
-    var parts = k.split('_');
-    var idx = parseInt(parts[parts.length - 1]);
-    if (!isNaN(idx) && idx >= 0 && idx < 5) dayTotals[idx]++;
-  });
-  var bestDay = Math.max.apply(null, dayTotals);
-  var labels = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'];
+  var cR = ciContagem(weekData, ciWeekOffset);
+  var total = cR.total, pct = cR.pct, bestDay = cR.best;
+  var labels = DAYS.map(function(d, i) { return d + ' ' + planosR[i].rotulo; });
 
   return `
     <div class="report-sheet">
@@ -2547,7 +2652,7 @@ function buildReportHTML() {
             <div class="report-stat-label">da semana</div>
           </div>
           <div class="report-stat">
-            <div class="report-stat-value">${bestDay}/6</div>
+            <div class="report-stat-value">${bestDay}/${cR.bestMax}</div>
             <div class="report-stat-label">Melhor dia</div>
           </div>
         </div>
@@ -2645,9 +2750,22 @@ var SUPL_KEY = 'suplementos_v1';
 var SUPL_ITEMS_KEY = 'suplementos_lista_v1';
 var SUPL_ITEMS_DEFAULT = [
   { id: 'creatina', icon: '💪', name: 'Creatina', dose: '1 dose por dia', doses: 1 },
-  { id: 'omega3',   icon: '🐟', name: 'Ômega 3',  dose: '3 cápsulas por dia', doses: 3 }
+  { id: 'omega3',   icon: '🐟', name: 'Ômega 3',  dose: '3 cápsulas por dia', doses: 3 },
+  { id: 'pretreino', icon: '⚡', name: 'Pré-treino', dose: 'só seg/qua/qui/sex às 15h e sáb às 8h45 · nunca depois das 15h', doses: 1, optional: true }
 ];
 
+// Pré-treino: entra uma vez na lista salva (sem apagar o que você já tinha)
+var PRETREINO_ITEM = { id: 'pretreino', icon: '⚡', name: 'Pré-treino', dose: 'só seg/qua/qui/sex às 15h e sáb às 8h45 · nunca depois das 15h', doses: 1, optional: true };
+(function() {
+  try {
+    if (localStorage.getItem('pretreino_add_v1')) return;
+    var st = JSON.parse(localStorage.getItem(SUPL_ITEMS_KEY));
+    if (Array.isArray(st) && st.length && !st.some(function(x) { return x.id === 'pretreino'; })) {
+      st.push(PRETREINO_ITEM); localStorage.setItem(SUPL_ITEMS_KEY, JSON.stringify(st));
+    }
+    localStorage.setItem('pretreino_add_v1', '1');
+  } catch (e) {}
+})();
 function getSuplItems() {
   try {
     var stored = JSON.parse(localStorage.getItem(SUPL_ITEMS_KEY));
@@ -3444,7 +3562,98 @@ function renderPesoHist() {
   body.innerHTML = rows;
 }
 
+// ── Mini metas de peso + Form de evolução (a cada 2 semanas, sexta 7h) ──
+var EVOL_KEY = 'evolucao_v1';
+var EVOL_INICIO = '2026-12-18'; // 1ª sexta de evolução; depois a cada 14 dias
+var MINI_METAS = [
+  { d: '2026-12-18', kg: 70.5, obs: 'primeira quinzena' },
+  { d: '2027-01-01', kg: 70.0, obs: 'festas: o foco é manter' },
+  { d: '2027-01-15', kg: 69.0, obs: '' },
+  { d: '2027-01-29', kg: 68.0, obs: '' },
+  { d: '2027-02-12', kg: 67.0, obs: '' },
+  { d: '2027-02-26', kg: 66.0, obs: '' },
+  { d: '2027-03-12', kg: 65.0, obs: '🎯 meta final' }
+];
+function isoToBr(iso) { var p = iso.split('-'); return p[2] + '/' + p[1]; }
+function isoToDate(iso) { var p = iso.split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12); }
+function isEvolucaoDia(d) {
+  var diff = Math.round((d - isoToDate(EVOL_INICIO)) / 86400000);
+  return diff >= 0 && diff % 14 === 0;
+}
+function proximaEvolucao() {
+  var d = new Date(); d.setHours(12, 0, 0, 0);
+  for (var i = 0; i < 15; i++) { var x = new Date(d); x.setDate(d.getDate() + i); if (isEvolucaoDia(x)) return x; }
+  return isoToDate(EVOL_INICIO);
+}
+function getEvol() { try { return JSON.parse(localStorage.getItem(EVOL_KEY)) || {}; } catch (e) { return {}; } }
+function saveEvol(o) { localStorage.setItem(EVOL_KEY, JSON.stringify(o)); if (typeof scheduleCloudSync === 'function' && getGhToken()) scheduleCloudSync(); }
+var EVOL_PASSOS = [
+  { id: 'peso',  txt: '⚖️ Pesar em jejum e registrar acima' },
+  { id: 'fotos', txt: '📸 Fotos do corpo: frente, lado e costas (mesma luz e roupa)' },
+  { id: 'form',  txt: '🍗 Preencher o form de evolução' }
+];
+function evolToggle(iso, id) {
+  var o = getEvol(); o[iso] = o[iso] || {}; o[iso][id] = !o[iso][id]; saveEvol(o); renderMiniMetas();
+}
+function pesoNaData(iso) {
+  // último registro até a data (inclusive)
+  var alvo = isoToDate(iso);
+  var regs = getPesoHist().filter(function(r) { return parseBrDate(r.date) <= alvo; });
+  return regs.length ? regs[0].peso : null;
+}
+function renderMiniMetas() {
+  var el = document.getElementById('minimetas');
+  if (!el) return;
+  var hist = getPesoHist();
+  var atual = hist.length ? hist[0].peso : null;
+  var hojeIso = isoLocal(new Date());
+  var proxIdx = MINI_METAS.findIndex(function(m) { return m.d >= hojeIso && !(atual !== null && atual <= m.kg); });
+  var html = '<div class="option-label" style="margin-top:4px;">🪜 Mini metas (a cada 2 semanas)</div><div class="minimetas-list">';
+  html += MINI_METAS.map(function(m, i) {
+    var batida = hist.some(function(r) { return r.peso <= m.kg; });
+    var passou = m.d < hojeIso;
+    var pesoDia = passou ? pesoNaData(m.d) : null;
+    var st, cls;
+    if (batida) { st = '✅'; cls = 'ok'; }
+    else if (passou) { st = '⏳'; cls = 'atraso'; }
+    else if (i === proxIdx) { st = '🎯'; cls = 'prox'; }
+    else { st = '○'; cls = ''; }
+    var extra = '';
+    if (i === proxIdx && atual !== null) extra = ' · faltam ' + fmtPeso(Math.max(0, Math.round((atual - m.kg) * 10) / 10)) + ' kg';
+    if (passou && !batida && pesoDia) extra = ' · estava ' + fmtPeso(pesoDia) + ' kg — segue o plano';
+    return '<div class="minimeta ' + cls + '"><span class="mm-st">' + st + '</span><span class="mm-kg">' + fmtPeso(m.kg) + ' kg</span>' +
+      '<span class="mm-d">até ' + isoToBr(m.d) + (m.obs ? ' · ' + m.obs : '') + extra + '</span></div>';
+  }).join('') + '</div>';
+
+  var prox = proximaEvolucao(), proxIso = isoLocal(prox);
+  var reg = getEvol()[proxIso] || {};
+  var ehHoje = proxIso === hojeIso;
+  html += '<div class="option-label" style="margin-top:14px;">📸 Evolução quinzenal — ' + (ehHoje ? '<b style="color:var(--accent)">hoje</b>' : 'sexta ' + isoToBr(proxIso)) + ', 7h</div>';
+  html += EVOL_PASSOS.map(function(p) {
+    return '<div class="item' + (reg[p.id] ? ' checked' : '') + '" onclick="evolToggle(\'' + proxIso + '\',\'' + p.id + '\')"><div class="item-checkbox"></div><span class="item-name">' + p.txt + '</span></div>';
+  }).join('');
+  var feitas = Object.keys(getEvol()).filter(function(k) { var r = getEvol()[k]; return r.peso && r.fotos && r.form; }).sort();
+  if (feitas.length) html += '<div class="tip">Evoluções completas: ' + feitas.map(isoToBr).join(' · ') + '</div>';
+  el.innerHTML = html;
+}
+
+function renderPesoProjecao() {
+  var el = document.getElementById('peso-projecao');
+  if (!el) return;
+  var meta = getPesoMeta(), hist = getPesoHist();
+  var atual = hist.length ? hist[0].peso : 71;
+  if (!meta || atual <= meta) { el.textContent = atual <= (meta || 0) ? '🎉 Meta alcançada!' : ''; return; }
+  var falta = atual - meta;
+  var semMin = Math.ceil(falta / 0.7), semMax = Math.ceil(falta / 0.5);
+  var dt = function(sem) { var d = new Date(); d.setDate(d.getDate() + sem * 7); return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }); };
+  el.innerHTML = '📉 Faltam <b>' + fmtPeso(Math.round(falta * 10) / 10) + ' kg</b>. No ritmo saudável (0,5–0,7 kg/semana): ' + semMin + '–' + semMax +
+    ' semanas → entre <b>' + dt(semMin) + '</b> e <b>' + dt(semMax) + '</b> (as mini metas abaixo contam com as festas, até 12/03). Pese-se sempre na sexta, 7h, em jejum.';
+}
+if (!localStorage.getItem(PESO_META_KEY)) localStorage.setItem(PESO_META_KEY, '65');
+
 function renderPesoAll() {
+  renderPesoProjecao();
+  renderMiniMetas();
   renderPesoStats();
   renderPesoChart();
   renderPesoHist();
@@ -3500,8 +3709,7 @@ function renderAgua() {
 }
 
 // Ao bater a meta do dia, marca automaticamente o item "Água" no check-in diário
-// (e desmarca se o total cair abaixo da meta novamente). Fins de semana não têm
-// coluna no check-in, então a sincronização só ocorre de segunda a sexta.
+// (e desmarca se o total cair abaixo da meta novamente). Vale de segunda a domingo.
 function syncAguaComCheckin() {
   var todayIdx5 = todayDayIndex();
   if (todayIdx5 === -1) return;
@@ -3529,20 +3737,633 @@ function syncAguaComCheckin() {
 
 renderAgua();
 
+// ── Treinos (Fase 2.1 — personal) ──
+var TREINO_LOG_KEY = 'treino_log_v1';
+var TREINOS = {
+  // Igual às rotinas do Hevy (pasta "🗓️ Semana · Fase 2.1"). c = carga de partida no Hevy; o = orientação do personal.
+  // A ordem dos exercícios não muda: o histórico de cargas é salvo pela posição.
+  A: { nome: 'A · Posterior e Glúteo 🐴', hevy: '1 · Seg · A Posterior e Glúteo 🐴', cardio: 'Escada 15–20 min', ex: [
+    { n: 'Alongamento de posterior e mobilidade escapular', s: '5 min (10-10)', c: 0 },
+    { n: 'Elevação de quadril', s: '4x10 (última com 10s de isometria no topo)', c: 25, i: '40s', o: 'Personal: na máquina, progressão 20→55 kg' },
+    { n: 'Stiff com halteres', s: '4x8 (progressão)', c: '12→16', i: '60s', o: 'Personal: progressão 12→18 kg' },
+    { n: 'Cadeira flexora', s: '4x12 (pico de contração 1s)', c: 30, i: '40s' },
+    { n: 'Búlgaro com halter', s: '3x10 por perna', c: 10, i: '40s' },
+    { n: 'Glúteo coice na polia', s: '3x12', c: 15, i: '40s', o: 'Meta do personal: 22 kg' },
+    { n: 'Abdução de quadril máquina', s: '4x15 (última +15 parciais)', c: 40, i: '40s' },
+    { n: 'Escada máquina', s: '15–20 min', c: 0 } ] },
+  NAT: { nome: 'Natação 🏊🏾‍♀️', hevy: '2 · Ter · Natação 🏊🏾‍♀️', cardio: 'Natação 45 min', ex: [
+    { n: 'Mobilidade de ombros (antes da piscina)', s: '3 min', c: 0 },
+    { n: 'Natação adulto (iniciante) · Peralta Marajoara', s: '45 min · anote os metros se o professor passar', c: 0 } ] },
+  C: { nome: 'C · Quadríceps 🍑', hevy: '3 · Qua · C Quadríceps 🍑', cardio: 'Bike 5 min + escada 15 min', ex: [
+    { n: 'Bike spinning (aquecimento)', s: '5 min', c: 0 },
+    { n: 'Cadeira extensora (unilateral)', s: '4x12 por perna + drop set (2 reduções) na última', c: 35, i: '30s' },
+    { n: 'Agachamento Smith', s: '4x8', c: 12.5, i: '60s' },
+    { n: 'Agachamento hack', s: '3x10', c: 35, i: '50s' },
+    { n: 'Afundo no Smith', s: '3x12 por perna', c: 10, i: '30s' },
+    { n: 'Panturrilha no leg press 45', s: '4x10', c: 25, i: '50s' },
+    { n: 'Panturrilha sentado', s: '4x15', c: 20, i: '30s' },
+    { n: 'Escada máquina', s: '15 min', c: 0 } ] },
+  D: { nome: 'D · Peito, Ombro e Bíceps 🍗', hevy: '4 · Qui · D Peito, Ombro e Bíceps + Natação 🍗', cardio: 'Abdômen no final + natação 19h45 (tudo na Peralta)', ex: [
+    { n: 'Alongamento de peitoral e ombro no espaldar', s: '20s cada', c: 0 },
+    { n: 'Supino reto com halteres', s: '4x8 (progressão)', c: '7→8', i: '60s', o: 'Personal: 8 kg' },
+    { n: 'Supino máquina inclinado (pronada)', s: '3x10', c: 6, i: '50s' },
+    { n: 'Desenvolvimento com halteres sentada', s: '3x10', c: 6, i: '50s' },
+    { n: 'Elevação lateral com halteres', s: '4x12 (última com drop set)', c: 5, i: '40s' },
+    { n: 'Rosca direta barra W', s: '3x10 · só a barra', c: 0, i: '40s' },
+    { n: 'Rosca alternada com halteres', s: '3x10', c: 6, i: '40s' },
+    { n: 'Prancha isométrica', s: '3x40s', c: 0, i: '40s' },
+    { n: 'Abdominal infra pernas estendidas (amplitude curta)', s: '3x15', c: 0, i: '30s' },
+    { n: '🏊🏾‍♀️ Natação adulto (no mesmo lugar)', s: '45 min · 19h45–20h30', c: 0 } ] },
+  B: { nome: 'B · Costas + Tríceps 💪🏽', hevy: '5 · Sex · B Costas + Tríceps + CrossFit 💪🏽', cardio: 'Esteira 30 min até 07/01 · CrossFit 19h a partir de 08/01', ex: [
+    { n: 'Alongamento dorsal no espaldar', s: '1x até a falha', c: 0 },
+    { n: 'Puxada neutra triângulo', s: '4x8', c: 30, i: '60s' },
+    { n: 'Remada curvada barra reta (supinada)', s: '3x10', c: 14, i: '50s' },
+    { n: 'Remada baixa barra H', s: '3x12', c: 30, i: '40s' },
+    { n: 'Crucifixo inverso máquina', s: '3x15', c: 20, i: '40s' },
+    { n: 'Tríceps francês com anilha', s: '3x12', c: 5, i: '40s' },
+    { n: 'Extensão de tríceps máquina', s: '3x10', c: 6, i: '50s', o: 'Personal: 15 kg' },
+    { n: 'Esteira caminhada (inclinação 8)', s: '30 min · só até 07/01', c: 0 },
+    { n: '🔥 CrossFit · Bronkos Race', s: '19h–20h · a partir de 08/01 (anote o WOD no Hevy)', c: 0 } ] },
+  A2: { nome: 'A2 · Posterior e Glúteo + FitDance 🐴', hevy: '6 · Sáb · A2 Posterior e Glúteo + FitDance 🐴', cardio: 'FitDance 11h (no lugar da escada)', ex: [
+    { n: 'Alongamento de posterior e mobilidade escapular', s: '5 min (10-10)', c: 0 },
+    { n: 'Stiff com halteres', s: '4x8 (progressão)', c: '12→14', i: '60s' },
+    { n: 'Elevação de quadril', s: '4x10 (última com 10s de isometria)', c: 25, i: '40s', o: 'Personal: 45 kg na máquina' },
+    { n: 'Cadeira flexora', s: '4x12', c: 30, i: '40s' },
+    { n: 'Búlgaro com halter', s: '3x10 por perna', c: 9, i: '40s' },
+    { n: 'Glúteo coice na polia', s: '3x12', c: 15, i: '40s', o: 'Personal: 20 kg' },
+    { n: 'Abdução de quadril máquina', s: '4x15', c: 40, i: '40s' },
+    { n: '💃🏾 FitDance (aula)', s: '11h · 60 min', c: 0 } ] }
+};
+// Abas na ordem da semana, igual ao Hevy
+var TREINO_ORDEM = ['A', 'NAT', 'C', 'D', 'B', 'A2'];
+// Locais
+var LOCAIS = {
+  miguel: 'Panobianco Miguel Yunes · Av. Miguel Yunes, 351',
+  novo:   'Panobianco Novo Horizonte · Av. Paulo Guilguer Reimberg, 2300',
+  cross:  'Bronkos Race (CrossFit, ao lado da Panobianco) · Av. Miguel Yunes, 351',
+  peralta:'Peralta Marajoara · Av. Sgt. Lourival Alves de Sousa, 90'
+};
+// Semana padrão (0 = seg … 6 = dom), igual ao Google Agenda (presencial ter/qua)
+var TREINO_SEMANA = [
+  { id: 'A',  ini: 18*60,    fim: 19*60+30, local: 'miguel' },
+  null,
+  { id: 'C',  ini: 19*60+30, fim: 21*60,    local: 'miguel' },
+  { id: 'D',  ini: 18*60,    fim: 19*60,    local: 'peralta' }, // quinta: D + natação no mesmo lugar
+  { id: 'B',  ini: 18*60,    fim: 19*60,    local: 'miguel' },
+  { id: 'A2', ini: 9*60+30,  fim: 10*60+50, local: 'novo' },
+  null
+];
+// Aulas além da musculação (a partir da data indicada)
+var ATIVIDADES_EXTRAS = [
+  { dia: 1, desde: '2026-12-15', nome: '🏊🏾‍♀️ Natação adulto', ini: 19*60,    fim: 19*60+45, local: 'peralta', sub: 'Touca, óculos, maiô, chinelo e toalha' },
+  { dia: 3, desde: '2026-12-17', nome: '🏊🏾‍♀️ Natação adulto', ini: 19*60+45, fim: 20*60+30, local: 'peralta', sub: 'Touca, óculos, maiô, chinelo e toalha' },
+  { dia: 4, desde: '2027-01-08', nome: '🔥 CrossFit · Bronkos Race', ini: 19*60, fim: 20*60, local: 'cross', sub: 'Logo depois do treino B (sem a esteira) · Wellhub a partir do Silver' },
+  { dia: 5, desde: '2027-01-09', nome: '💃🏾 FitDance', ini: 11*60, fim: 12*60, local: 'novo', sub: 'Logo depois do A2' }
+];
+// Exceções por data (AAAA-MM-DD). id null = sem musculação nesse dia.
+var TREINO_EXCECOES = {
+  '2026-12-08': { id: null, motivo: 'TCC + assembleia e presencial às 5h no dia seguinte — descanso' },
+  '2026-12-10': { id: 'D',  ini: 19*60+30, fim: 21*60, local: 'miguel' },
+  '2026-12-11': { id: 'B',  ini: 19*60+30, fim: 21*60, local: 'miguel' },
+  '2026-12-12': { id: 'A2', ini: 11*60,    fim: 13*60, local: 'novo' },
+  '2026-12-19': { id: null, motivo: 'Véspera da Corrida Naruto + retirada do kit 10h — só mobilidade leve' },
+  '2026-12-24': { id: 'D',  ini: 10*60, fim: 11*60, local: 'miguel', motivo: 'Panobianco aberta só das 8h às 14h' },
+  '2026-12-25': { id: null, motivo: 'Natal — Panobianco fechada (treino B foi para domingo 27/12)' },
+  '2026-12-27': { id: 'B',  ini: 10*60, fim: 11*60+30, local: 'miguel', motivo: 'B movido de 25/12' },
+  '2026-12-31': { id: 'D',  ini: 10*60, fim: 11*60, local: 'miguel', motivo: 'Panobianco aberta só das 8h às 14h' },
+  '2027-01-01': { id: null, motivo: 'Ano Novo — Panobianco fechada (treino B foi para domingo 03/01)' },
+  '2027-01-03': { id: 'B',  ini: 10*60, fim: 11*60+30, local: 'miguel', motivo: 'B movido de 01/01' }
+};
+// Até 07/01 o B de sexta inclui a esteira (até 19h30); a partir de 08/01 o CrossFit das 19h substitui a esteira
+function ajustaSlotCross(iso, slot) {
+  if (slot && slot.id === 'B' && iso < '2027-01-08' && !TREINO_EXCECOES[iso]) return Object.assign({}, slot, { fim: 19*60+30 });
+  return slot;
+}
+function extrasDoDia(d) {
+  var iso = isoLocal(d), idx = (d.getDay() + 6) % 7;
+  return ATIVIDADES_EXTRAS.filter(function(x) { return x.dia === idx && iso >= x.desde; });
+}
+var AGENDA_AVISOS = [
+  { d: '2026-12-08', t: '🎓 TCC 16h30–18h30 → 🍱 jantar às 19h (marmita) → 🏢 assembleia 19h45. Sem treino hoje: amanhã é presencial às 5h.' },
+  { d: '2026-12-09', t: '🎓 Enviar versão revisada do TCC até 17h. 🏋🏾‍♀️ Treino C às 19h30.' },
+  { d: '2026-12-12', t: '🏋🏾‍♀️ A2 às 11h → almoço 13h30. 💅 Unha 16h–19h: leve o lanche da tarde.' },
+  { d: '2026-12-19', t: '🎽 Retirada do kit 10h–11h (Pq. da Cidade). Sem musculação. Jantar com arroz/batata — carboidrato pra corrida. 💅 Sobrancelha 17h.' },
+  { d: '2026-12-20', t: '🏃🏾‍♀️ Corrida Naruto 7h50 (Villa-Lobos). Café leve às 6h (pão + queijo ou tapioca). Dia sem musculação.' }
+];
+
+function isoLocal(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function dateForWeekIdx(idx) {
+  // window.__calBase permite calcular qualquer semana (usado pela agenda Dia/Semana/Mês)
+  var d = window.__calBase ? new Date(window.__calBase) : new Date(); d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + idx);
+  return d;
+}
+function getTreinoSlot(idx) {
+  var iso = isoLocal(dateForWeekIdx(idx));
+  var base = TREINO_SEMANA[idx];
+  var ex = TREINO_EXCECOES[iso];
+  var slot = ex ? (ex.id ? ex : null) : base;
+  if (!slot) return null;
+  slot = ajustaSlotCross(iso, slot);
+  return { id: slot.id, nome: TREINOS[slot.id].nome, ini: slot.ini, fim: slot.fim, motivo: ex && ex.motivo, local: slot.local || 'miguel' };
+}
+// Presencial fora do padrão (ter/qua a partir de 14/12), conforme Google Agenda
+var PRESENCIAL_EXCECOES = { '2026-12-07': false, '2026-12-09': true, '2026-12-10': true };
+function isPresencial(idx, data) {
+  var iso = isoLocal(dateForWeekIdx(idx));
+  return PRESENCIAL_EXCECOES.hasOwnProperty(iso) ? PRESENCIAL_EXCECOES[iso] : !!data.escritorio[idx];
+}
+function treinoDoDia(idx, data) {
+  var iso = isoLocal(dateForWeekIdx(idx));
+  if (TREINO_EXCECOES[iso]) return getTreinoSlot(idx);
+  return data.treino[idx] ? getTreinoSlot(idx) : null;
+}
+function getTreinoMotivo(idx) {
+  var ex = TREINO_EXCECOES[isoLocal(dateForWeekIdx(idx))];
+  return ex && ex.motivo ? ex.motivo : '';
+}
+
+function getTreinoLog() { try { return JSON.parse(localStorage.getItem(TREINO_LOG_KEY)) || {}; } catch (e) { return {}; } }
+function saveTreinoLog(obj) {
+  localStorage.setItem(TREINO_LOG_KEY, JSON.stringify(obj));
+  if (typeof scheduleCloudSync === 'function' && getGhToken()) scheduleCloudSync();
+}
+
+var treinoTabAtual = null;
+function treinoIdHoje() {
+  var slot = getTreinoSlot(aguaTodayIdx());
+  if (slot) return slot.id;
+  var nadaHoje = extrasDoDia(new Date()).some(function(x) { return /Nata/.test(x.nome); });
+  return nadaHoje ? 'NAT' : null;
+}
+function treinoTabHoje() { return treinoIdHoje() || 'A'; }
+function ultimaCarga(log, tid, exIdx, hojeIso) {
+  var datas = Object.keys(log).filter(function(d) { return d < hojeIso && log[d][tid] && log[d][tid][exIdx] && log[d][tid][exIdx].kg; }).sort();
+  if (!datas.length) return null;
+  var d = datas[datas.length - 1];
+  return { kg: log[d][tid][exIdx].kg, data: d.slice(8, 10) + '/' + d.slice(5, 7) };
+}
+function renderTreino() {
+  if (!treinoTabAtual) treinoTabAtual = treinoTabHoje();
+  var hojeSlot = getTreinoSlot(aguaTodayIdx());
+  var idHoje = treinoIdHoje();
+  document.getElementById('treino-tabs').innerHTML = TREINO_ORDEM.map(function(id) {
+    var marcaHoje = idHoje === id ? ' •' : '';
+    var rot = TREINOS[id].hevy.split(' · ')[1] + ' · ' + (id === 'NAT' ? '🏊🏾‍♀️' : id);
+    return '<button class="mrm-tab-btn' + (id === treinoTabAtual ? ' active' : '') + '" onclick="treinoSwitchTab(\'' + id + '\')">' + rot + marcaHoje + '</button>';
+  }).join('');
+
+  var t = TREINOS[treinoTabAtual];
+  var hojeIso = isoLocal(new Date());
+  var log = getTreinoLog();
+  var reg = (log[hojeIso] && log[hojeIso][treinoTabAtual]) || {};
+  var feitos = t.ex.filter(function(e, i) { return reg[i] && reg[i].done; }).length;
+  var dias = ROTINA_DIAS.filter(function(d, i) { return TREINO_SEMANA[i] && TREINO_SEMANA[i].id === treinoTabAtual; });
+
+  var html = '<div class="option-label">' + t.nome + (dias.length ? ' — ' + dias.join('/') : '') + ' · ' + t.cardio + '</div>' +
+    '<div class="tip" style="margin-bottom:8px;">📲 No Hevy: rotina "' + t.hevy + '"</div>';
+  html += '<div class="tip" style="margin-bottom:8px;">Hoje: ' + feitos + ' de ' + t.ex.length + ' feitos' +
+    (hojeSlot ? (hojeSlot.id === treinoTabAtual ? ' · ✅ é o treino de hoje (' + fmtHora(hojeSlot.ini) + ')' : ' · treino de hoje: ' + hojeSlot.nome) : idHoje === 'NAT' ? (treinoTabAtual === 'NAT' ? ' · ✅ hoje é natação' : ' · hoje: natação') : ' · hoje é descanso' + (getTreinoMotivo(aguaTodayIdx()) ? ' (' + getTreinoMotivo(aguaTodayIdx()) + ')' : '')) + '</div>';
+  html += t.ex.map(function(e, i) {
+    var r = reg[i] || {};
+    var ult = ultimaCarga(log, treinoTabAtual, i, hojeIso);
+    var prescr = e.c ? (e.c + ' kg') : (/min|até a falha|s cada|x\d+s|barra/.test(e.s) ? '' : 'sem carga');
+    return '<div class="item' + (r.done ? ' checked' : '') + '" style="flex-wrap:wrap;gap:6px 10px;">' +
+      '<div class="item-checkbox" onclick="treinoToggle(' + i + ')"></div>' +
+      '<span class="item-name" onclick="treinoToggle(' + i + ')" style="flex:1;min-width:150px;">' + e.n +
+        '<br><span style="font-size:11.5px;color:var(--muted);">' + e.s + (prescr ? ' · ' + prescr : '') + (e.i ? ' · desc. ' + e.i : '') + (e.o ? ' · ' + e.o : '') +
+        (ult ? ' · última: ' + ult.kg + ' kg (' + ult.data + ')' : '') + '</span></span>' +
+      (e.c !== 0 ? '<input type="number" step="0.5" min="0" class="extra-input-kcal" style="width:74px;" placeholder="kg" value="' + (r.kg || '') + '" onchange="treinoCarga(' + i + ', this.value)" onclick="event.stopPropagation()">' : '') +
+      '</div>';
+  }).join('');
+  document.getElementById('treino-body').innerHTML = html;
+  renderTreinoHist();
+}
+function treinoSwitchTab(id) { treinoTabAtual = id; renderTreino(); }
+function treinoRegistro(log, i) {
+  var hojeIso = isoLocal(new Date());
+  log[hojeIso] = log[hojeIso] || {};
+  log[hojeIso][treinoTabAtual] = log[hojeIso][treinoTabAtual] || {};
+  log[hojeIso][treinoTabAtual][i] = log[hojeIso][treinoTabAtual][i] || {};
+  return log[hojeIso][treinoTabAtual][i];
+}
+function treinoToggle(i) {
+  var log = getTreinoLog(); var r = treinoRegistro(log, i);
+  r.done = !r.done; saveTreinoLog(log); renderTreino();
+}
+function treinoCarga(i, v) {
+  var log = getTreinoLog(); var r = treinoRegistro(log, i);
+  var kg = parseFloat(String(v).replace(',', '.'));
+  if (isNaN(kg) || kg <= 0) delete r.kg; else { r.kg = kg; r.done = true; }
+  saveTreinoLog(log); renderTreino();
+}
+function renderTreinoHist() {
+  var log = getTreinoLog();
+  var linhas = [];
+  Object.keys(log).sort().reverse().slice(0, 14).forEach(function(d) {
+    Object.keys(log[d]).forEach(function(tid) {
+      if (!TREINOS[tid]) return;
+      var total = TREINOS[tid].ex.length;
+      var feitos = Object.keys(log[d][tid]).filter(function(k) { return log[d][tid][k].done; }).length;
+      if (!feitos) return;
+      linhas.push('<div class="tip" style="margin:4px 0;">' + d.slice(8, 10) + '/' + d.slice(5, 7) + ' — ' + TREINOS[tid].nome + ': ' + feitos + '/' + total + ' exercícios</div>');
+    });
+  });
+  document.getElementById('treino-hist').innerHTML = linhas.length
+    ? '<div class="divider-line" style="margin-top:12px;"></div><div class="option-label">Últimos treinos</div>' + linhas.join('')
+    : '';
+}
+
+// ── Agenda (Dia / Semana / Mês) + Google Agenda ──
+var CAL_VIEW_KEY = 'agenda_view_v1';
+var GCAL_CLIENT_KEY = 'gcal_client_id_v1';
+var GCAL_TOKEN_KEY = 'gcal_token_v1';
+var calView = (function() { try { return localStorage.getItem(CAL_VIEW_KEY) || 'dia'; } catch (e) { return 'dia'; } })();
+var calRef = new Date(); calRef.setHours(12, 0, 0, 0);
+var gcalCache = {};       // range -> [eventos]
+var gcalCalendars = null; // [{id, summary, color}]
+var gcalLoading = false;
+var gcalErro = '';
+var gcalTokenClient = null;
+
+var MESES_CURTOS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+var MESES_LONGOS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+function weekIdxOf(d) { return (d.getDay() + 6) % 7; }
+function sameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function withDate(d, fn) { window.__calBase = d; try { return fn(weekIdxOf(d)); } finally { window.__calBase = null; } }
+function hhmm(min) { return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0'); }
+function escHtml(s) { return String(s || '').replace(/[&<>"]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+// ── Google (Google Identity Services, só leitura) ──
+function gcalClientId() { try { return localStorage.getItem(GCAL_CLIENT_KEY) || ''; } catch (e) { return ''; } }
+function gcalToken() {
+  try {
+    var t = JSON.parse(localStorage.getItem(GCAL_TOKEN_KEY));
+    return t && t.exp > Date.now() + 60000 ? t.token : '';
+  } catch (e) { return ''; }
+}
+function gcalTemTokenVencido() { try { return !!localStorage.getItem(GCAL_TOKEN_KEY) && !gcalToken(); } catch (e) { return false; } }
+function gcalLoadGis(cb) {
+  if (window.google && google.accounts && google.accounts.oauth2) return cb();
+  var sc = document.createElement('script');
+  sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+  sc.onload = cb; sc.onerror = function() { gcalErro = 'Não consegui carregar o login do Google.'; calRender(); };
+  document.head.appendChild(sc);
+}
+function gcalConectar() {
+  var cid = gcalClientId();
+  if (!cid) {
+    cid = prompt('Cole o Client ID OAuth do Google (o mesmo do app de estudos).\nNo Google Cloud Console, adicione a origem deste app em "Origens JavaScript autorizadas".', '');
+    if (!cid) return;
+    localStorage.setItem(GCAL_CLIENT_KEY, cid.trim());
+    cid = cid.trim();
+  }
+  gcalLoadGis(function() {
+    gcalTokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: cid,
+      scope: 'https://www.googleapis.com/auth/calendar.readonly',
+      callback: function(resp) {
+        if (resp.error) { gcalErro = 'Login do Google cancelado ou recusado.'; calRender(); return; }
+        localStorage.setItem(GCAL_TOKEN_KEY, JSON.stringify({ token: resp.access_token, exp: Date.now() + (resp.expires_in || 3600) * 1000 }));
+        gcalErro = ''; gcalCache = {}; gcalCalendars = null;
+        calRender();
+      }
+    });
+    gcalTokenClient.requestAccessToken({ prompt: gcalTemTokenVencido() ? '' : 'consent' });
+  });
+}
+function gcalDesconectar() {
+  var t = gcalToken();
+  if (t && window.google && google.accounts) google.accounts.oauth2.revoke(t, function() {});
+  localStorage.removeItem(GCAL_TOKEN_KEY);
+  gcalCache = {}; gcalCalendars = null; calRender();
+}
+function gcalTrocarClientId() {
+  var cid = prompt('Client ID OAuth do Google:', gcalClientId());
+  if (cid === null) return;
+  if (cid.trim()) localStorage.setItem(GCAL_CLIENT_KEY, cid.trim()); else localStorage.removeItem(GCAL_CLIENT_KEY);
+  localStorage.removeItem(GCAL_TOKEN_KEY); gcalCache = {}; calRender();
+}
+async function gcalApi(path) {
+  var res = await fetch('https://www.googleapis.com/calendar/v3' + path, { headers: { Authorization: 'Bearer ' + gcalToken() } });
+  if (res.status === 401) { localStorage.setItem(GCAL_TOKEN_KEY, JSON.stringify({ token: '', exp: 0 })); throw new Error('expirou'); }
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+async function gcalFetchRange(ini, fim) {
+  var key = isoLocal(ini) + '_' + isoLocal(fim);
+  if (gcalCache[key] || gcalLoading || !gcalToken()) return;
+  gcalLoading = true;
+  try {
+    if (!gcalCalendars) {
+      var lista = await gcalApi('/users/me/calendarList?minAccessRole=reader');
+      var prim = (lista.items || []).filter(function(c) { return c.primary; })[0];
+      if (prim) localStorage.setItem(GCAL_HINT_KEY, prim.id);
+      gcalCalendars = (lista.items || []).filter(function(c) {
+        return c.selected !== false && !/#contacts@/.test(c.id) && !/birthday|aniversário/i.test(c.summary || '');
+      }).map(function(c) { return { id: c.id, summary: c.summaryOverride || c.summary, color: c.backgroundColor || '#8B5E3C' }; });
+    }
+    var tMin = new Date(ini); tMin.setHours(0, 0, 0, 0);
+    var tMax = new Date(fim); tMax.setHours(23, 59, 59, 0);
+    var todos = [];
+    await Promise.all(gcalCalendars.map(async function(cal) {
+      var q = '?singleEvents=true&orderBy=startTime&maxResults=250&timeMin=' + encodeURIComponent(tMin.toISOString()) + '&timeMax=' + encodeURIComponent(tMax.toISOString());
+      var r = await gcalApi('/calendars/' + encodeURIComponent(cal.id) + '/events' + q);
+      (r.items || []).forEach(function(ev) {
+        if (ev.status === 'cancelled') return;
+        var allDay = !!(ev.start && ev.start.date);
+        var s = allDay ? new Date(ev.start.date + 'T12:00:00') : new Date(ev.start.dateTime);
+        var e = allDay ? new Date(ev.end.date + 'T12:00:00') : new Date(ev.end.dateTime);
+        todos.push({ id: (ev.id || '') + '@' + (cal.id || cal.summary), titulo: ev.summary || '(sem título)', ini: s, fim: e, allDay: allDay, cal: cal.summary, cor: cal.color, local: ev.location || '' });
+      });
+    }));
+    gcalCache[key] = todos;
+    gcalErro = '';
+  } catch (err) {
+    gcalErro = err.message === 'expirou' ? 'A conexão com o Google expirou.' : 'Erro ao buscar eventos do Google (' + err.message + ').';
+  }
+  gcalLoading = false;
+  calRender();
+}
+function gcalEventosDoDia(d) {
+  var out = [];
+  Object.keys(gcalCache).forEach(function(k) {
+    var p = k.split('_');
+    if (isoLocal(d) < p[0] || isoLocal(d) > p[1]) return;
+    gcalCache[k].forEach(function(ev) {
+      var dIni = new Date(d); dIni.setHours(0, 0, 0, 0);
+      var dFim = addDays(dIni, 1);
+      if (ev.allDay ? (ev.ini < dFim && addDays(ev.fim, 0) > dIni && isoLocal(ev.fim) !== isoLocal(d)) || isoLocal(ev.ini) === isoLocal(d)
+                    : (ev.ini < dFim && ev.fim > dIni)) {
+        // o mesmo evento pode estar em mais de um intervalo do cache (dia/semana/mês): conta 1 vez só
+        if (!out.some(function(o) { return o === ev || (o.id && o.id === ev.id && +o.ini === +ev.ini); })) out.push(ev);
+      }
+    });
+  });
+  return out;
+}
+function gcalTemDadosPara(d) {
+  return Object.keys(gcalCache).some(function(k) { var p = k.split('_'); return isoLocal(d) >= p[0] && isoLocal(d) <= p[1]; });
+}
+
+// ── Itens do dia: Google + plano ──
+var CAL_CORES = { refeicao: '#5C6E3F', treino: '#8B5E3C', trabalho: '#6B7FA8', sono: '#8A7BB0', casa: '#C9A227', aviso: '#5C6E3F' };
+function calItensDoDia(d) {
+  var data = getRotina();
+  var google = gcalEventosDoDia(d);
+  var temGoogle = gcalTemDadosPara(d);
+  return withDate(d, function(idx) {
+    var itens = [], dicas = [], diaTodo = [];
+    var t = getMealTimesForDay(idx, data);
+    var slot = treinoDoDia(idx, data);
+    var cobreAlmoco = false, cobreTreino = false;
+
+    google.forEach(function(ev) {
+      if (ev.allDay) { diaTodo.push(ev); return; }
+      var ini = sameDay(ev.ini, d) ? ev.ini.getHours() * 60 + ev.ini.getMinutes() : 0;
+      var fim = sameDay(ev.fim, d) ? ev.fim.getHours() * 60 + ev.fim.getMinutes() : 24 * 60;
+      var it = { ini: ini, fim: fim, titulo: ev.titulo, tag: '📅 ' + ev.cal, cor: ev.cor, sub: '' };
+      if (/academia|treino/i.test(ev.titulo)) {
+        cobreTreino = true;
+        if (slot) { it.titulo += ' · ' + slot.nome; it.sub = 'Cardio: ' + TREINOS[slot.id].cardio; it.treinoId = slot.id; }
+        else it.sub = 'Sem treino previsto no plano pra hoje — ' + (getTreinoMotivo(idx) || 'descanso');
+      }
+      if (/almo[çc]o/i.test(ev.titulo)) { cobreAlmoco = true; var cdA = (typeof MRM_CARDAPIO !== 'undefined' && MRM_CARDAPIO) ? MRM_CARDAPIO[idx] : null; it.sub = cdA ? cdA.alm.map(function(x, j) { return j ? x.charAt(0).toLowerCase() + x.slice(1) : x; }).join(' + ') + ' (à vontade) + salada com 1 fio de azeite' : MEAL_SCHEDULE_INFO[2].suggestion; }
+      itens.push(it);
+    });
+
+    var nomes = ['cafe', 'lanche-manha', 'almoco', 'lanche-tarde', 'jantar', 'ceia'];
+    // Se já existe um evento do Google para a refeição (perto do horário), não repete: junta os dois
+    var MEAL_RX = [/caf[eé]/i, /lanche (da manh|pr[eé]-treino)/i, /almo[çc]o/i, /lanche da tarde/i, /jantar|refei[çc][ãa]o livre/i, /ceia/i];
+    function googleDaRefeicao(i) {
+      return itens.filter(function(it) { return it.tag && it.tag.indexOf('📅') === 0 && MEAL_RX[i].test(it.titulo) && Math.abs(it.ini - t[i]) <= 120; })[0];
+    }
+    MEAL_SCHEDULE_INFO.forEach(function(m, i) {
+      if (i === 2 && cobreAlmoco) return;
+      var evG = googleDaRefeicao(i);
+      if (evG) {
+        var subG = m.suggestion;
+        var cardG = (typeof MRM_CARDAPIO !== 'undefined' && MRM_CARDAPIO) ? MRM_CARDAPIO[idx] : null;
+        if (cardG && i === 4) subG = cardG.jan.map(function(x, j) { return j ? x.charAt(0).toLowerCase() + x.slice(1) : x; }).join(' + ');
+        if (!/livre/i.test(evG.titulo)) evG.sub = subG;
+        evG.mealId = nomes[i];
+        return;
+      }
+      if (i === 5 && t[4] >= 21 * 60) return;
+      var sub = m.suggestion;
+      var card = (typeof MRM_CARDAPIO !== 'undefined' && MRM_CARDAPIO) ? MRM_CARDAPIO[idx] : null;
+      if (card && i === 2) sub = card.alm.map(function(x, j) { return j ? x.charAt(0).toLowerCase() + x.slice(1) : x; }).join(' + ') + ' (à vontade) + salada com 1 fio de azeite';
+      if (card && i === 4) sub = card.jan.map(function(x, j) { return j ? x.charAt(0).toLowerCase() + x.slice(1) : x; }).join(' + ');
+      itens.push({ ini: t[i], fim: null, titulo: m.emoji + ' ' + m.label + (i === 5 ? ' (opcional)' : ''), sub: sub, tag: 'Refeição', cor: CAL_CORES.refeicao, compacto: true, mealId: nomes[i] });
+    });
+    if (slot && !cobreTreino) itens.push({ ini: slot.ini, fim: slot.fim, titulo: '🏋🏾‍♀️ ' + slot.nome, sub: '📍 ' + LOCAIS[slot.local] + ' · cardio: ' + TREINOS[slot.id].cardio, tag: 'Treino', cor: CAL_CORES.treino, treinoId: slot.id });
+    extrasDoDia(d).forEach(function(x) {
+      var jaNoGoogle = google.some(function(ev) { return fdNorm(ev.titulo).indexOf(fdNorm(x.nome.replace(/^\S+\s/, '')).split(' ')[0]) >= 0; });
+      if (!jaNoGoogle) itens.push({ ini: x.ini, fim: x.fim, titulo: x.nome, sub: '📍 ' + LOCAIS[x.local] + ' · ' + x.sub, tag: 'Aula', cor: CAL_CORES.treino });
+    });
+    if (!temGoogle) {
+      if (isPresencial(idx, data)) itens.push({ ini: 5 * 60, fim: 16 * 60, titulo: '🏢 Presencial', sub: 'Leve marmita, fruta + castanha e o lanche da tarde', tag: 'Trabalho', cor: CAL_CORES.trabalho });
+      if (idx <= 4) {
+        itens.push({ ini: 8 * 60 + 45, fim: 9 * 60 + 15, titulo: '💻 Daily', tag: 'Trabalho', cor: CAL_CORES.trabalho, compacto: true });
+        itens.push({ ini: 13 * 60 + 30, fim: 14 * 60, titulo: '📚 Estudar', tag: 'Trabalho', cor: CAL_CORES.trabalho, compacto: true });
+      }
+    }
+    if (isEvolucaoDia(d) && !google.some(function(ev) { return /evolu/i.test(ev.titulo); })) itens.push({ ini: 7 * 60, fim: 7 * 60 + 30, titulo: 'Preencher form de evolução 🍗', sub: 'Antes do café: peso em jejum + fotos (frente, lado, costas) + form', tag: 'Evolução', cor: CAL_CORES.casa });
+    var mm = MINI_METAS.filter(function(m) { return m.d === isoLocal(d); })[0];
+    if (mm) dicas.push({ rotulo: 'Mini meta', texto: fmtPeso(mm.kg) + ' kg' + (mm.obs ? ' — ' + mm.obs : '') });
+    else if (idx === 4 && !google.some(function(ev) { return /pesagem/i.test(ev.titulo); })) itens.push({ ini: 7 * 60, fim: 7 * 60 + 10, titulo: '⚖️ Pesagem', sub: 'Em jejum, depois do banheiro — registre no Controle de Peso', tag: 'Hábito', cor: CAL_CORES.casa, compacto: true });
+    if (idx === 6 && !google.some(function(ev) { return /marmita/i.test(ev.titulo); })) itens.push({ ini: 17 * 60, fim: 18 * 60 + 30, titulo: '🍱 Compras + marmitas da semana', sub: '120 g proteína + 80 g arroz + 100 g feijão + legumes', tag: 'Casa', cor: CAL_CORES.casa });
+    var amanha = addDays(d, 1);
+    var presAmanha = withDate(amanha, function(i2) { return isPresencial(i2, data); });
+    window.__calBase = d;
+    if (presAmanha && !google.some(function(ev) { return /deitar|dormir/i.test(ev.titulo); })) itens.push({ ini: 22 * 60, fim: null, titulo: '😴 Deitar', sub: 'Presencial amanhã cedo — meta de 7–8h de sono', tag: 'Sono', cor: CAL_CORES.sono, compacto: true });
+
+    if (!slot && getTreinoMotivo(idx)) dicas.push({ rotulo: 'Treino', texto: getTreinoMotivo(idx) });
+    AGENDA_AVISOS.filter(function(a) { return a.d === isoLocal(d); }).forEach(function(a) { dicas.push({ rotulo: 'Lembrete', texto: a.t }); });
+
+    itens.sort(function(a, b) { return (a.ini - b.ini) || ((b.tag === 'Evolução') - (a.tag === 'Evolução')); });
+    return { itens: itens, dicas: dicas, diaTodo: diaTodo, slot: slot };
+  });
+}
+
+// ── Render ──
+function calRangeAtual() {
+  if (calView === 'dia') return [calRef, calRef];
+  if (calView === 'semana') { var s = addDays(calRef, -weekIdxOf(calRef)); return [s, addDays(s, 6)]; }
+  var p = new Date(calRef.getFullYear(), calRef.getMonth(), 1, 12);
+  var ini = addDays(p, -weekIdxOf(p));
+  return [ini, addDays(ini, 41)];
+}
+function calSetView(v) { calView = v; try { localStorage.setItem(CAL_VIEW_KEY, v); } catch (e) {} calRender(); }
+function calHoje() { calRef = new Date(); calRef.setHours(12, 0, 0, 0); calRender(); }
+function calNav(dir) {
+  if (calView === 'dia') calRef = addDays(calRef, dir);
+  else if (calView === 'semana') calRef = addDays(calRef, 7 * dir);
+  else calRef = new Date(calRef.getFullYear(), calRef.getMonth() + dir, 1, 12);
+  calRender();
+}
+function calAbrirDia(iso) { var p = iso.split('-'); calRef = new Date(+p[0], +p[1] - 1, +p[2], 12); calSetView('dia'); }
+function calAbrirTreino(id) {
+  treinoTabAtual = id; renderTreino();
+  var sec = document.getElementById('treino-section');
+  if (sec && sec.classList.contains('collapsed')) toggleHistSection(sec.querySelector('.hist-header'));
+  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function calCardHtml(it, estado) {
+  var hora = hhmm(it.ini) + (it.fim ? '–' + hhmm(it.fim) : '');
+  var clique = it.treinoId ? ' onclick="calAbrirTreino(\'' + it.treinoId + '\')" style="cursor:pointer;border-left-color:' + it.cor + '"' : ' style="border-left-color:' + it.cor + '"';
+  return '<div class="cal-ev' + (it.compacto ? ' compacto' : '') + (estado ? ' ' + estado : '') + '"' + clique + '>' +
+    (estado === 'agora' ? '<span class="cal-agora">agora</span>' : '') +
+    '<div class="cal-ev-main"><div class="cal-ev-title">' + escHtml(it.titulo) + '</div>' +
+    '<div class="cal-ev-meta"><span class="cal-chip">🕒 ' + hora + '</span>' + (it.sub ? '<span class="cal-ev-sub">' + escHtml(it.sub) + '</span>' : '') + '</div></div>' +
+    '<span class="cal-ev-tag">' + escHtml(it.tag) + '</span></div>';
+}
+function calGBarHtml() {
+  if (gcalToken()) {
+    return '<span class="cal-gdot ok"></span>Google Agenda conectado' + (gcalLoading ? ' · carregando…' : '') +
+      ' · atualiza sozinho a cada 5 min · <a href="#" onclick="gcalCache={};calRender();return false;">atualizar agora</a> · <a href="#" onclick="gcalDesconectar();return false;">desconectar</a>' +
+      (gcalErro ? '<br><span class="cal-gerr">' + escHtml(gcalErro) + '</span>' : '');
+  }
+  if (gcalTemTokenVencido() && gcalClientId()) {
+    return '<span class="cal-gdot warn"></span>Renovando acesso ao Google no próximo toque na tela… · <a href="#" onclick="gcalConectar();return false;">reconectar agora</a>';
+  }
+  return '<span class="cal-gdot"></span>Mostrando só o plano · <a href="#" onclick="gcalConectar();return false;">conectar Google Agenda</a>' +
+    (gcalClientId() ? ' · <a href="#" onclick="gcalTrocarClientId();return false;">trocar Client ID</a>' : '') +
+    (gcalErro ? '<br><span class="cal-gerr">' + escHtml(gcalErro) + '</span>' : '');
+}
+function calRender() {
+  var body = document.getElementById('cal-body');
+  if (!body) return;
+  var hoje = new Date();
+  var r = calRangeAtual();
+  if (gcalToken()) gcalFetchRange(r[0], r[1]);
+
+  document.querySelectorAll('#cal-seg button').forEach(function(b) { b.classList.toggle('active', b.dataset.v === calView); });
+  document.getElementById('cal-title').textContent = calView === 'dia' ? 'Dia' : (calView === 'semana' ? 'Semana' : 'Mês');
+  var rangeTxt;
+  if (calView === 'dia') rangeTxt = ROTINA_DIAS_LONGOS[weekIdxOf(calRef)] + ', ' + calRef.getDate() + ' ' + MESES_CURTOS[calRef.getMonth()] + ' ' + calRef.getFullYear();
+  else if (calView === 'semana') rangeTxt = r[0].getDate() + ' ' + MESES_CURTOS[r[0].getMonth()] + ' – ' + r[1].getDate() + ' ' + MESES_CURTOS[r[1].getMonth()] + ' ' + r[1].getFullYear();
+  else rangeTxt = MESES_LONGOS[calRef.getMonth()] + ' ' + calRef.getFullYear();
+  document.getElementById('cal-range').textContent = rangeTxt;
+  document.getElementById('cal-gbar').innerHTML = calGBarHtml();
+
+  if (calView === 'dia') {
+    var info = calItensDoDia(calRef);
+    var h = '<div class="cal-day-head"><div class="cal-day-name">' + ROTINA_DIAS_LONGOS[weekIdxOf(calRef)] +
+      (sameDay(calRef, hoje) ? ' <span class="cal-hoje-pill">hoje</span>' : '') + '</div>' +
+      '<div class="cal-day-date">' + calRef.getDate() + ' de ' + MESES_CURTOS[calRef.getMonth()] + '</div></div><div class="cal-day-list">';
+    h += info.diaTodo.map(function(ev) { return '<div class="cal-allday" style="border-color:' + ev.cor + '">📅 ' + escHtml(ev.titulo) + ' <span>· dia todo · ' + escHtml(ev.cal) + '</span></div>'; }).join('');
+    var ehHoje = sameDay(calRef, hoje), nowMin = hoje.getHours() * 60 + hoje.getMinutes();
+    var idxAgora = -1;
+    if (ehHoje) info.itens.forEach(function(it, k) { if (it.ini <= nowMin) idxAgora = k; });
+    h += info.itens.map(function(it, k) {
+      var est = '';
+      if (ehHoje) {
+        var fimIt = it.fim || (info.itens[k + 1] ? info.itens[k + 1].ini : it.ini + 30);
+        if (it.ini <= nowMin && nowMin < fimIt) est = 'agora';
+        else if (fimIt <= nowMin) est = 'passou';
+      }
+      return calCardHtml(it, est);
+    }).join('');
+    h += info.dicas.map(function(dc) { return '<div class="cal-hint"><span class="cal-gdot ok"></span><b>' + dc.rotulo + ':</b> ' + escHtml(dc.texto) + '</div>'; }).join('');
+    body.innerHTML = h + '</div>';
+  } else if (calView === 'semana') {
+    var cols = [];
+    for (var i = 0; i < 7; i++) {
+      var d = addDays(r[0], i);
+      var inf = calItensDoDia(d);
+      cols.push('<div class="cal-wk-col' + (sameDay(d, hoje) ? ' hoje' : '') + '" onclick="calAbrirDia(\'' + isoLocal(d) + '\')">' +
+        '<div class="cal-wk-head">' + ROTINA_DIAS[i] + ' <b>' + d.getDate() + '</b></div>' +
+        inf.diaTodo.map(function(ev) { return '<div class="cal-wk-ev" style="border-left-color:' + ev.cor + '">' + escHtml(ev.titulo) + '</div>'; }).join('') +
+        inf.itens.filter(function(it) { return !it.compacto || it.tag !== 'Refeição'; }).map(function(it) {
+          return '<div class="cal-wk-ev" style="border-left-color:' + it.cor + '"><span>' + hhmm(it.ini) + '</span> ' + escHtml(it.titulo) + '</div>';
+        }).join('') +
+        (inf.dicas.length ? '<div class="cal-wk-hint">📌 ' + inf.dicas.length + ' lembrete(s)</div>' : '') +
+        '</div>');
+    }
+    body.innerHTML = '<div class="cal-week">' + cols.join('') + '</div><div class="tip" style="margin-top:10px;">Refeições ficam na visão Dia. Toque num dia para abrir.</div>';
+  } else {
+    var cells = ROTINA_DIAS.map(function(dn) { return '<div class="cal-m-dow">' + dn + '</div>'; }).join('');
+    for (var j = 0; j < 42; j++) {
+      var dm = addDays(r[0], j);
+      var im = calItensDoDia(dm);
+      var fora = dm.getMonth() !== calRef.getMonth();
+      var marcas = [];
+      if (im.slot) marcas.push('<span class="cal-m-tag" style="background:' + CAL_CORES.treino + '">' + im.slot.id + '</span>');
+      im.diaTodo.concat(im.itens.filter(function(it) { return it.tag.indexOf('📅') === 0 && !/academia|almo|daily|estudar/i.test(it.titulo); })).slice(0, 2).forEach(function(ev) {
+        marcas.push('<span class="cal-m-ev" style="border-left-color:' + ev.cor + '">' + escHtml(ev.titulo) + '</span>');
+      });
+      if (im.dicas.length) marcas.push('<span class="cal-m-ev" style="border-left-color:' + CAL_CORES.aviso + '">📌 lembrete</span>');
+      cells += '<div class="cal-m-cell' + (fora ? ' fora' : '') + (sameDay(dm, hoje) ? ' hoje' : '') + '" onclick="calAbrirDia(\'' + isoLocal(dm) + '\')">' +
+        '<div class="cal-m-num">' + dm.getDate() + '</div>' + marcas.join('') + '</div>';
+    }
+    body.innerHTML = '<div class="cal-month">' + cells + '</div>';
+  }
+}
+function renderAgendaSemana() { calRender(); }
+// ── Atualização automática da agenda ──
+var GCAL_HINT_KEY = 'gcal_hint_v1';
+var calUltimoDiaHoje = isoLocal(new Date());
+function gcalPrecisaRenovar() {
+  try {
+    var t = JSON.parse(localStorage.getItem(GCAL_TOKEN_KEY));
+    return !!gcalClientId() && !!t && (t.exp - Date.now() < 10 * 60000); // vencido ou vencendo em 10 min
+  } catch (e) { return false; }
+}
+// Navegador só abre o login do Google a partir de um gesto: renova no 1º toque, sem pedir nada.
+function gcalRenovarSilencioso() {
+  if (!gcalPrecisaRenovar()) return;
+  gcalLoadGis(function() {
+    var tc = google.accounts.oauth2.initTokenClient({
+      client_id: gcalClientId(),
+      scope: 'https://www.googleapis.com/auth/calendar.readonly',
+      login_hint: localStorage.getItem(GCAL_HINT_KEY) || undefined,
+      callback: function(resp) {
+        if (resp.error) return;
+        localStorage.setItem(GCAL_TOKEN_KEY, JSON.stringify({ token: resp.access_token, exp: Date.now() + (resp.expires_in || 3600) * 1000 }));
+        gcalErro = ''; gcalCache = {}; calRender();
+      }
+    });
+    tc.requestAccessToken({ prompt: '' });
+  });
+}
+document.addEventListener('pointerdown', function() { if (gcalPrecisaRenovar()) gcalRenovarSilencioso(); }, true);
+
+function calRecarregarGoogle() { if (gcalToken()) { gcalCache = {}; calRender(); } }
+setInterval(calRecarregarGoogle, 5 * 60000);
+document.addEventListener('visibilitychange', function() { if (!document.hidden) { calRecarregarGoogle(); calTickMinuto(); } });
+window.addEventListener('focus', calRecarregarGoogle);
+
+function calTickMinuto() {
+  var hojeIso = isoLocal(new Date());
+  if (hojeIso !== calUltimoDiaHoje) {           // virou o dia
+    if (isoLocal(calRef) === calUltimoDiaHoje) { calRef = new Date(); calRef.setHours(12, 0, 0, 0); }
+    calUltimoDiaHoje = hojeIso; gcalCache = {};
+  }
+  calRender();
+}
+setInterval(calTickMinuto, 60000);
+
+
 // ── Rotina da Semana ──
-var ROTINA_KEY = 'rotina_semana_v1';
+var ROTINA_KEY = 'rotina_semana_v3'; // v3: a partir de 14/12/2026 — presencial ter/qua; treino seg/qua/qui/sex/sáb + natação ter/qui
 var ROTINA_DIAS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
 var ROTINA_DIAS_LONGOS = ['Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado', 'Domingo'];
 var ROTINA_CATS = [
   { id: 'escritorio', icon: '🏢', label: 'Escritório' },
-  { id: 'pos',        icon: '🎓', label: 'Pós' },
+  { id: 'pos',        icon: '🎓', label: 'Pós/estudo' },
   { id: 'treino',     icon: '💪', label: 'Treino' },
   { id: 'influencer', icon: '🎥', label: 'Influencer' }
 ];
 var ROTINA_DEFAULT = {
-  escritorio: [false, true,  false, false, false, false, false],
-  pos:        [false, false, false, true,  false, false, false],
-  treino:     [true,  false, true,  false, true,  false, false],
+  escritorio: [false, true,  true,  false, false, false, false],
+  pos:        [false, false, false, false, false, false, false],
+  treino:     [true,  true,  true,  true,  true,  true,  false],
   influencer: [false, false, false, false, false, false, false]
 };
 
@@ -3584,13 +4405,18 @@ function toggleRotina(catId, idx) {
   saveRotina(data);
   renderRotina();
   renderHorariosDinamico();
+  renderAgendaSemana();
   updateMealTipsDinamico();
   updateMealNowAlert();
   updateAguaTipDinamico();
 }
 
 function updateHojePill(data, hoje) {
-  var ativos = ROTINA_CATS.filter(function(c) { return data[c.id][hoje]; })
+  var ativos = ROTINA_CATS.filter(function(c) {
+      if (c.id === 'escritorio') return isPresencial(hoje, data);
+      if (c.id === 'treino') return !!treinoDoDia(hoje, data);
+      return data[c.id][hoje];
+    })
     .map(function(c) { return c.icon + ' ' + c.label; });
   var agora = new Date();
   var hh = String(agora.getHours()).padStart(2, '0');
@@ -3600,22 +4426,37 @@ function updateHojePill(data, hoje) {
 }
 
 var MEAL_SCHEDULE_INFO = [
-  { emoji: '☕', label: 'Café da manhã',   suggestion: 'pão integral + queijo, tapioca, ou aveia com leite' },
-  { emoji: '🍎', label: 'Lanche da manhã', suggestion: 'fruta, iogurte com whey, ou pão com ovo' },
-  { emoji: '🍚', label: 'Almoço',          suggestion: 'proteína grelhada + arroz/macarrão + feijão + salada' },
-  { emoji: '🍿', label: 'Lanche da tarde', suggestion: 'pipoca, pão com queijo, ou whey com leite' },
-  { emoji: '🍗', label: 'Jantar',          suggestion: 'frango desfiado + arroz/macarrão + legumes' },
-  { emoji: '🌙', label: 'Ceia',            suggestion: 'leite ou iogurte com aveia, ou 1 fruta pequena' }
+  { emoji: '☕', label: 'Café da manhã',   suggestion: '1 pão francês ou integral + 1 fatia de queijo minas + café · OU tapioca média com queijo/frango · OU 3 col. de aveia + 1 ovo mexido + 1 fruta pequena' },
+  { emoji: '🍎', label: 'Lanche da manhã', suggestion: '1 fruta (mamão, uva ou ameixa) + 1 castanha-do-pará' },
+  { emoji: '🍚', label: 'Almoço',          suggestion: '120 g de frango, carne magra ou peixe + 80 g de arroz + 100 g de feijão + legumes à vontade + salada com 1 fio de azeite' },
+  { emoji: '🍿', label: 'Lanche da tarde', suggestion: 'crepioca doce (1 ovo + 1 col. goma + 1 col. cacau 100% + adoçante) · OU pão integral com queijo + 1 quadradinho de chocolate 70% · OU whey com leite e gelo' },
+  { emoji: '🍗', label: 'Jantar',          suggestion: '120 g de frango desfiado ou carne magra + 50 g de arroz (ou 1 batata média ~120 g) + 150 g de legumes' },
+  { emoji: '🌙', label: 'Ceia',            suggestion: 'leite ou iogurte natural + 1 colher de aveia · OU 1 fruta pequena' }
 ];
 
 function getMealTimesForDay(idx, data) {
-  var esc = data.escritorio[idx], pos = data.pos[idx];
-  var cafeStart = esc ? (6 * 60 + 30) : (7 * 60 + 30);
+  // Horários do protocolo (café 7h, lanche 10h, almoço 12h, lanche 16h30, jantar 20h, ceia 22h),
+  // ajustados pelo horário de treino do dia (ver TREINO_SEMANA).
+  var esc = isPresencial(idx, data), pos = data.pos[idx];
+  var slot = treinoDoDia(idx, data);
+  var cafeStart = esc ? (6 * 60) : (7 * 60);
   var lmStart = 10 * 60;
-  var almStart = 12 * 60 + 30;
-  var ltStart = 15 * 60 + 30;
-  var janStart = pos ? (19 * 60) : (esc ? (20 * 60) : (19 * 60 + 30));
-  var ceiStart = 21 * 60 + 30;
+  var extras = extrasDoDia(dateForWeekIdx(idx));
+  var fimManha = 0, fimNoite = slot && slot.ini >= 15 * 60 ? slot.fim : 0;
+  if (slot && slot.ini < 15 * 60) fimManha = slot.fim;
+  extras.forEach(function(x) { if (x.ini < 15 * 60) fimManha = Math.max(fimManha, x.fim); else fimNoite = Math.max(fimNoite, x.fim); });
+  var almStart = (fimManha > 11 * 60 && fimManha <= 14 * 60) ? (fimManha + 30) : (12 * 60);
+  var ltStart = 16 * 60 + 30;
+  var janStart = 20 * 60;
+  if (pos) janStart = 19 * 60;
+  else if (fimNoite > 19 * 60 + 30) janStart = fimNoite + 15;
+  var iniManha = 24 * 60;
+  if (slot && slot.ini < 15 * 60) iniManha = slot.ini;
+  extras.forEach(function(xx) { if (xx.ini < 15 * 60) iniManha = Math.min(iniManha, xx.ini); });
+  if (iniManha <= 10 * 60 + 30 && fimManha > 10 * 60) lmStart = Math.max(cafeStart + 60, iniManha - 45); // lanche vira pré-treino
+  var ceiStart = 22 * 60;
+  var presAmanha = idx < 6 ? isPresencial(idx + 1, data) : !!data.escritorio[0];
+  if (presAmanha) ceiStart = 21 * 60 + 15; // deitar 22h
   return [cafeStart, lmStart, almStart, ltStart, janStart, ceiStart];
 }
 
@@ -3659,10 +4500,8 @@ var AGUA_FASES = [
 ];
 
 function getAguaFaseAtual(idx, data) {
-  var esc = data.escritorio[idx], pos = data.pos[idx];
-  var lmStart = 10 * 60;
-  var almStart = 12 * 60 + 30;
-  var janStart = pos ? (19 * 60) : (esc ? (20 * 60) : (19 * 60 + 30));
+  var t = getMealTimesForDay(idx, data);
+  var lmStart = t[1], almStart = t[2], janStart = t[4];
   var agora = new Date();
   var nowMin = agora.getHours() * 60 + agora.getMinutes();
   if (nowMin < lmStart) return 0;
@@ -3680,9 +4519,9 @@ function updateAguaTipDinamico() {
   var fase = AGUA_FASES[faseIdx];
 
   var extra = '';
-  if (data.escritorio[hoje]) extra = ' Hoje é dia de escritório — leve garrafa de 750 ml–1 L.';
+  if (isPresencial(hoje, data)) extra = ' Hoje é dia de escritório — leve garrafa de 750 ml–1 L.';
   else if (data.influencer[hoje]) extra = ' Hoje é dia de gravação/edição — deixe a garrafa visível na mesa.';
-  else if (data.treino[hoje]) extra = ' Não esqueça +500–700 ml no treino.';
+  else if (treinoDoDia(hoje, data)) extra = ' Não esqueça +500–700 ml no treino.';
 
   el.innerHTML = '💧 Agora: ' + fase + '.' + extra;
 }
@@ -3693,25 +4532,24 @@ function diasLabel(catId, data) {
 }
 
 function computeDiaInfo(idx, data) {
-  var esc = data.escritorio[idx], pos = data.pos[idx], tre = data.treino[idx], inf = data.influencer[idx];
+  var slotD = treinoDoDia(idx, data);
+  var esc = isPresencial(idx, data), pos = data.pos[idx], tre = !!slotD, inf = data.influencer[idx];
   var tags = [];
   if (esc) tags.push('🏢 Escritório');
-  if (pos) tags.push('🎓 Pós');
+  if (pos) tags.push('🎓 Pós/estudo');
   if (tre) tags.push('💪 Treino');
   if (inf) tags.push('🎥 Influencer');
   var tagStr = tags.length ? tags.join(' · ') : 'livre';
 
-  var cafe = esc ? '6h30–7h (antes de sair)' : '7h30–8h';
-  var lm = '10h' + ((esc || pos) ? ' (levar pronto)' : '');
-  var alm = '12h30–13h' + ((esc || pos) ? ' (marmita)' : '');
-  var lt = '15h30' + (tre ? ' (pré-treino)' : '');
-  var jan;
-  if (pos) jan = '19h (antes da aula)';
-  else if (esc) jan = '20h–20h30';
-  else if (tre) jan = '19h30–20h (pós-treino)';
-  else jan = '19h30–20h30';
-  var cei = pos ? '21h30–22h (se a aula for até tarde)' : '21h30';
-
+  var t = getMealTimesForDay(idx, data);
+  var slot = slotD;
+  var cafe = fmtHora(t[0]) + (esc ? ' (antes de sair)' : '');
+  var lm = fmtHora(t[1]) + ((esc || pos) ? ' (levar pronto)' : '');
+  var alm = fmtHora(t[2]) + ((esc || pos) ? ' (marmita)' : '');
+  var lt = fmtHora(t[3]) + (slot && slot.ini > t[3] ? ' (pré-treino)' : '');
+  var jan = fmtHora(t[4]) + (slot && t[4] > slot.ini ? ' (pós-treino)' : '') + (pos ? ' (antes do estudo)' : '');
+  var cei = fmtHora(t[5]) + (t[4] >= 21 * 60 ? ' (pular se não tiver fome)' : ' (opcional)');
+  if (slot) tagStr += ' — ' + slot.nome + ' ' + fmtHora(slot.ini) + '–' + fmtHora(slot.fim);
   return { tagStr: tagStr, cafe: cafe, lm: lm, alm: alm, lt: lt, jan: jan, cei: cei };
 }
 
@@ -3736,14 +4574,14 @@ function statusHorario(nowMin, startMin, endMin) {
 function updateMealTipsDinamico() {
   var data = getRotina();
   var hoje = aguaTodayIdx();
-  var esc = data.escritorio[hoje], pos = data.pos[hoje], tre = data.treino[hoje], inf = data.influencer[hoje];
+  var esc = isPresencial(hoje, data), pos = data.pos[hoje], tre = !!treinoDoDia(hoje, data), inf = data.influencer[hoje];
   var times = getMealTimesForDay(hoje, data); // [cafe, lanche-manha, almoco, lanche-tarde, jantar, ceia]
   var agora = new Date();
   var nowMin = agora.getHours() * 60 + agora.getMinutes();
 
   var cafeTip = document.getElementById('tip-cafe-horario');
   if (cafeTip) {
-    var horarioCafe = esc ? '6h30–7h, antes de sair (dia de escritório)' : '7h30–8h';
+    var horarioCafe = esc ? fmtHora(times[0]) + ', antes de sair (dia de presencial)' : fmtHora(times[0]);
     var stCafe = statusHorario(nowMin, times[0], times[1]);
     var relevanteCafe = esc; // só escritório muda o café da manhã
     if (stCafe === 'passou' || !relevanteCafe) {
@@ -3765,7 +4603,7 @@ function updateMealTipsDinamico() {
     } else {
       lmTip.style.display = '';
       lmTip.innerHTML = (stLm === 'agora' ? '⏰ Agora' : '⏰ Hoje ainda vai rolar, por volta') +
-        ' das 10h: leve pronto num potinho (fruta + pasta de amendoim, ou pão com queijo embalado) — evita parar em conveniência. Proteína aprox.: 10–20g (whey ou ovo puxam mais).';
+        ' das 10h: leve a fruta + 1 castanha-do-pará num potinho — evita parar em conveniência.';
     }
   }
 
@@ -3777,14 +4615,14 @@ function updateMealTipsDinamico() {
       almTip.style.display = 'none';
     } else {
       almTip.style.display = '';
-      almTip.innerHTML = (stAlm === 'agora' ? '🍱 Agora (12h30–13h)' : '🍱 Hoje ainda vai rolar, às 12h30–13h') +
+      almTip.innerHTML = (stAlm === 'agora' ? '🍱 Agora (' + fmtHora(times[2]) + ')' : '🍱 Hoje ainda vai rolar, às ' + fmtHora(times[2])) +
         ': use sempre uma marmita pronta (ver sugestões no card de marmitas) — evita decisão de última hora e comida cara/de rua. Proteína aprox.: 30–35g.';
     }
   }
 
   var ltTip = document.getElementById('tip-lanchetarde-treino');
   if (ltTip) {
-    var ltObs = tre ? 'pré-treino — priorize o whey com leite' : 'leve pronto (dia de escritório)';
+    var ltObs = tre ? 'pré-treino — crepioca doce ou whey seguram bem até o treino' : 'leve pronto (dia de presencial)';
     var stLt = statusHorario(nowMin, times[3], times[4]);
     var relevanteLt = tre || esc; // só treino ou escritório mudam o lanche da tarde
     if (stLt === 'passou' || !relevanteLt) {
@@ -3792,14 +4630,14 @@ function updateMealTipsDinamico() {
     } else {
       ltTip.style.display = '';
       ltTip.innerHTML = stLt === 'agora'
-        ? '⏰ Agora (~15h30): ' + ltObs + '. Proteína aprox.: 15–20g.'
-        : '⏰ Hoje ainda vai rolar, às ~15h30 — ' + ltObs + '. Proteína aprox.: 15–20g.';
+        ? '⏰ Agora (~' + fmtHora(times[3]) + '): ' + ltObs + '. Proteína aprox.: 15–25g.'
+        : '⏰ Hoje ainda vai rolar, às ~' + fmtHora(times[3]) + ' — ' + ltObs + '. Proteína aprox.: 15–25g.';
     }
   }
 
   var janTip = document.getElementById('tip-jantar-treino');
   if (janTip) {
-    var horarioJan = pos ? '19h, antes da aula' : (esc ? '20h–20h30' : (tre ? '19h30–20h, pós-treino' : '19h30–20h30'));
+    var horarioJan = fmtHora(times[4]) + (pos ? ', antes do estudo' : (tre && times[4] > 20 * 60 ? ', pós-treino' : ''));
     var janObs = inf ? ' Jante antes de gravar/editar.' : '';
     var stJan = statusHorario(nowMin, times[4], times[5]);
     var relevanteJan = pos || esc || tre || inf; // qualquer marcação muda o jantar
@@ -3821,8 +4659,8 @@ function updateMealTipsDinamico() {
       ceiTip.style.display = 'none';
     } else {
       var motivoCei = tre ? 'hoje teve treino puxado' : 'hoje é dia de gravação/edição';
-      ceiTip.innerHTML = (stCei === 'agora' ? '⏰ Agora (21h30 em diante): ' : '⏰ Hoje ainda vai rolar, a partir das 21h30: ') +
-        motivoCei + ' — se estiver editando até tarde, deixe pelo menos 1h de intervalo entre a ceia e a hora de dormir.';
+      ceiTip.innerHTML = (stCei === 'agora' ? '⏰ Agora (22h em diante): ' : '⏰ Hoje, a partir das 22h: ') +
+        motivoCei + (times[4] >= 21 * 60 ? ' — mas você jantou tarde: só coma a ceia se estiver com fome.' : ' — leite/iogurte com aveia ou 1 fruta pequena.');
       ceiTip.style.display = '';
     }
   }
@@ -3830,6 +4668,8 @@ function updateMealTipsDinamico() {
 
 renderRotina();
 renderHorariosDinamico();
+renderAgendaSemana();
+renderTreino();
 updateMealTipsDinamico();
 updateMealNowAlert();
 updateAguaTipDinamico();
@@ -4020,6 +4860,10 @@ updateTracker = function() {
   EXTRA_MEALS.forEach(function(meal) {
     (extras[meal] || []).forEach(function(e) { if (e.checked) extraTotal += e.kcal; });
   });
+  var foraTotal = 0;
+  EXTRA_MEALS.forEach(function(meal) { (extras[meal] || []).forEach(function(e) { if (e.checked && !e.livre) foraTotal += e.kcal; }); });
+  var fh = document.getElementById('fd-fora-hoje');
+  if (fh) fh.textContent = foraTotal ? 'Fora do plano hoje: ' + foraTotal + ' kcal' : '';
   if (extraTotal > 0) {
     var base = parseInt(document.getElementById('tracker-val').innerText);
     var total = base + extraTotal;
@@ -4047,8 +4891,476 @@ getTotalKcal = function() {
   return base + extraTotal;
 };
 
+
+// ── Modal "Fora da dieta": base local (porções brasileiras, valores aproximados TACO/rótulos) + Open Food Facts ──
+// [nome, porção, gramas/ml da porção, kcal da porção, categoria, sinônimos]
+var ALIMENTOS_BR = [
+  ['Brigadeiro', '1 unidade', 20, 90, 'Doces', 'docinho'],
+  ['Beijinho', '1 unidade', 20, 85, 'Doces', 'docinho coco'],
+  ['Chocolate ao leite', '1 barrinha (25 g)', 25, 135, 'Doces', 'barra'],
+  ['Bombom', '1 unidade', 22, 115, 'Doces', 'sonho de valsa ouro branco'],
+  ['Chocolate amargo 70%', '1 quadradinho', 5, 30, 'Doces', 'meio amargo'],
+  ['Sorvete de massa', '1 bola', 60, 120, 'Doces', 'gelato'],
+  ['Picolé de fruta', '1 unidade', 60, 70, 'Doces', 'sorvete'],
+  ['Picolé cremoso / de chocolate', '1 unidade', 70, 180, 'Doces', 'sorvete magnum'],
+  ['Pudim de leite', '1 fatia', 100, 290, 'Doces', ''],
+  ['Bolo de chocolate com cobertura', '1 fatia', 70, 280, 'Doces', ''],
+  ['Bolo simples (fubá, laranja, cenoura sem cobertura)', '1 fatia', 60, 190, 'Doces', ''],
+  ['Torta doce', '1 fatia', 100, 330, 'Doces', 'cheesecake torta de limão'],
+  ['Paçoca', '1 unidade', 20, 105, 'Doces', 'amendoim'],
+  ['Açaí na tigela com granola e banana', '300 ml', 300, 500, 'Doces', 'acai'],
+  ['Açaí puro (só creme)', '300 ml', 300, 330, 'Doces', 'acai'],
+  ['Pão de mel', '1 unidade', 45, 160, 'Doces', ''],
+  ['Doce de leite', '1 colher de sopa', 20, 65, 'Doces', ''],
+  ['Leite condensado', '1 colher de sopa', 20, 65, 'Doces', ''],
+  ['Churros', '1 unidade', 100, 300, 'Doces', ''],
+  ['Biscoito recheado', '3 unidades', 36, 175, 'Doces', 'bolacha oreo passatempo'],
+  ['Cookie', '1 unidade', 30, 150, 'Doces', 'biscoito'],
+  ['Donut / sonho', '1 unidade', 70, 270, 'Doces', 'rosquinha'],
+  ['Mousse', '1 taça', 100, 230, 'Doces', 'maracujá chocolate'],
+  ['Pavê', '1 fatia', 120, 330, 'Doces', ''],
+  ['Panetone / chocotone', '1 fatia', 80, 290, 'Doces', 'natal'],
+  ['Rabanada', '1 unidade', 70, 230, 'Doces', 'natal'],
+  ['Gelatina', '1 taça', 120, 70, 'Doces', ''],
+  ['Coxinha', '1 unidade média', 80, 230, 'Salgados', 'salgado frito'],
+  ['Mini coxinha (festa)', '1 unidade', 20, 60, 'Salgados', 'salgadinho festa'],
+  ['Pão de queijo', '1 unidade média', 40, 140, 'Salgados', ''],
+  ['Pão de queijo pequeno', '1 unidade', 20, 70, 'Salgados', ''],
+  ['Esfiha de carne', '1 unidade', 70, 200, 'Salgados', 'esfirra'],
+  ['Pastel de feira', '1 unidade', 120, 350, 'Salgados', 'carne queijo'],
+  ['Empada', '1 unidade', 50, 190, 'Salgados', 'empadinha'],
+  ['Kibe frito', '1 unidade', 80, 240, 'Salgados', 'quibe'],
+  ['Enroladinho de salsicha', '1 unidade', 70, 230, 'Salgados', 'assado'],
+  ['Misto quente', '1 unidade', 120, 300, 'Salgados', 'queijo presunto'],
+  ['Cachorro-quente', '1 unidade', 200, 420, 'Salgados', 'hot dog'],
+  ['Hambúrguer artesanal', '1 unidade', 300, 680, 'Lanches', 'burger x-burguer'],
+  ['X-burguer de lanchonete', '1 unidade', 200, 520, 'Lanches', 'hamburguer'],
+  ['Big Mac / sanduíche fast-food', '1 unidade', 215, 500, 'Lanches', 'mcdonalds burger king whopper'],
+  ['Batata frita', 'porção média (fast-food)', 110, 330, 'Lanches', 'fritas'],
+  ['Batata frita', 'porção de bar (compartilhada, 1 pessoa)', 150, 450, 'Lanches', 'fritas'],
+  ['Nuggets', '6 unidades', 100, 280, 'Lanches', 'frango empanado'],
+  ['Pizza de muçarela', '1 fatia', 100, 270, 'Pizza', 'mussarela'],
+  ['Pizza de calabresa', '1 fatia', 100, 290, 'Pizza', ''],
+  ['Pizza portuguesa / frango com catupiry', '1 fatia', 110, 310, 'Pizza', ''],
+  ['Pizza doce (chocolate)', '1 fatia', 90, 330, 'Pizza', 'brigadeiro'],
+  ['Lasanha', '1 porção', 250, 420, 'Pratos', 'bolonhesa'],
+  ['Strogonoff de frango', '1 concha', 150, 230, 'Pratos', 'estrogonofe'],
+  ['Feijoada', '1 concha cheia', 250, 400, 'Pratos', ''],
+  ['Yakisoba', '1 porção', 350, 450, 'Pratos', 'chinês'],
+  ['Macarrão ao molho', '1 prato', 250, 350, 'Pratos', 'massa espaguete'],
+  ['Parmegiana', '1 bife com molho e queijo', 200, 480, 'Pratos', 'frango carne'],
+  ['Marmitex / PF de restaurante', '1 prato', 500, 750, 'Pratos', 'prato feito comercial'],
+  ['Self-service (prato médio)', '1 prato', 450, 650, 'Pratos', 'quilo restaurante'],
+  ['Sushi (niguiri)', '1 peça', 35, 50, 'Japonês', 'japonesa'],
+  ['Uramaki / sashimi roll', '1 peça', 30, 45, 'Japonês', 'japonesa'],
+  ['Hot roll', '1 peça', 30, 65, 'Japonês', 'hot philadelphia'],
+  ['Temaki de salmão', '1 unidade', 200, 350, 'Japonês', 'japonesa'],
+  ['Acarajé', '1 unidade', 150, 400, 'Pratos', ''],
+  ['Pamonha', '1 unidade', 150, 300, 'Pratos', ''],
+  ['Milho cozido', '1 espiga', 100, 120, 'Pratos', ''],
+  ['Pipoca de panela / pipoqueiro', '1 saco médio', 40, 200, 'Petiscos', ''],
+  ['Pipoca de micro-ondas', '½ pacote', 50, 250, 'Petiscos', ''],
+  ['Salgadinho de pacote / chips', '1 pacote pequeno', 25, 130, 'Petiscos', 'doritos ruffles cheetos'],
+  ['Amendoim japonês', '1 punhado', 30, 150, 'Petiscos', ''],
+  ['Torresmo', '1 punhado', 30, 180, 'Petiscos', ''],
+  ['Pão francês', '1 unidade', 50, 140, 'Pães e acompanhamentos', 'pãozinho'],
+  ['Pão de forma', '1 fatia', 25, 65, 'Pães e acompanhamentos', ''],
+  ['Croissant', '1 unidade', 60, 250, 'Pães e acompanhamentos', ''],
+  ['Bisnaguinha', '1 unidade', 20, 60, 'Pães e acompanhamentos', ''],
+  ['Torrada', '1 unidade', 10, 40, 'Pães e acompanhamentos', ''],
+  ['Bolacha água e sal / cream cracker', '4 unidades', 25, 110, 'Pães e acompanhamentos', 'biscoito'],
+  ['Cuscuz nordestino', '1 porção', 100, 115, 'Pães e acompanhamentos', 'milho'],
+  ['Arroz branco', '1 colher de servir', 50, 65, 'Pães e acompanhamentos', ''],
+  ['Feijão', '1 concha', 100, 85, 'Pães e acompanhamentos', ''],
+  ['Farofa', '1 colher de sopa', 15, 60, 'Pães e acompanhamentos', ''],
+  ['Batata-doce cozida', '1 porção', 100, 90, 'Pães e acompanhamentos', ''],
+  ['Mandioca cozida', '1 porção', 100, 125, 'Pães e acompanhamentos', 'aipim macaxeira'],
+  ['Mandioca frita', '1 porção', 100, 300, 'Pães e acompanhamentos', 'aipim macaxeira'],
+  ['Purê de batata', '1 porção', 100, 110, 'Pães e acompanhamentos', ''],
+  ['Salada de maionese', '1 porção', 100, 230, 'Pães e acompanhamentos', 'maionese de batata'],
+  ['Ovo frito', '1 unidade', 50, 110, 'Proteínas', ''],
+  ['Ovo cozido', '1 unidade', 50, 75, 'Proteínas', ''],
+  ['Bife / carne grelhada', '100 g', 100, 220, 'Proteínas', 'patinho alcatra'],
+  ['Picanha', '100 g', 100, 290, 'Proteínas', 'churrasco'],
+  ['Linguiça toscana', '1 unidade', 80, 250, 'Proteínas', 'churrasco calabresa'],
+  ['Frango frito', '1 pedaço (coxa/sobrecoxa)', 120, 290, 'Proteínas', 'kfc'],
+  ['Coração de frango', '1 espetinho', 80, 150, 'Proteínas', 'churrasco'],
+  ['Pão de alho', '1 unidade', 50, 190, 'Proteínas', 'churrasco'],
+  ['Queijo muçarela', '1 fatia', 20, 60, 'Laticínios', 'mussarela'],
+  ['Queijo coalho', '1 espeto', 60, 200, 'Laticínios', 'churrasco'],
+  ['Requeijão', '1 colher de sopa', 30, 75, 'Laticínios', 'catupiry'],
+  ['Iogurte grego', '1 pote', 100, 120, 'Laticínios', ''],
+  ['Iogurte natural', '1 pote', 170, 110, 'Laticínios', ''],
+  ['Leite integral', '1 copo', 200, 120, 'Laticínios', ''],
+  ['Achocolatado com leite', '1 copo', 200, 170, 'Laticínios', 'nescau toddy'],
+  ['Manteiga', '1 colher de chá', 5, 36, 'Extras', ''],
+  ['Azeite', '1 colher de sopa', 13, 110, 'Extras', 'óleo'],
+  ['Maionese', '1 colher de sopa', 15, 100, 'Extras', ''],
+  ['Ketchup / mostarda', '1 colher de sopa', 15, 20, 'Extras', ''],
+  ['Pasta de amendoim', '1 colher de sopa', 15, 90, 'Extras', ''],
+  ['Granola', '2 colheres de sopa', 20, 90, 'Extras', ''],
+  ['Mel', '1 colher de sopa', 20, 60, 'Extras', ''],
+  ['Açúcar', '1 colher de chá', 5, 20, 'Extras', ''],
+  ['Whey protein', '1 scoop', 30, 120, 'Extras', 'proteína'],
+  ['Barra de proteína', '1 unidade', 45, 180, 'Extras', ''],
+  ['Barra de cereal', '1 unidade', 22, 90, 'Extras', ''],
+  ['Banana', '1 unidade', 70, 75, 'Frutas', 'prata nanica'],
+  ['Maçã', '1 unidade', 130, 75, 'Frutas', ''],
+  ['Mamão papaya', '½ unidade', 150, 60, 'Frutas', ''],
+  ['Laranja', '1 unidade', 150, 60, 'Frutas', ''],
+  ['Morango', '10 unidades', 120, 35, 'Frutas', ''],
+  ['Uva', '1 cacho pequeno', 100, 70, 'Frutas', ''],
+  ['Abacate', '2 colheres de sopa', 60, 95, 'Frutas', ''],
+  ['Manga', '1 unidade média', 200, 130, 'Frutas', ''],
+  ['Melancia', '1 fatia', 200, 60, 'Frutas', ''],
+  ['Abacaxi', '1 fatia', 75, 35, 'Frutas', ''],
+  ['Refrigerante', '1 lata', 350, 150, 'Bebidas', 'coca guaraná'],
+  ['Refrigerante zero', '1 lata', 350, 2, 'Bebidas', 'coca zero diet'],
+  ['Suco de laranja natural', '1 copo', 250, 110, 'Bebidas', ''],
+  ['Suco de caixinha / néctar', '1 caixinha', 200, 100, 'Bebidas', 'del valle'],
+  ['Água de coco', '1 copo', 300, 65, 'Bebidas', ''],
+  ['Cerveja', '1 lata', 350, 150, 'Bebidas', 'brahma skol heineken'],
+  ['Chope', '1 copo (300 ml)', 300, 125, 'Bebidas', 'cerveja'],
+  ['Vinho', '1 taça', 150, 125, 'Bebidas', 'tinto branco'],
+  ['Caipirinha', '1 copo', 250, 250, 'Bebidas', 'caipiroska drink'],
+  ['Gin tônica', '1 copo', 300, 200, 'Bebidas', 'drink'],
+  ['Drink doce (Aperol, batida)', '1 copo', 250, 230, 'Bebidas', 'aperol spritz'],
+  ['Energético', '1 lata', 250, 115, 'Bebidas', 'red bull monster'],
+  ['Cappuccino', '1 xícara', 200, 130, 'Bebidas', 'café'],
+  ['Café com leite e açúcar', '1 xícara', 200, 110, 'Bebidas', ''],
+  ['Milkshake', '1 copo médio', 300, 450, 'Bebidas', 'shake']
+].map(function(a) { return { nome: a[0], porcao: a[1], g: a[2], kcal: a[3], cat: a[4], sin: a[5] }; });
+
+var FD_MEUS_KEY = 'alimentos_meus_v1';
+var FD_REC_KEY = 'alimentos_recentes_v1';
+var fdMeal = 'lanche-tarde';
+var fdSel = null;       // item selecionado
+var fdQtd = 1;          // em porções
+var fdModo = 'porcao';  // 'porcao' | 'gramas'
+var fdOffResults = [];
+var fdOffTimer = null;
+var fdOffCache = {};
+var FD_REFEICOES = [
+  ['cafe', '☕ Café'], ['lanche-manha', '🍎 Lanche manhã'], ['almoco', '🍚 Almoço'],
+  ['lanche-tarde', '🍿 Lanche tarde'], ['jantar', '🍗 Jantar'], ['ceia', '🌙 Ceia']
+];
+
+function fdNorm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function fdGetMeus() { try { return JSON.parse(localStorage.getItem(FD_MEUS_KEY)) || []; } catch (e) { return []; } }
+function fdGetRec() { try { return JSON.parse(localStorage.getItem(FD_REC_KEY)) || []; } catch (e) { return []; } }
+function fdMealPorHorario() {
+  var t = getMealTimesForDay(aguaTodayIdx(), getRotina());
+  var agora = new Date().getHours() * 60 + new Date().getMinutes();
+  var idx = 0;
+  t.forEach(function(m, i) { if (agora >= m - 30) idx = i; });
+  return FD_REFEICOES[idx][0];
+}
+
+function abrirForaDieta(meal) {
+  fdMeal = meal || fdMealPorHorario();
+  fdSel = null; fdQtd = 1; fdModo = 'porcao'; fdOffResults = [];
+  document.getElementById('fd-busca').value = '';
+  document.getElementById('fd-modal').classList.add('open');
+  fdRender();
+  setTimeout(function() { document.getElementById('fd-busca').focus(); }, 50);
+}
+function fecharForaDieta() { document.getElementById('fd-modal').classList.remove('open'); }
+
+function fdBuscaLocal(q) {
+  var nq = fdNorm(q).trim();
+  var termos = nq.split(/\s+/).filter(Boolean);
+  var pool = fdGetMeus().map(function(m) { return Object.assign({ meu: true, cat: 'Meus alimentos' }, m); }).concat(ALIMENTOS_BR);
+  return pool.map(function(a) {
+    var alvo = fdNorm(a.nome + ' ' + (a.sin || '') + ' ' + a.cat);
+    if (!termos.every(function(t) { return alvo.indexOf(t) >= 0; })) return null;
+    var nome = fdNorm(a.nome);
+    var score = (nome.indexOf(nq) === 0 ? 0 : nome.indexOf(nq) >= 0 ? 1 : 2) - (a.meu ? 0.5 : 0);
+    return { a: a, s: score };
+  }).filter(Boolean).sort(function(x, y) { return x.s - y.s || x.a.nome.length - y.a.nome.length; }).map(function(x) { return x.a; }).slice(0, 12);
+}
+
+function fdBuscaOff(q) {
+  clearTimeout(fdOffTimer);
+  var key = fdNorm(q).trim();
+  if (key.length < 3) { fdOffResults = []; return; }
+  if (fdOffCache[key]) { fdOffResults = fdOffCache[key]; return; }
+  fdOffTimer = setTimeout(function() {
+    document.getElementById('fd-off-status').textContent = 'Buscando produtos de marca…';
+    var url = 'https://world.openfoodfacts.org/cgi/search.pl?search_terms=' + encodeURIComponent(q) +
+      '&search_simple=1&action=process&json=1&page_size=10&cc=br&lc=pt&fields=product_name,product_name_pt,brands,nutriments,serving_quantity,serving_size';
+    fetch(url).then(function(r) { return r.json(); }).then(function(data) {
+      if (fdNorm(document.getElementById('fd-busca').value).trim() !== key) return;
+      var vistos = {};
+      fdOffResults = (data.products || []).reduce(function(acc, p) {
+        var nome = (p.product_name_pt || p.product_name || '').trim();
+        var k100 = p.nutriments && (p.nutriments['energy-kcal_100g'] || p.nutriments['energy-kcal']);
+        if (!nome || !k100) return acc;
+        var marca = (p.brands || '').split(',')[0].trim();
+        var chave = fdNorm(nome + marca);
+        if (vistos[chave]) return acc; vistos[chave] = true;
+        var sg = parseFloat(p.serving_quantity) || 100;
+        acc.push({ nome: nome + (marca ? ' · ' + marca : ''), porcao: p.serving_size ? '1 porção (' + p.serving_size + ')' : '100 g', g: sg, kcal: Math.round(k100 * sg / 100), cat: 'Produtos de marca', off: true });
+        return acc;
+      }, []).slice(0, 6);
+      fdOffCache[key] = fdOffResults;
+      document.getElementById('fd-off-status').textContent = fdOffResults.length ? '' : 'Nenhum produto de marca encontrado.';
+      fdRenderLista();
+    }).catch(function() { document.getElementById('fd-off-status').textContent = 'Sem conexão com a base de produtos — use a lista acima ou o cadastro manual.'; });
+  }, 500);
+}
+
+function fdOnBusca() { fdSel = null; fdRender(); fdBuscaOff(document.getElementById('fd-busca').value); }
+
+function fdItemHtml(a, origem, i) {
+  return '<div class="fd-item" onclick="fdEscolher(\'' + origem + '\',' + i + ')">' +
+    '<div><div class="fd-item-nome">' + escHtml(a.nome) + '</div><div class="fd-item-por">' + escHtml(a.porcao) + (a.g && !a.semG && !/\d\s*(g|ml)\b/i.test(a.porcao) ? ' · ' + a.g + (/(ml|copo|lata|taça|xícara|caixinha)/i.test(a.porcao) ? ' ml' : ' g') : '') + '</div></div>' +
+    '<div class="fd-item-kcal">' + a.kcal + ' kcal</div></div>';
+}
+var fdListaAtual = { loc: [], off: [], rec: [] };
+function fdRenderLista() {
+  var q = document.getElementById('fd-busca').value.trim();
+  var el = document.getElementById('fd-lista');
+  var h = '';
+  if (!q) {
+    fdListaAtual.rec = fdGetRec();
+    if (fdListaAtual.rec.length) h += '<div class="fd-sec">Usados recentemente</div>' + fdListaAtual.rec.map(function(a, i) { return fdItemHtml(a, 'rec', i); }).join('');
+    fdListaAtual.loc = fdGetMeus().map(function(m) { return Object.assign({ meu: true }, m); });
+    if (fdListaAtual.loc.length) h += '<div class="fd-sec">Meus alimentos</div>' + fdListaAtual.loc.map(function(a, i) { return fdItemHtml(a, 'loc', i); }).join('');
+    if (!h) h = '<div class="fd-vazio">Digite o que comeu: coxinha, pizza, cerveja, brigadeiro, açaí…</div>';
+    el.innerHTML = h; return;
+  }
+  fdListaAtual.loc = fdBuscaLocal(q);
+  fdListaAtual.off = fdOffResults;
+  if (fdListaAtual.loc.length) h += '<div class="fd-sec">Comuns no Brasil</div>' + fdListaAtual.loc.map(function(a, i) { return fdItemHtml(a, 'loc', i); }).join('');
+  if (fdListaAtual.off.length) h += '<div class="fd-sec">Produtos de marca · Open Food Facts</div>' + fdListaAtual.off.map(function(a, i) { return fdItemHtml(a, 'off', i); }).join('');
+  h += '<div class="fd-off-status" id="fd-off-status"></div>';
+  h += '<div class="fd-item fd-manual" onclick="fdManual()">✏️ Não achou? <b>Cadastrar "' + escHtml(q) + '" manualmente</b></div>';
+  el.innerHTML = h;
+}
+function fdEscolher(origem, i) {
+  var a = fdListaAtual[origem][i];
+  if (!a) return;
+  fdSel = Object.assign({}, a); fdQtd = 1; fdModo = 'porcao';
+  fdRender();
+}
+function fdManual() {
+  fdSel = { nome: document.getElementById('fd-busca').value.trim(), porcao: '1 porção', g: 100, kcal: 0, manual: true, semG: true };
+  fdQtd = 1; fdModo = 'porcao'; fdRender();
+  setTimeout(function() { var k = document.getElementById('fd-man-kcal'); if (k) k.focus(); }, 30);
+}
+function fdKcalTotal() {
+  if (!fdSel) return 0;
+  if (fdModo === 'gramas') return Math.round(fdSel.kcal * (fdQtd / (fdSel.g || 100)));
+  return Math.round(fdSel.kcal * fdQtd);
+}
+function fdSetQtd(v) { fdQtd = Math.max(fdModo === 'gramas' ? 1 : 0.5, v); fdRenderSel(); }
+function fdSetModo(m) {
+  if (m === fdModo) return;
+  fdQtd = m === 'gramas' ? Math.round(fdQtd * (fdSel.g || 100)) : Math.max(0.5, Math.round(fdQtd / (fdSel.g || 100) * 2) / 2);
+  fdModo = m; fdRenderSel();
+}
+function fdManualChange() {
+  fdSel.nome = document.getElementById('fd-man-nome').value;
+  fdSel.porcao = document.getElementById('fd-man-por').value || '1 porção';
+  fdSel.kcal = parseInt(document.getElementById('fd-man-kcal').value) || 0;
+  document.getElementById('fd-total').textContent = fdKcalTotal() + ' kcal';
+  document.getElementById('fd-add').disabled = !(fdSel.nome.trim() && fdSel.kcal > 0);
+}
+function fdRenderSel() {
+  var el = document.getElementById('fd-sel');
+  if (!fdSel) { el.innerHTML = ''; el.style.display = 'none'; return; }
+  el.style.display = '';
+  var h = '<div class="fd-sel-top"><button class="fd-voltar" onclick="fdSel=null;fdRender()">‹ voltar</button>' +
+    '<span class="fd-sel-cat">' + escHtml(fdSel.manual ? 'Cadastro manual' : (fdSel.cat || '')) + '</span></div>';
+  if (fdSel.manual) {
+    h += '<input class="fd-input" id="fd-man-nome" placeholder="Nome (ex.: bolo da vó)" value="' + escHtml(fdSel.nome) + '" oninput="fdManualChange()">' +
+      '<div class="fd-row"><input class="fd-input" id="fd-man-por" placeholder="Porção (ex.: 1 fatia)" oninput="fdManualChange()">' +
+      '<input class="fd-input fd-kcal-in" id="fd-man-kcal" type="number" min="1" placeholder="kcal da porção" oninput="fdManualChange()"></div>' +
+      '<label class="fd-check"><input type="checkbox" id="fd-salvar" checked> Salvar em "Meus alimentos" pra próxima vez</label>';
+  } else {
+    h += '<div class="fd-sel-nome">' + escHtml(fdSel.nome) + '</div><div class="fd-item-por">' + escHtml(fdSel.porcao) + ' = ' + fdSel.kcal + ' kcal</div>';
+  }
+  h += '<div class="fd-qtd-wrap"><div class="cal-seg fd-modo"><button class="' + (fdModo === 'porcao' ? 'active' : '') + '" onclick="fdSetModo(\'porcao\')">Porções</button>' +
+    '<button class="' + (fdModo === 'gramas' ? 'active' : '') + '" onclick="fdSetModo(\'gramas\')">Gramas/ml</button></div>' +
+    '<div class="fd-stepper"><button onclick="fdSetQtd(fdQtd - ' + (fdModo === 'gramas' ? 10 : 0.5) + ')">−</button>' +
+    '<input type="number" id="fd-qtd" value="' + fdQtd + '" step="' + (fdModo === 'gramas' ? 10 : 0.5) + '" oninput="fdQtd=parseFloat(this.value)||0;document.getElementById(\'fd-total\').textContent=fdKcalTotal()+\' kcal\'">' +
+    '<span>' + (fdModo === 'gramas' ? 'g/ml' : 'porção(ões)') + '</span>' +
+    '<button onclick="fdSetQtd(fdQtd + ' + (fdModo === 'gramas' ? 10 : 0.5) + ')">+</button></div></div>' +
+    '<div class="fd-total-wrap">Total: <b id="fd-total">' + fdKcalTotal() + ' kcal</b> <span class="fd-pct">' + Math.round(fdKcalTotal() / META * 100) + '% da meta do dia</span></div>';
+  el.innerHTML = h;
+  var nomeRef = FD_REFEICOES.filter(function(r) { return r[0] === fdMeal; })[0][1];
+  var btn = document.getElementById('fd-add');
+  btn.textContent = 'Adicionar ao ' + nomeRef.replace(/^\S+\s/, '') + (refeicaoLivreHoje() === fdMeal ? ' 🎉 (refeição livre)' : '');
+  btn.disabled = fdSel.manual ? !(fdSel.nome && fdSel.kcal > 0) : false;
+}
+function fdRender() {
+  document.getElementById('fd-meals').innerHTML = FD_REFEICOES.map(function(r) {
+    return '<button class="fd-chip' + (r[0] === fdMeal ? ' active' : '') + '" onclick="fdMeal=\'' + r[0] + '\';fdRender()">' + r[1] + '</button>';
+  }).join('');
+  var chipAtivo = document.querySelector('#fd-meals .fd-chip.active');
+  if (chipAtivo) chipAtivo.scrollIntoView({ block: 'nearest', inline: 'center' });
+  document.getElementById('fd-busca-wrap').style.display = fdSel ? 'none' : '';
+  document.getElementById('fd-lista').style.display = fdSel ? 'none' : '';
+  document.getElementById('fd-footer').style.display = fdSel ? '' : 'none';
+  if (!fdSel) fdRenderLista();
+  fdRenderSel();
+}
+function fdConfirmar() {
+  if (!fdSel) return;
+  var kcal = fdKcalTotal();
+  if (!kcal || kcal < 1) return;
+  var qtdTxt = fdModo === 'gramas' ? fdQtd + (/(ml|copo|lata|taça|xícara|caixinha)/i.test(fdSel.porcao) ? ' ml' : ' g')
+    : (fdQtd === 1 ? fdSel.porcao : String(fdQtd).replace('.', ',') + ' × ' + fdSel.porcao);
+  var extras = getExtras();
+  extras[fdMeal] = extras[fdMeal] || [];
+  var ehLivre = refeicaoLivreHoje() === fdMeal;
+  extras[fdMeal].push({ id: 'ext-' + fdMeal + '-' + Date.now(), name: (ehLivre ? '🎉 ' : '') + fdSel.nome.trim() + ' (' + qtdTxt + ')', kcal: kcal, checked: true, fora: !ehLivre, livre: ehLivre });
+  saveExtras(extras);
+  var base = { nome: fdSel.nome.trim(), porcao: fdSel.porcao, g: fdSel.g || 100, kcal: fdSel.kcal, cat: fdSel.cat || 'Meus alimentos', semG: !!fdSel.semG };
+  if (fdSel.manual && document.getElementById('fd-salvar') && document.getElementById('fd-salvar').checked) {
+    var meus = fdGetMeus().filter(function(m) { return fdNorm(m.nome) !== fdNorm(base.nome); });
+    meus.unshift(base); localStorage.setItem(FD_MEUS_KEY, JSON.stringify(meus.slice(0, 40)));
+  }
+  var rec = fdGetRec().filter(function(m) { return fdNorm(m.nome) !== fdNorm(base.nome) || m.porcao !== base.porcao; });
+  rec.unshift(base); localStorage.setItem(FD_REC_KEY, JSON.stringify(rec.slice(0, 8)));
+  // abre a refeição para mostrar o item
+  var mealEl = document.querySelector('.meal[data-meal-id="' + fdMeal + '"]');
+  if (mealEl && mealEl.classList.contains('collapsed') && typeof toggleMeal === 'function') { var hdr = mealEl.querySelector('.meal-header'); if (hdr) toggleMeal(hdr); }
+  renderExtras(); updateTracker(); autoSalvarDia();
+  if (typeof scheduleCloudSync === 'function' && getGhToken()) scheduleCloudSync();
+  fecharForaDieta();
+}
+document.addEventListener('keydown', function(e) {
+  if (!document.getElementById('fd-modal').classList.contains('open')) return;
+  if (e.key === 'Escape') fecharForaDieta();
+  if (e.key === 'Enter' && fdSel && !document.getElementById('fd-add').disabled) fdConfirmar();
+  if (e.key === 'Enter' && !fdSel && document.activeElement && document.activeElement.id === 'fd-busca') {
+    if (fdListaAtual.loc[0]) fdEscolher('loc', 0); else if (fdListaAtual.off[0]) fdEscolher('off', 0); else fdManual();
+  }
+});
+// "Adicionar alimento" de cada refeição passa a abrir o modal
+toggleExtraForm = function(meal) { abrirForaDieta(meal); };
+
 renderExtras();
 updateTracker();
+
+// ── Refeição livre: jantar de sábado (nas semanas de festa, a ceia de Natal/Ano Novo substitui) ──
+var REFEICAO_LIVRE_EXCECOES = {
+  '2026-12-24': 'jantar', '2026-12-26': null,
+  '2026-12-31': 'jantar', '2027-01-02': null
+};
+function refeicaoLivreDoDia(d) {
+  var iso = isoLocal(d);
+  if (REFEICAO_LIVRE_EXCECOES.hasOwnProperty(iso)) return REFEICAO_LIVRE_EXCECOES[iso];
+  return d.getDay() === 6 ? 'jantar' : null;
+}
+function refeicaoLivreHoje() { return refeicaoLivreDoDia(new Date()); }
+function renderRefeicaoLivre() {
+  document.querySelectorAll('.rl-tip').forEach(function(el) { el.remove(); });
+  document.querySelectorAll('.meal[data-meal-id] .kcal-pill.rl-pill').forEach(function(el) { el.classList.remove('rl-pill'); });
+  var meal = refeicaoLivreHoje();
+  if (!meal) return;
+  var card = document.querySelector('.card[data-meal="' + meal + '"]');
+  if (!card) return;
+  var tip = document.createElement('div');
+  tip.className = 'tip rl-tip';
+  tip.innerHTML = '🎉 <b>Hoje é a sua refeição livre.</b> Coma o que quiser e registre pelo ＋ (não entra no "fora do plano"). É 1 refeição, sem compensar pulando as outras. Amanhã volta tudo ao plano 🍱';
+  card.insertBefore(tip, card.firstChild);
+}
+renderRefeicaoLivre();
+
+// ── Registro rápido: 1 toque marca a opção inteira da refeição ──
+function qrGrupos(card) {
+  var grupos = [], atual = null;
+  Array.prototype.forEach.call(card.children, function(el) {
+    if (el.classList.contains('option-label')) { atual = { labelEl: el, itens: [] }; grupos.push(atual); }
+    else if (el.classList.contains('item') && el.dataset.id && el.dataset.kcal) {
+      if (!atual) { atual = { labelEl: null, itens: [] }; grupos.push(atual); }
+      atual.itens.push(el);
+    } else if (el.classList.contains('divider-line')) { atual = null; }
+  });
+  grupos = grupos.filter(function(g) { return g.itens.length; });
+  // Só "Opção 1/2/3" são alternativas; blocos como "Proteína" + "Acompanhamentos" se comem juntos
+  var alternativas = grupos.length > 1 && grupos.every(function(g) {
+    return g.labelEl && /^op[cç][aã]o/i.test((g.labelEl.firstChild && g.labelEl.firstChild.textContent || '').trim());
+  });
+  if (!alternativas && grupos.length > 1) {
+    grupos = [{ labelEl: null, itens: grupos.reduce(function(a, g) { return a.concat(g.itens); }, []) }];
+  }
+  grupos.forEach(function(g) {
+    g.itens = g.itens.filter(function(el) { var n = el.querySelector('.item-name'); return !(n && /^OU\s/i.test(n.textContent.trim())); });
+  });
+  return grupos.filter(function(g) { return g.itens.length; });
+}
+function qrMarcar(meal, gi) {
+  var card = document.querySelector('.card[data-meal="' + meal + '"]');
+  if (!card) return;
+  var grupos = qrGrupos(card), g = grupos[gi];
+  if (!g) return;
+  var checked = getChecked();
+  var jaTodos = g.itens.every(function(el) { return checked[el.dataset.id]; });
+  grupos.forEach(function(outro, i) {
+    outro.itens.forEach(function(el) {
+      var marcar = i === gi && !jaTodos;
+      if (marcar) { checked[el.dataset.id] = parseInt(el.dataset.kcal); el.classList.add('checked'); }
+      else if (i === gi || grupos.length > 1) { delete checked[el.dataset.id]; el.classList.remove('checked'); }
+    });
+  });
+  saveChecked(checked);
+  updateTracker();
+  autoSalvarDia();
+  if (typeof scheduleCloudSync === 'function' && getGhToken()) scheduleCloudSync();
+}
+function qrRender() {
+  document.querySelectorAll('.meal[data-meal-id] .card[data-meal]').forEach(function(card) {
+    var meal = card.dataset.meal;
+    card.querySelectorAll('.qr-btn, .qr-top').forEach(function(b) { b.remove(); });
+    var grupos = qrGrupos(card);
+    grupos.forEach(function(g, gi) {
+      var b = document.createElement('button');
+      b.className = 'qr-btn'; b.dataset.meal = meal; b.dataset.gi = gi;
+      b.onclick = function(e) { e.stopPropagation(); qrMarcar(meal, gi); };
+      if (g.labelEl) g.labelEl.appendChild(b);
+      else { var w = document.createElement('div'); w.className = 'qr-top'; w.appendChild(b); card.insertBefore(w, card.firstChild); }
+    });
+    var hdr = card.parentElement.querySelector('.meal-header');
+    if (hdr && !hdr.querySelector('.qr-status')) {
+      var st = document.createElement('span'); st.className = 'qr-status';
+      hdr.insertBefore(st, hdr.querySelector('.meal-chevron'));
+    }
+  });
+  qrAtualizar();
+}
+function qrAtualizar() {
+  var checked = getChecked(), extras = getExtras();
+  document.querySelectorAll('.meal[data-meal-id] .card[data-meal]').forEach(function(card) {
+    var meal = card.dataset.meal;
+    var grupos = qrGrupos(card);
+    card.querySelectorAll('.qr-btn').forEach(function(b) {
+      var g = grupos[+b.dataset.gi];
+      var ok = g && g.itens.every(function(el) { return checked[el.dataset.id]; });
+      b.classList.toggle('done', !!ok);
+      b.textContent = ok ? '✅ Comi' : (grupos.length > 1 ? '✓ Comi esta' : '✓ Comi conforme o plano');
+    });
+    var total = 0;
+    card.querySelectorAll('.item[data-id][data-kcal]').forEach(function(el) { if (checked[el.dataset.id]) total += parseInt(el.dataset.kcal) || 0; });
+    (extras[meal] || []).forEach(function(e) { if (e.checked) total += e.kcal; });
+    var st = card.parentElement.querySelector('.qr-status');
+    if (st) st.textContent = total ? '✓ ' + total + ' kcal' : '';
+  });
+}
+var _qrUpdateTracker = updateTracker;
+updateTracker = function() { _qrUpdateTracker(); try { qrAtualizar(); } catch (e) {} };
+(function() {
+  var fab = document.createElement('button');
+  fab.className = 'qr-fab'; fab.title = 'Registrar alimento'; fab.setAttribute('aria-label', 'Registrar alimento');
+  fab.textContent = '+';
+  fab.onclick = function() { abrirForaDieta(); };
+  document.body.appendChild(fab);
+})();
+qrRender();
+// Check-in: redesenha agora que treinos e aulas da semana já foram carregados
+try { renderCheckin(); } catch (e) {}
 
 /* ─── GitHub Cloud Sync ─────────────────────────────────────────────────────
    Mesmo sistema usado no Content Manager: os dados ficam salvos sempre no
@@ -4117,9 +5429,53 @@ function collectSyncData() {
     extras:       getExtras(),
     pesoHist:     getPesoHist(),
     pesoMeta:     getPesoMeta(),
+    treinoLog:    getTreinoLog(),
+    evolucao:     getEvol(),
+    meusAlimentos: fdGetMeus(),
+    // Também vão pra nuvem: rotina da semana (presencial, pós/estudo…), marmitas e alimentos recentes
+    extrasRaw:    syncRawCollect(),
     _updatedAt:   new Date().toISOString(),
   };
 }
+
+// Chaves do localStorage salvas "como estão" no data.json
+var SYNC_RAW_KEYS = {
+  rotina: 'rotina_semana_v3',
+  marmitasPrep: 'marmitas_prep_v1',
+  marmitasPrep2: 'marmitas_prep_v2',
+  marmitasCompras: 'marmitas_shopping_v1',
+  alimentosRecentes: 'alimentos_recentes_v1'
+};
+var syncAplicando = false;
+function syncRawCollect() {
+  var out = {};
+  Object.keys(SYNC_RAW_KEYS).forEach(function(nome) {
+    var v = localStorage.getItem(SYNC_RAW_KEYS[nome]);
+    if (v !== null) { try { out[nome] = JSON.parse(v); } catch (e) {} }
+  });
+  return out;
+}
+function syncRawApply(raw) {
+  if (!raw || typeof raw !== 'object') return;
+  syncAplicando = true;
+  try {
+    Object.keys(SYNC_RAW_KEYS).forEach(function(nome) {
+      if (raw[nome] !== undefined && raw[nome] !== null) localStorage.setItem(SYNC_RAW_KEYS[nome], JSON.stringify(raw[nome]));
+    });
+  } finally { syncAplicando = false; }
+  ['renderRotina', 'renderHorariosDinamico', 'mrmRenderCardapio', 'mrmRenderShoppingList', 'mrmLoadPrepChecks', 'calRender', 'renderCheckin'].forEach(function(fn) {
+    if (typeof window[fn] === 'function') { try { window[fn](); } catch (e) {} }
+  });
+}
+// Qualquer gravação nessas chaves agenda o envio pra nuvem
+(function() {
+  var setOrig = Storage.prototype.setItem;
+  var nomes = Object.keys(SYNC_RAW_KEYS).map(function(k) { return SYNC_RAW_KEYS[k]; });
+  Storage.prototype.setItem = function(k, v) {
+    setOrig.call(this, k, v);
+    if (this === window.localStorage && !syncAplicando && nomes.indexOf(k) >= 0 && typeof scheduleCloudSync === 'function') scheduleCloudSync();
+  };
+})();
 
 function applySyncData(data) {
   // "checked" e "extras" são o controle de alimentação do dia atual — só fazem
@@ -4147,6 +5503,10 @@ function applySyncData(data) {
   if (dadoDeHoje && data.extras && typeof data.extras === 'object') { saveExtras(data.extras); renderExtras(); }
   if (Array.isArray(data.pesoHist)) { savePesoHist(data.pesoHist); }
   if (typeof data.pesoMeta === 'number' && data.pesoMeta > 0) { savePesoMeta(data.pesoMeta); }
+  if (Array.isArray(data.meusAlimentos)) { localStorage.setItem(FD_MEUS_KEY, JSON.stringify(data.meusAlimentos)); }
+  if (data.evolucao && typeof data.evolucao === 'object') { localStorage.setItem(EVOL_KEY, JSON.stringify(data.evolucao)); }
+  syncRawApply(data.extrasRaw);
+  if (data.treinoLog && typeof data.treinoLog === 'object') { localStorage.setItem(TREINO_LOG_KEY, JSON.stringify(data.treinoLog)); if (typeof renderTreino === 'function') renderTreino(); }
   renderPesoAll();
   renderAgua();
   renderSuplWeek();
@@ -4356,12 +5716,11 @@ pullFromGitHub(false);
 var NOTIF_KEY = 'notificacoes_v1';
 var NOTIF_FIRED_KEY = 'notificacoes_disparadas_v1';
 var notifTickTimer = null;
-var notifLastCheckMs = 0;
 
 function defaultAlimentacaoHorarios() {
   var sugestoes = {
-    'cafe': '08:00', 'lanche-manha': '10:30', 'almoco': '12:30',
-    'lanche-tarde': '16:00', 'jantar': '19:30', 'ceia': '', 'doce': ''
+    'cafe': '07:00', 'lanche-manha': '10:00', 'almoco': '12:00',
+    'lanche-tarde': '16:30', 'jantar': '20:00', 'ceia': '', 'doce': ''
   };
   var list = [];
   document.querySelectorAll('.meal[data-meal-id]').forEach(function(mealEl) {
@@ -4446,23 +5805,13 @@ function fireNotif(tag, title, body) {
   try { new Notification(title, { body: body, tag: tag }); } catch (e) {}
 }
 
-function notifHorarioDue(horario, now, lastCheckMs) {
-  var parts = horario.split(':');
-  var scheduled = new Date(now);
-  scheduled.setHours(Number(parts[0]), Number(parts[1]), 0, 0);
-  return scheduled.getTime() > lastCheckMs && scheduled.getTime() <= now.getTime();
-}
-
-/* Roda com frequência suficiente para não perder um horário exato. */
+/* Roda a cada minuto enquanto os lembretes estiverem ativos */
 function notifTick() {
   updateNotifStatusUI();
   var settings = getNotifSettings();
   if (!settings.enabled || Notification.permission !== 'granted') return;
 
   var now = new Date();
-  var lastCheckMs = notifLastCheckMs || now.getTime();
-  if (new Date(lastCheckMs).toDateString() !== now.toDateString()) lastCheckMs = now.getTime();
-  notifLastCheckMs = now.getTime();
   var hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
   var today = todayStr();
   var fired = getNotifFired();
@@ -4488,7 +5837,7 @@ function notifTick() {
   if (settings.suplementos.enabled) {
     (settings.suplementos.horarios || []).forEach(function(h) {
       var key = 'supl-' + h;
-      if (notifHorarioDue(h, now, lastCheckMs) && !fired[key]) {
+      if (hhmm === h && !fired[key]) {
         var totals = getSuplDoseTotals(today);
         if (totals.total > 0 && totals.done < totals.total) {
           fireNotif(key, '💊 Hora dos suplementos', (totals.total - totals.done) + ' dose(s) pendente(s) hoje.');
@@ -4504,7 +5853,7 @@ function notifTick() {
     (settings.alimentacao.refeicoes || []).forEach(function(ref) {
       if (!ref.enabled || !ref.horario) return;
       var key = 'alim-' + ref.mealId;
-      if (notifHorarioDue(ref.horario, now, lastCheckMs) && !fired[key]) {
+      if (hhmm === ref.horario && !fired[key]) {
         var jaMarcou = Object.keys(checked).some(function(id) { return id.indexOf(ref.mealId + '-') === 0; });
         if (!jaMarcou) {
           fireNotif(key, ref.icon + ' ' + ref.label, 'Não esqueça de registrar sua refeição no plano.');
@@ -4514,6 +5863,19 @@ function notifTick() {
     });
   }
 
+  // Evolução quinzenal — sexta de evolução: 07:00 (e lembrete na véspera às 21:00)
+  var hojeD = new Date(); hojeD.setHours(12, 0, 0, 0);
+  var amanhaD = new Date(hojeD); amanhaD.setDate(hojeD.getDate() + 1);
+  if (isEvolucaoDia(hojeD) && hhmm >= '07:00' && hhmm <= '12:00' && !fired['evol']) {
+    var regE = getEvol()[isoLocal(hojeD)] || {};
+    if (!(regE.peso && regE.fotos && regE.form)) fireNotif('evol', 'Preencher form de evolução 🍗', 'Hoje é dia de evolução: pese em jejum, tire as fotos (frente, lado, costas) e preencha o form.');
+    fired['evol'] = true;
+  }
+  if (isEvolucaoDia(amanhaD) && hhmm === '21:00' && !fired['evol-vespera']) {
+    fireNotif('evol-vespera', 'Amanhã: form de evolução 🍗', 'Pesagem em jejum + fotos às 7h. Separe a roupa das fotos.');
+    fired['evol-vespera'] = true;
+  }
+
   saveNotifFired(fired);
 }
 
@@ -4521,9 +5883,8 @@ function setupNotifTimer() {
   clearInterval(notifTickTimer);
   var settings = getNotifSettings();
   if (settings.enabled && 'Notification' in window && Notification.permission === 'granted') {
-    if (!notifLastCheckMs) notifLastCheckMs = Date.now();
     notifTick();
-    notifTickTimer = setInterval(notifTick, 10000);
+    notifTickTimer = setInterval(notifTick, 60000);
   }
 }
 
@@ -4652,9 +6013,9 @@ window.addEventListener('focus', function() { updateNotifStatusUI(); setupNotifT
 
 /* ─── Marmitas: cardápio + lista de compras ─────────────────────────────── */
 function mrmSwitchTab(name) {
-  document.querySelectorAll('.mrm-tab-btn').forEach(function(b) { b.classList.remove('active'); });
-  document.querySelectorAll('.mrm-panel').forEach(function(p) { p.classList.remove('active'); });
-  document.querySelector('.mrm-tab-btn[onclick*="' + name + '"]').classList.add('active');
+  document.querySelectorAll('#marmitas-section .mrm-tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('#marmitas-section .mrm-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelector('#marmitas-section .mrm-tab-btn[onclick*="' + name + '"]').classList.add('active');
   document.getElementById('mrm-panel-' + name).classList.add('active');
 }
 
@@ -4686,23 +6047,94 @@ function mrmLoadPrepChecks() {
   });
 }
 
+/* ─── Cardápio da semana (protocolo Geisi Bell) ─── */
+var MRM_PREP_KEY2 = 'marmitas_prep_v2';
+var MRM_CARDAPIO = [
+  { dia: 'Segunda', tipo: '🏠 home office · treino A 18h', lote: 1,
+    alm: ['120 g de frango grelhado', '80 g de arroz + 100 g de feijão', 'Brócolis e cenoura no vapor'],
+    jan: ['120 g de patinho moído refogado', '1 batata inglesa média (~120 g)', 'Abobrinha refogada (150 g)'] },
+  { dia: 'Terça', tipo: '🏢 presencial · natação 19h', lote: 1,
+    alm: ['120 g de tilápia assada com limão', '80 g de arroz + 100 g de feijão', 'Abóbora assada'],
+    jan: ['120 g de frango desfiado', '50 g de arroz', 'Vagem e cenoura (150 g)'] },
+  { dia: 'Quarta', tipo: '🏢 presencial · treino C 19h30', lote: 1,
+    alm: ['120 g de carne magra desfiada (patinho/coxão mole)', '80 g de arroz + 100 g de feijão', 'Abobrinha e vagem'],
+    jan: ['120 g de frango grelhado', '1 batata inglesa média (~120 g)', 'Brócolis (150 g)'] },
+  { dia: 'Quinta', tipo: '🏠 home office · treino D 18h + natação 19h45 · 2º preparo no almoço', lote: 1,
+    alm: ['120 g de frango grelhado', '80 g de arroz + 100 g de feijão', 'Couve-flor e cenoura'],
+    jan: ['120 g de tilápia assada', '50 g de arroz', 'Legumes variados (150 g)'], janLote: 2 },
+  { dia: 'Sexta', tipo: '🏠 home office · treino B 18h + CrossFit 19h', lote: 2,
+    alm: ['120 g de patinho em cubos acebolado', '80 g de arroz + 100 g de feijão', 'Repolho refogado + salada'],
+    jan: ['120 g de frango desfiado', '1 batata inglesa média (~120 g)', 'Abóbora (150 g)'] },
+  { dia: 'Sábado', tipo: '🏋🏾‍♀️ A2 9h30 + FitDance 11h (Novo Horizonte) · almoço 12h30', lote: 2,
+    alm: ['120 g de frango grelhado', '80 g de arroz + 100 g de feijão', 'Salada variada + legumes'],
+    jan: ['120 g de carne magra desfiada', '50 g de arroz', 'Vagem e cenoura (150 g)'] },
+  { dia: 'Domingo', tipo: '🚶🏾‍♀️ descanso · 1º preparo 17h', lote: 2,
+    alm: ['120 g de carne magra', '80 g de arroz + 100 g de feijão', 'Salada com 1 fio de azeite'],
+    jan: ['120 g de frango grelhado (feito na hora, no preparo)', '1 batata inglesa média (~120 g)', 'Brócolis (150 g)'], janLote: 1 }
+];
+function mrmWeekKey() { return isoLocal(dateForWeekIdx(0)); }
+function mrmGetPrep2() { try { return JSON.parse(localStorage.getItem(MRM_PREP_KEY2)) || {}; } catch (e) { return {}; } }
+function mrmTogglePrep2(k) {
+  var all = mrmGetPrep2(), wk = mrmWeekKey();
+  all = all[wk] ? all : (function() { var o = {}; o[wk] = {}; return o; })(); // guarda só a semana atual
+  all[wk][k] = !all[wk][k];
+  localStorage.setItem(MRM_PREP_KEY2, JSON.stringify(all));
+  mrmRenderCardapio();
+}
+function mrmRenderCardapio() {
+  var el = document.getElementById('mrm-cardapio-dias');
+  if (!el) return;
+  var prep = (mrmGetPrep2()[mrmWeekKey()]) || {};
+  var hoje = aguaTodayIdx();
+  var nomes = ['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'];
+  el.innerHTML = MRM_CARDAPIO.map(function(d, i) {
+    var bloco = function(ref, rot, kcal, itens, lote) {
+      var k = nomes[i] + '-' + ref, on = !!prep[k];
+      return '<div class="mrm-combo-row"><span class="mrm-combo-tag">' + rot + '</span>' +
+        '<span class="mrm-combo-text">' + itens.join(' · ') + ' <span class="mrm-combo-qty">(~' + kcal + ' kcal · lote ' + lote + ')</span></span></div>' +
+        '<div class="mrm-prep-check' + (on ? ' done' : '') + '" onclick="mrmTogglePrep2(\'' + k + '\')"><div class="mrm-prep-box' + (on ? ' on' : '') + '"></div>' +
+        '<span class="mrm-prep-label">' + rot + ' pronto</span></div>';
+    };
+    return '<div class="mrm-day-card"' + (i === hoje ? ' style="border-color:var(--accent);"' : '') + '>' +
+      '<div class="mrm-day-head"><span class="mrm-day-name">' + d.dia + (i === hoje ? ' · hoje' : '') + '</span><span class="mrm-day-kcal">' + d.tipo + '</span></div>' +
+      bloco('alm', 'Almoço', 510, d.alm, d.lote) +
+      bloco('jan', 'Jantar', 360, d.jan, d.janLote || d.lote) +
+      '</div>';
+  }).join('');
+}
+
+// Lista da semana inteira (refeições do protocolo), dividida pelos 2 preparos
 var MRM_SHOPPING_ITEMS = [
-  { cat: 'proteinas', id: 'frango', name: 'Peito de frango', qty: '150 g (1 filé médio)' },
-  { cat: 'proteinas', id: 'carne', name: 'Carne magra (patinho ou coxão mole)', qty: '150 g' },
-  { cat: 'proteinas', id: 'peixe', name: 'Filé de tilápia (ou outro peixe branco)', qty: '150 g' },
-  { cat: 'carbo', id: 'arroz', name: 'Arroz branco', qty: '~100 g cru (2 marmitas)' },
-  { cat: 'carbo', id: 'macarrao', name: 'Macarrão', qty: '~50 g cru' },
-  { cat: 'vegetais', id: 'brocolis', name: 'Brócolis', qty: '1 cabeça pequena' },
-  { cat: 'vegetais', id: 'cenoura', name: 'Cenoura', qty: '2 unidades' },
-  { cat: 'vegetais', id: 'abobrinha', name: 'Abobrinha', qty: '1 unidade' },
-  { cat: 'vegetais', id: 'vagem', name: 'Vagem', qty: '100 g' },
-  { cat: 'vegetais', id: 'abobora', name: 'Abóbora', qty: '~200 g' },
-  { cat: 'outros', id: 'alho', name: 'Alho', qty: '2 dentes' },
-  { cat: 'outros', id: 'cebola', name: 'Cebola', qty: '1 unidade' },
-  { cat: 'outros', id: 'azeite', name: 'Azeite', qty: 'a gosto' },
-  { cat: 'outros', id: 'limao', name: 'Limão (para o peixe)', qty: '1 unidade' },
-  { cat: 'outros', id: 'temperos', name: 'Sal, pimenta, ervas de preferência', qty: '—' },
-  { cat: 'outros', id: 'potes', name: 'Potes de marmita (3 unidades)', qty: '3' }
+  { cat: 'proteinas', id: 'frango', name: 'Peito de frango', qty: '~1,1 kg cru (7 refeições)' },
+  { cat: 'proteinas', id: 'carne', name: 'Patinho / coxão mole', qty: '~750 g cru (5 refeições)' },
+  { cat: 'proteinas', id: 'peixe', name: 'Filé de tilápia', qty: '~300 g cru (2 refeições)' },
+  { cat: 'proteinas', id: 'ovos', name: 'Ovos (café, crepioca)', qty: '1½ dúzia' },
+  { cat: 'proteinas', id: 'queijo', name: 'Queijo minas ou muçarela', qty: '~250 g' },
+  { cat: 'proteinas', id: 'leite', name: 'Leite + iogurte natural', qty: '2 L + 4 potes' },
+  { cat: 'proteinas', id: 'whey', name: 'Whey protein', qty: 'conferir estoque' },
+  { cat: 'carbo', id: 'arroz', name: 'Arroz branco', qty: '~250 g cru' },
+  { cat: 'carbo', id: 'feijao', name: 'Feijão', qty: '~300 g cru' },
+  { cat: 'carbo', id: 'batata', name: 'Batata inglesa média', qty: '4 unidades' },
+  { cat: 'carbo', id: 'pao', name: 'Pão francês ou integral', qty: '~6 unidades (congele)' },
+  { cat: 'carbo', id: 'tapioca', name: 'Goma de tapioca', qty: '1 pacote' },
+  { cat: 'carbo', id: 'aveia', name: 'Aveia', qty: '1 pacote' },
+  { cat: 'vegetais', id: 'frutas', name: 'Frutas: mamão, uva, ameixa', qty: '~14 porções' },
+  { cat: 'vegetais', id: 'brocolis', name: 'Brócolis', qty: '2 cabeças' },
+  { cat: 'vegetais', id: 'cenoura', name: 'Cenoura', qty: '4 unidades' },
+  { cat: 'vegetais', id: 'abobrinha', name: 'Abobrinha', qty: '2 unidades' },
+  { cat: 'vegetais', id: 'vagem', name: 'Vagem', qty: '~300 g' },
+  { cat: 'vegetais', id: 'abobora', name: 'Abóbora cabotiá', qty: '~500 g' },
+  { cat: 'vegetais', id: 'couveflor', name: 'Couve-flor', qty: '½ unidade' },
+  { cat: 'vegetais', id: 'repolho', name: 'Repolho', qty: '¼ unidade' },
+  { cat: 'vegetais', id: 'folhas', name: 'Folhas + tomate para salada', qty: '1 pé + 3 un.' },
+  { cat: 'outros', id: 'castanha', name: 'Castanha-do-pará', qty: '7 unidades' },
+  { cat: 'outros', id: 'cacau', name: 'Cacau em pó 100% + adoçante', qty: 'conferir estoque' },
+  { cat: 'outros', id: 'choco70', name: 'Chocolate amargo 70%+', qty: '1 barra' },
+  { cat: 'outros', id: 'cafe', name: 'Café', qty: 'conferir estoque' },
+  { cat: 'outros', id: 'alho', name: 'Alho e cebola', qty: '1 cabeça + 2 un.' },
+  { cat: 'outros', id: 'limao', name: 'Limão (peixe)', qty: '2 unidades' },
+  { cat: 'outros', id: 'azeite', name: 'Azeite, sal, ervas', qty: 'conferir estoque' },
+  { cat: 'outros', id: 'potes', name: 'Potes de marmita', qty: '7' }
 ];
 var MRM_CAT_MAP = { proteinas: 'mrm-cat-proteinas', carbo: 'mrm-cat-carbo', vegetais: 'mrm-cat-vegetais', outros: 'mrm-cat-outros' };
 
@@ -4750,7 +6182,8 @@ function mrmResetShopping() {
 }
 
 mrmRenderShoppingList();
-mrmLoadPrepChecks();
+mrmRenderCardapio();
+calRender();
 </script>
 </body>
 </html>
