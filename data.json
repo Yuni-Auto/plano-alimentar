@@ -478,7 +478,14 @@
       "agua_2": true,
       "agua_3": true,
       "agua_4": true,
-      "treino_0": true
+      "treino_0": true,
+      "treino_2": true,
+      "treino_4": true,
+      "treino_5": true,
+      "cardio_0": true,
+      "cardio_2": true,
+      "cardio_4": true,
+      "cardio_5": true
     }
   },
   "suplementos": {
@@ -1543,5 +1550,5 @@
   "evolucao": {},
   "meusAlimentos": [],
   "extrasRaw": {},
-  "_updatedAt": "2026-12-13T15:33:16.683Z"
+  "_updatedAt": "2026-12-13T15:33:34.250Z"
 }
