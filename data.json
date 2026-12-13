@@ -11,7 +11,7 @@
   "hist": [
     {
       "date": "13/12/2026",
-      "kcal": 577
+      "kcal": 777
     },
     {
       "date": "10/12/2026",
@@ -1549,7 +1549,18 @@
       "meta": 2500
     }
   ],
-  "extras": {},
+  "extras": {
+    "lanche-tarde": [
+      {
+        "id": "ext-lanche-tarde-1797204280404",
+        "name": "Bolo de coco (100 g)",
+        "kcal": 200,
+        "checked": true,
+        "fora": true,
+        "livre": false
+      }
+    ]
+  },
   "pesoHist": [
     {
       "date": "13/12/2026",
@@ -1571,7 +1582,27 @@
   "pesoMeta": 65,
   "treinoLog": {},
   "evolucao": {},
-  "meusAlimentos": [],
-  "extrasRaw": {},
-  "_updatedAt": "2026-12-13T23:22:36.501Z"
+  "meusAlimentos": [
+    {
+      "nome": "Bolo de coco",
+      "porcao": "1 fatia",
+      "g": 100,
+      "kcal": 200,
+      "cat": "Meus alimentos",
+      "semG": true
+    }
+  ],
+  "extrasRaw": {
+    "alimentosRecentes": [
+      {
+        "nome": "Bolo de coco",
+        "porcao": "1 fatia",
+        "g": 100,
+        "kcal": 200,
+        "cat": "Meus alimentos",
+        "semG": true
+      }
+    ]
+  },
+  "_updatedAt": "2026-12-13T23:24:42.914Z"
 }
