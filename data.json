@@ -497,7 +497,8 @@
       "oracao_4": true,
       "oracao_5": true,
       "proteina_2": true,
-      "proteina_5": true
+      "proteina_5": true,
+      "sono_6": true
     }
   },
   "suplementos": {
@@ -1648,5 +1649,5 @@
       ]
     }
   },
-  "_updatedAt": "2026-12-13T15:35:00.864Z"
+  "_updatedAt": "2026-12-13T15:43:11.046Z"
 }
