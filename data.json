@@ -1,6 +1,6 @@
 {
   "checked": {},
-  "checkedDate": "2026-12-12",
+  "checkedDate": "2026-12-13",
   "hist": [
     {
       "date": "10/12/2026",
@@ -1514,5 +1514,9 @@
     }
   ],
   "pesoMeta": 65,
-  "_updatedAt": "2026-12-12T19:30:24.030Z"
+  "treinoLog": {},
+  "evolucao": {},
+  "meusAlimentos": [],
+  "extrasRaw": {},
+  "_updatedAt": "2026-12-13T15:31:25.773Z"
 }
