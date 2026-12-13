@@ -1577,11 +1577,37 @@
         "2": {
           "done": false
         }
+      },
+      "C": {
+        "0": {
+          "done": true
+        },
+        "1": {
+          "done": true
+        },
+        "2": {
+          "done": true
+        },
+        "3": {
+          "done": true
+        },
+        "4": {
+          "done": false
+        },
+        "5": {
+          "done": true
+        },
+        "6": {
+          "done": true
+        },
+        "7": {
+          "done": true
+        }
       }
     }
   },
   "evolucao": {},
   "meusAlimentos": [],
   "extrasRaw": {},
-  "_updatedAt": "2026-12-13T15:34:21.885Z"
+  "_updatedAt": "2026-12-13T15:34:39.033Z"
 }
