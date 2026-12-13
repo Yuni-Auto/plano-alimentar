@@ -1514,9 +1514,17 @@
     }
   ],
   "pesoMeta": 65,
-  "treinoLog": {},
+  "treinoLog": {
+    "2026-12-13": {
+      "A2": {
+        "0": {
+          "done": true
+        }
+      }
+    }
+  },
   "evolucao": {},
   "meusAlimentos": [],
   "extrasRaw": {},
-  "_updatedAt": "2026-12-13T15:31:25.773Z"
+  "_updatedAt": "2026-12-13T15:31:33.584Z"
 }
