@@ -2,16 +2,90 @@
   "checked": {
     "cafe-1": 102,
     "cafe-2": 60,
-    "cafe-3": 55,
-    "alm-1": 215,
-    "alm-4": 65,
-    "alm-2": 130,
-    "lt-2": 200,
-    "jan-2": 90,
-    "doc-2": 65
+    "cafe-3": 55
   },
-  "checkedDate": "2026-9-3",
+  "checkedDate": "2026-12-13",
   "hist": [
+    {
+      "date": "13/12/2026",
+      "kcal": 217
+    },
+    {
+      "date": "10/12/2026",
+      "kcal": 217
+    },
+    {
+      "date": "07/12/2026",
+      "kcal": 1020
+    },
+    {
+      "date": "29/10/2026",
+      "kcal": 217
+    },
+    {
+      "date": "19/10/2026",
+      "kcal": 812
+    },
+    {
+      "date": "16/10/2026",
+      "kcal": 912
+    },
+    {
+      "date": "15/10/2026",
+      "kcal": 1510
+    },
+    {
+      "date": "13/10/2026",
+      "kcal": 1227
+    },
+    {
+      "date": "08/10/2026",
+      "kcal": 812
+    },
+    {
+      "date": "07/10/2026",
+      "kcal": 712
+    },
+    {
+      "date": "06/10/2026",
+      "kcal": 1322
+    },
+    {
+      "date": "23/09/2026",
+      "kcal": 1445
+    },
+    {
+      "date": "22/09/2026",
+      "kcal": 467
+    },
+    {
+      "date": "21/09/2026",
+      "kcal": 1372
+    },
+    {
+      "date": "14/09/2026",
+      "kcal": 1227
+    },
+    {
+      "date": "10/09/2026",
+      "kcal": 1432
+    },
+    {
+      "date": "07/09/2026",
+      "kcal": 938
+    },
+    {
+      "date": "06/09/2026",
+      "kcal": 1852
+    },
+    {
+      "date": "05/09/2026",
+      "kcal": 217
+    },
+    {
+      "date": "04/09/2026",
+      "kcal": 1029
+    },
     {
       "date": "03/09/2026",
       "kcal": 982
@@ -51,26 +125,6 @@
     {
       "date": "07/07/2026",
       "kcal": 1322
-    },
-    {
-      "date": "03/07/2026",
-      "kcal": 1072
-    },
-    {
-      "date": "25/06/2026",
-      "kcal": 1127
-    },
-    {
-      "date": "22/06/2026",
-      "kcal": 1022
-    },
-    {
-      "date": "21/06/2026",
-      "kcal": 1252
-    },
-    {
-      "date": "04/06/2026",
-      "kcal": 1212
     }
   ],
   "checkin": {
@@ -312,7 +366,138 @@
       "oracao_1": true,
       "oracao_3": true,
       "oracao_0": true,
-      "agua_3": true
+      "agua_3": true,
+      "cardio_4": true,
+      "alim_4": true,
+      "oracao_4": true,
+      "oracao_2": true,
+      "agua_2": true,
+      "alim_2": true,
+      "agua_4": true,
+      "cardio_1": true
+    },
+    "2026-09-07": {
+      "agua_0": true,
+      "treino_0": true,
+      "cardio_0": true,
+      "alim_0": true,
+      "oracao_0": true,
+      "agua_2": true,
+      "treino_2": true,
+      "cardio_2": true,
+      "alim_2": true,
+      "agua_1": true,
+      "oracao_1": true,
+      "oracao_2": true,
+      "agua_3": true,
+      "alim_3": true,
+      "oracao_3": true
+    },
+    "2026-09-14": {
+      "agua_0": true,
+      "alim_0": true,
+      "oracao_0": true,
+      "leitura_0": true
+    },
+    "2026-09-21": {
+      "alim_0": true,
+      "oracao_0": true,
+      "cardio_0": true,
+      "treino_0": true,
+      "oracao_1": true,
+      "agua_1": true,
+      "agua_2": true,
+      "treino_2": true,
+      "cardio_2": true,
+      "alim_2": true,
+      "oracao_2": true,
+      "leitura_0": true
+    },
+    "2026-10-05": {
+      "agua_0": true,
+      "treino_0": true,
+      "cardio_0": true,
+      "alim_0": true,
+      "oracao_0": true,
+      "alim_1": true,
+      "agua_1": true,
+      "treino_1": true,
+      "cardio_1": true,
+      "oracao_1": true,
+      "agua_2": true,
+      "alim_2": true,
+      "cardio_2": true,
+      "oracao_2": true,
+      "cardio_3": true,
+      "alim_3": true,
+      "oracao_3": true,
+      "agua_3": true,
+      "agua_4": true,
+      "cardio_4": true,
+      "oracao_4": true,
+      "leitura_4": true
+    },
+    "2026-10-12": {
+      "agua_0": true,
+      "agua_1": true,
+      "agua_2": true,
+      "treino_0": true,
+      "cardio_2": true,
+      "cardio_0": true,
+      "alim_0": true,
+      "alim_2": true,
+      "alim_1": true,
+      "agua_3": true,
+      "oracao_0": true,
+      "oracao_1": true,
+      "oracao_2": true,
+      "alim_3": true,
+      "oracao_3": true,
+      "agua_4": true,
+      "alim_4": true,
+      "oracao_4": true
+    },
+    "2026-10-26": {
+      "cardio_0": true,
+      "treino_0": true,
+      "treino_1": true,
+      "cardio_1": true,
+      "alim_0": true,
+      "alim_1": true,
+      "oracao_1": true,
+      "oracao_0": true,
+      "oracao_2": true,
+      "agua_1": true,
+      "agua_0": true
+    },
+    "2026-11-02": {
+      "alim_1": true,
+      "oracao_1": true
+    },
+    "2026-12-07": {
+      "oracao_0": true,
+      "agua_5": true,
+      "agua_0": true,
+      "agua_1": true,
+      "agua_2": true,
+      "agua_3": true,
+      "agua_4": true,
+      "treino_0": true,
+      "treino_2": true,
+      "treino_4": true,
+      "treino_5": true,
+      "cardio_0": true,
+      "cardio_2": true,
+      "cardio_4": true,
+      "cardio_5": true,
+      "sono_5": true,
+      "oracao_1": true,
+      "oracao_2": true,
+      "oracao_3": true,
+      "oracao_4": true,
+      "oracao_5": true,
+      "proteina_2": true,
+      "proteina_5": true
     }
   },
   "suplementos": {
@@ -409,6 +594,39 @@
       "pre-treino": [
         0
       ]
+    },
+    "06/09/2026": {
+      "creatina": []
+    },
+    "14/09/2026": {
+      "creatina": [
+        0
+      ]
+    },
+    "06/10/2026": {
+      "creatina": [
+        0
+      ]
+    },
+    "07/10/2026": {
+      "creatina": [
+        0
+      ]
+    },
+    "15/10/2026": {
+      "creatina": [
+        0
+      ]
+    },
+    "19/10/2026": {
+      "creatina": [
+        0
+      ]
+    },
+    "10/12/2026": {
+      "creatina": [
+        0
+      ]
     }
   },
   "suplItens": [
@@ -444,6 +662,36 @@
     }
   ],
   "suplHist": [
+    {
+      "date": "10/12/2026",
+      "done": 1,
+      "total": 4
+    },
+    {
+      "date": "19/10/2026",
+      "done": 1,
+      "total": 4
+    },
+    {
+      "date": "15/10/2026",
+      "done": 1,
+      "total": 4
+    },
+    {
+      "date": "07/10/2026",
+      "done": 1,
+      "total": 4
+    },
+    {
+      "date": "06/10/2026",
+      "done": 1,
+      "total": 4
+    },
+    {
+      "date": "14/09/2026",
+      "done": 1,
+      "total": 4
+    },
     {
       "date": "05/08/2026",
       "done": 1,
@@ -719,11 +967,548 @@
           "ml": 500,
           "effective": 500
         }
+      ],
+      "4": [
+        {
+          "id": "agua-1788534296102",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 700,
+          "effective": 595
+        },
+        {
+          "id": "agua-1788534456552",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 250,
+          "effective": 250
+        },
+        {
+          "id": "agua-1788550791601",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 700,
+          "effective": 700
+        },
+        {
+          "id": "agua-1788571354760",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 600,
+          "effective": 600
+        }
+      ],
+      "5": [
+        {
+          "id": "agua-1788615648941",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 700,
+          "effective": 595
+        }
+      ],
+      "6": [
+        {
+          "id": "agua-1788711702150",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 700,
+          "effective": 595
+        },
+        {
+          "id": "agua-1788712134494",
+          "name": "Refrigerante",
+          "icon": "🥤",
+          "ml": 300,
+          "effective": 255
+        },
+        {
+          "id": "agua-1788739555891",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 800,
+          "effective": 800
+        }
+      ]
+    },
+    "2026-09-07": {
+      "0": [
+        {
+          "id": "agua-1788818214995",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 700,
+          "effective": 700
+        },
+        {
+          "id": "agua-1788818219731",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 300,
+          "effective": 255
+        },
+        {
+          "id": "agua-1788818226423",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 400,
+          "effective": 340
+        },
+        {
+          "id": "agua-1788818235090",
+          "name": "Refrigerante",
+          "icon": "🥤",
+          "ml": 500,
+          "effective": 425
+        },
+        {
+          "id": "agua-1788818237830",
+          "name": "Refrigerante",
+          "icon": "🥤",
+          "ml": 500,
+          "effective": 425
+        }
+      ],
+      "3": [
+        {
+          "id": "agua-1789065515226",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 700,
+          "effective": 595
+        },
+        {
+          "id": "agua-1789065520748",
+          "name": "Refrigerante",
+          "icon": "🥤",
+          "ml": 500,
+          "effective": 425
+        }
+      ]
+    },
+    "2026-09-14": {
+      "0": [
+        {
+          "id": "agua-1789422586159",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 250,
+          "effective": 250
+        },
+        {
+          "id": "agua-1789422589147",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 250,
+          "effective": 250
+        },
+        {
+          "id": "agua-1789422595681",
+          "name": "Refrigerante",
+          "icon": "🥤",
+          "ml": 250,
+          "effective": 213
+        },
+        {
+          "id": "agua-1789422604783",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 150,
+          "effective": 128
+        }
+      ]
+    },
+    "2026-09-21": {
+      "0": [
+        {
+          "id": "agua-1790037267388",
+          "name": "Refrigerante",
+          "icon": "🥤",
+          "ml": 300,
+          "effective": 255
+        },
+        {
+          "id": "agua-1790037270949",
+          "name": "Refrigerante",
+          "icon": "🥤",
+          "ml": 300,
+          "effective": 255
+        },
+        {
+          "id": "agua-1790037274002",
+          "name": "Refrigerante",
+          "icon": "🥤",
+          "ml": 300,
+          "effective": 255
+        },
+        {
+          "id": "agua-1790037277144",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 1000,
+          "effective": 1000
+        },
+        {
+          "id": "agua-1790037282813",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 300,
+          "effective": 255
+        }
+      ],
+      "1": [
+        {
+          "id": "agua-1790088131445",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 250,
+          "effective": 250
+        },
+        {
+          "id": "agua-1790088134480",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 250,
+          "effective": 213
+        },
+        {
+          "id": "agua-1790091213674",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 100,
+          "effective": 100
+        }
+      ],
+      "2": [
+        {
+          "id": "agua-1790170864035",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 100,
+          "effective": 100
+        },
+        {
+          "id": "agua-1790170868626",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 500,
+          "effective": 425
+        },
+        {
+          "id": "agua-1790184149207",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 500,
+          "effective": 500
+        },
+        {
+          "id": "agua-1790197176355",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 500,
+          "effective": 500
+        },
+        {
+          "id": "agua-1790204890929",
+          "name": "Refrigerante",
+          "icon": "🥤",
+          "ml": 250,
+          "effective": 213
+        }
+      ]
+    },
+    "2026-10-05": {
+      "1": [
+        {
+          "id": "agua-1791285739393",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 300,
+          "effective": 300
+        },
+        {
+          "id": "agua-1791285742266",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 300,
+          "effective": 255
+        },
+        {
+          "id": "agua-1791290510561",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 250,
+          "effective": 250
+        },
+        {
+          "id": "agua-1791324446338",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 1000,
+          "effective": 1000
+        },
+        {
+          "id": "agua-1791324449302",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 100,
+          "effective": 85
+        }
+      ],
+      "2": [
+        {
+          "id": "agua-1791373229498",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 250,
+          "effective": 213
+        },
+        {
+          "id": "agua-1791393308546",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 300,
+          "effective": 300
+        },
+        {
+          "id": "agua-1791393310533",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 250,
+          "effective": 213
+        }
+      ],
+      "3": [
+        {
+          "id": "agua-1791478600384",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 300,
+          "effective": 300
+        },
+        {
+          "id": "agua-1791478603191",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 300,
+          "effective": 255
+        },
+        {
+          "id": "agua-1791478607621",
+          "name": "Refrigerante",
+          "icon": "🥤",
+          "ml": 300,
+          "effective": 255
+        }
+      ]
+    },
+    "2026-10-12": {
+      "1": [
+        {
+          "id": "agua-1791917732299",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 500,
+          "effective": 425
+        },
+        {
+          "id": "agua-1791917735725",
+          "name": "Refrigerante",
+          "icon": "🥤",
+          "ml": 300,
+          "effective": 255
+        },
+        {
+          "id": "agua-1791917740758",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 600,
+          "effective": 600
+        }
+      ],
+      "3": [
+        {
+          "id": "agua-1792102938399",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 500,
+          "effective": 500
+        },
+        {
+          "id": "agua-1792102942752",
+          "name": "Refrigerante",
+          "icon": "🥤",
+          "ml": 600,
+          "effective": 510
+        },
+        {
+          "id": "agua-1792102945571",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 500,
+          "effective": 425
+        }
+      ]
+    },
+    "2026-12-07": {
+      "0": [
+        {
+          "id": "agua-1796668828800",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 600,
+          "effective": 600
+        },
+        {
+          "id": "agua-1796668835109",
+          "name": "Refrigerante",
+          "icon": "🥤",
+          "ml": 300,
+          "effective": 255
+        },
+        {
+          "id": "agua-1796680368505",
+          "name": "Refrigerante",
+          "icon": "🥤",
+          "ml": 300,
+          "effective": 255
+        },
+        {
+          "id": "agua-1796680372326",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 300,
+          "effective": 300
+        }
+      ],
+      "3": [
+        {
+          "id": "agua-1796928337538",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 900,
+          "effective": 900
+        },
+        {
+          "id": "agua-1796928340551",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 250,
+          "effective": 213
+        },
+        {
+          "id": "agua-1796928343066",
+          "name": "Refrigerante",
+          "icon": "🥤",
+          "ml": 250,
+          "effective": 213
+        }
+      ],
+      "6": [
+        {
+          "id": "agua-1797176056199",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 250,
+          "effective": 250
+        },
+        {
+          "id": "agua-1797176059380",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 250,
+          "effective": 213
+        }
       ]
     }
   },
   "aguaMeta": 2500,
   "aguaHist": [
+    {
+      "date": "13/12/2026",
+      "ml": 463,
+      "meta": 2500
+    },
+    {
+      "date": "10/12/2026",
+      "ml": 1326,
+      "meta": 2500
+    },
+    {
+      "date": "07/12/2026",
+      "ml": 1410,
+      "meta": 2500
+    },
+    {
+      "date": "15/10/2026",
+      "ml": 1435,
+      "meta": 2500
+    },
+    {
+      "date": "13/10/2026",
+      "ml": 1280,
+      "meta": 2500
+    },
+    {
+      "date": "08/10/2026",
+      "ml": 810,
+      "meta": 2500
+    },
+    {
+      "date": "07/10/2026",
+      "ml": 726,
+      "meta": 2500
+    },
+    {
+      "date": "06/10/2026",
+      "ml": 1890,
+      "meta": 2500
+    },
+    {
+      "date": "23/09/2026",
+      "ml": 1738,
+      "meta": 2500
+    },
+    {
+      "date": "22/09/2026",
+      "ml": 563,
+      "meta": 2500
+    },
+    {
+      "date": "21/09/2026",
+      "ml": 2020,
+      "meta": 2500
+    },
+    {
+      "date": "14/09/2026",
+      "ml": 841,
+      "meta": 2500
+    },
+    {
+      "date": "10/09/2026",
+      "ml": 1020,
+      "meta": 2500
+    },
+    {
+      "date": "07/09/2026",
+      "ml": 2145,
+      "meta": 2500
+    },
+    {
+      "date": "06/09/2026",
+      "ml": 1650,
+      "meta": 2500
+    },
+    {
+      "date": "05/09/2026",
+      "ml": 595,
+      "meta": 2500
+    },
+    {
+      "date": "04/09/2026",
+      "ml": 2145,
+      "meta": 2500
+    },
     {
       "date": "03/09/2026",
       "ml": 1605,
@@ -763,6 +1548,10 @@
   "extras": {},
   "pesoHist": [
     {
+      "date": "13/12/2026",
+      "peso": 71.3
+    },
+    {
       "date": "03/09/2026",
       "peso": 69.9
     },
@@ -776,5 +1565,88 @@
     }
   ],
   "pesoMeta": 65,
-  "_updatedAt": "2026-09-04T00:16:11.001Z"
+  "treinoLog": {
+    "2026-12-13": {
+      "A2": {
+        "0": {
+          "done": false
+        },
+        "1": {
+          "done": false
+        },
+        "2": {
+          "done": false
+        }
+      },
+      "C": {
+        "0": {
+          "done": true
+        },
+        "1": {
+          "done": true
+        },
+        "2": {
+          "done": true
+        },
+        "3": {
+          "done": true
+        },
+        "4": {
+          "done": false
+        },
+        "5": {
+          "done": true
+        },
+        "6": {
+          "done": true
+        },
+        "7": {
+          "done": true
+        }
+      }
+    }
+  },
+  "evolucao": {},
+  "meusAlimentos": [],
+  "extrasRaw": {
+    "rotina": {
+      "escritorio": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "pos": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "treino": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "influencer": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  "_updatedAt": "2026-12-13T15:35:00.864Z"
 }
