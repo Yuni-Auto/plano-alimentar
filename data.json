@@ -1608,6 +1608,45 @@
   },
   "evolucao": {},
   "meusAlimentos": [],
-  "extrasRaw": {},
-  "_updatedAt": "2026-12-13T15:34:39.033Z"
+  "extrasRaw": {
+    "rotina": {
+      "escritorio": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "pos": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "treino": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "influencer": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  "_updatedAt": "2026-12-13T15:34:52.498Z"
 }
