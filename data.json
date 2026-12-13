@@ -497,7 +497,8 @@
       "oracao_4": true,
       "oracao_5": true,
       "proteina_2": true,
-      "proteina_5": true
+      "proteina_5": true,
+      "sono_6": true
     }
   },
   "suplementos": {
@@ -1565,88 +1566,5 @@
     }
   ],
   "pesoMeta": 65,
-  "treinoLog": {
-    "2026-12-13": {
-      "A2": {
-        "0": {
-          "done": false
-        },
-        "1": {
-          "done": false
-        },
-        "2": {
-          "done": false
-        }
-      },
-      "C": {
-        "0": {
-          "done": true
-        },
-        "1": {
-          "done": true
-        },
-        "2": {
-          "done": true
-        },
-        "3": {
-          "done": true
-        },
-        "4": {
-          "done": false
-        },
-        "5": {
-          "done": true
-        },
-        "6": {
-          "done": true
-        },
-        "7": {
-          "done": true
-        }
-      }
-    }
-  },
-  "evolucao": {},
-  "meusAlimentos": [],
-  "extrasRaw": {
-    "rotina": {
-      "escritorio": [
-        false,
-        true,
-        true,
-        false,
-        false,
-        false,
-        false
-      ],
-      "pos": [
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        false
-      ],
-      "treino": [
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        false
-      ],
-      "influencer": [
-        true,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true
-      ]
-    }
-  },
-  "_updatedAt": "2026-12-13T15:35:00.864Z"
+  "_updatedAt": "2026-12-13T15:52:31.488Z"
 }
