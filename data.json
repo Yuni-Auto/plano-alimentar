@@ -1518,7 +1518,13 @@
     "2026-12-13": {
       "A2": {
         "0": {
-          "done": true
+          "done": false
+        },
+        "1": {
+          "done": false
+        },
+        "2": {
+          "done": false
         }
       }
     }
@@ -1526,5 +1532,5 @@
   "evolucao": {},
   "meusAlimentos": [],
   "extrasRaw": {},
-  "_updatedAt": "2026-12-13T15:31:33.584Z"
+  "_updatedAt": "2026-12-13T15:31:41.201Z"
 }
