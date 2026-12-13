@@ -491,7 +491,9 @@
       "oracao_2": true,
       "oracao_3": true,
       "oracao_4": true,
-      "oracao_5": true
+      "oracao_5": true,
+      "proteina_2": true,
+      "proteina_5": true
     }
   },
   "suplementos": {
@@ -1556,5 +1558,5 @@
   "evolucao": {},
   "meusAlimentos": [],
   "extrasRaw": {},
-  "_updatedAt": "2026-12-13T15:33:42.817Z"
+  "_updatedAt": "2026-12-13T15:33:50.483Z"
 }
