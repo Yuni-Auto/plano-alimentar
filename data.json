@@ -1501,6 +1501,10 @@
   "extras": {},
   "pesoHist": [
     {
+      "date": "13/12/2026",
+      "peso": 71.3
+    },
+    {
       "date": "03/09/2026",
       "peso": 69.9
     },
@@ -1532,5 +1536,5 @@
   "evolucao": {},
   "meusAlimentos": [],
   "extrasRaw": {},
-  "_updatedAt": "2026-12-13T15:32:03.191Z"
+  "_updatedAt": "2026-12-13T15:32:08.353Z"
 }
