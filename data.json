@@ -1620,12 +1620,12 @@
         false
       ],
       "pos": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
         false
       ],
       "treino": [
@@ -1648,5 +1648,5 @@
       ]
     }
   },
-  "_updatedAt": "2026-12-13T15:34:52.498Z"
+  "_updatedAt": "2026-12-13T15:35:00.864Z"
 }
