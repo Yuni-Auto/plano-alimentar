@@ -1403,11 +1403,32 @@
           "ml": 250,
           "effective": 213
         }
+      ],
+      "6": [
+        {
+          "id": "agua-1797176056199",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 250,
+          "effective": 250
+        },
+        {
+          "id": "agua-1797176059380",
+          "name": "Café com leite",
+          "icon": "☕",
+          "ml": 250,
+          "effective": 213
+        }
       ]
     }
   },
   "aguaMeta": 2500,
   "aguaHist": [
+    {
+      "date": "13/12/2026",
+      "ml": 463,
+      "meta": 2500
+    },
     {
       "date": "10/12/2026",
       "ml": 1326,
@@ -1562,5 +1583,5 @@
   "evolucao": {},
   "meusAlimentos": [],
   "extrasRaw": {},
-  "_updatedAt": "2026-12-13T15:34:05.017Z"
+  "_updatedAt": "2026-12-13T15:34:21.885Z"
 }
