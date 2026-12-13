@@ -2,13 +2,16 @@
   "checked": {
     "cafe-1": 102,
     "cafe-2": 60,
-    "cafe-3": 55
+    "cafe-3": 55,
+    "alm-1": 215,
+    "alm-2": 105,
+    "alm-5": 40
   },
   "checkedDate": "2026-12-13",
   "hist": [
     {
       "date": "13/12/2026",
-      "kcal": 217
+      "kcal": 577
     },
     {
       "date": "10/12/2026",
@@ -1570,5 +1573,5 @@
   "evolucao": {},
   "meusAlimentos": [],
   "extrasRaw": {},
-  "_updatedAt": "2026-12-13T16:05:55.686Z"
+  "_updatedAt": "2026-12-13T23:22:36.501Z"
 }
