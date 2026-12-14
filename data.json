@@ -1628,7 +1628,25 @@
         "sex-alm": true,
         "sex-jan": true
       }
-    }
+    },
+    "alimentosRecentes": [
+      {
+        "nome": "Hambúrguer artesanal",
+        "porcao": "1 unidade",
+        "g": 300,
+        "kcal": 680,
+        "cat": "Lanches",
+        "semG": false
+      },
+      {
+        "nome": "Bolo de coco",
+        "porcao": "1 fatia",
+        "g": 100,
+        "kcal": 200,
+        "cat": "Meus alimentos",
+        "semG": true
+      }
+    ]
   },
-  "_updatedAt": "2026-12-14T11:40:52.780Z"
+  "_updatedAt": "2026-12-14T16:47:03.102Z"
 }
