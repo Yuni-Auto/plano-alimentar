@@ -1,13 +1,6 @@
 {
-  "checked": {
-    "cafe-1": 102,
-    "cafe-2": 60,
-    "cafe-3": 55,
-    "alm-1": 215,
-    "alm-2": 105,
-    "alm-5": 40
-  },
-  "checkedDate": "2026-12-13",
+  "checked": {},
+  "checkedDate": "2026-12-14",
   "hist": [
     {
       "date": "13/12/2026",
@@ -1557,28 +1550,7 @@
       "meta": 2500
     }
   ],
-  "extras": {
-    "lanche-tarde": [
-      {
-        "id": "ext-lanche-tarde-1797204280404",
-        "name": "Bolo de coco (100 g)",
-        "kcal": 200,
-        "checked": true,
-        "fora": true,
-        "livre": false
-      }
-    ],
-    "jantar": [
-      {
-        "id": "ext-jantar-1797212665917",
-        "name": "Hambúrguer artesanal (1 unidade)",
-        "kcal": 680,
-        "checked": true,
-        "fora": true,
-        "livre": false
-      }
-    ]
-  },
+  "extras": {},
   "pesoHist": [
     {
       "date": "13/12/2026",
@@ -1598,51 +1570,5 @@
     }
   ],
   "pesoMeta": 65,
-  "treinoLog": {},
-  "evolucao": {},
-  "meusAlimentos": [
-    {
-      "nome": "Bolo de coco",
-      "porcao": "1 fatia",
-      "g": 100,
-      "kcal": 200,
-      "cat": "Meus alimentos",
-      "semG": true
-    }
-  ],
-  "extrasRaw": {
-    "marmitasPrep2": {
-      "2026-12-07": {
-        "seg-alm": true,
-        "seg-jan": true,
-        "ter-alm": true,
-        "ter-jan": true,
-        "qua-alm": true,
-        "qua-jan": true,
-        "qui-alm": true,
-        "qui-jan": true,
-        "sex-alm": true,
-        "sex-jan": true
-      }
-    },
-    "alimentosRecentes": [
-      {
-        "nome": "Hambúrguer artesanal",
-        "porcao": "1 unidade",
-        "g": 300,
-        "kcal": 680,
-        "cat": "Lanches",
-        "semG": false
-      },
-      {
-        "nome": "Bolo de coco",
-        "porcao": "1 fatia",
-        "g": 100,
-        "kcal": 200,
-        "cat": "Meus alimentos",
-        "semG": true
-      }
-    ]
-  },
-  "_updatedAt": "2026-12-14T01:45:00.053Z"
+  "_updatedAt": "2026-12-14T11:39:43.487Z"
 }
