@@ -1593,6 +1593,16 @@
     }
   ],
   "extrasRaw": {
+    "marmitasPrep2": {
+      "2026-12-07": {
+        "seg-alm": true,
+        "seg-jan": true,
+        "ter-alm": true,
+        "ter-jan": true,
+        "qua-alm": true,
+        "qua-jan": true
+      }
+    },
     "alimentosRecentes": [
       {
         "nome": "Bolo de coco",
@@ -1604,5 +1614,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-13T23:24:42.914Z"
+  "_updatedAt": "2026-12-14T01:43:46.670Z"
 }
