@@ -1573,6 +1573,21 @@
   "treinoLog": {},
   "evolucao": {},
   "meusAlimentos": [],
-  "extrasRaw": {},
-  "_updatedAt": "2026-12-14T11:39:48.856Z"
+  "extrasRaw": {
+    "marmitasPrep2": {
+      "2026-12-14": {
+        "seg-alm": true,
+        "seg-jan": true,
+        "ter-alm": true,
+        "ter-jan": true,
+        "qua-alm": true,
+        "qua-jan": true,
+        "qui-jan": true,
+        "qui-alm": true,
+        "sex-alm": true,
+        "sex-jan": true
+      }
+    }
+  },
+  "_updatedAt": "2026-12-14T11:40:05.661Z"
 }
