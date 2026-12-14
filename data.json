@@ -11,7 +11,7 @@
   "hist": [
     {
       "date": "13/12/2026",
-      "kcal": 777
+      "kcal": 1457
     },
     {
       "date": "10/12/2026",
@@ -1559,6 +1559,16 @@
         "fora": true,
         "livre": false
       }
+    ],
+    "jantar": [
+      {
+        "id": "ext-jantar-1797212665917",
+        "name": "Hambúrguer artesanal (1 unidade)",
+        "kcal": 680,
+        "checked": true,
+        "fora": true,
+        "livre": false
+      }
     ]
   },
   "pesoHist": [
@@ -1609,6 +1619,14 @@
     },
     "alimentosRecentes": [
       {
+        "nome": "Hambúrguer artesanal",
+        "porcao": "1 unidade",
+        "g": 300,
+        "kcal": 680,
+        "cat": "Lanches",
+        "semG": false
+      },
+      {
         "nome": "Bolo de coco",
         "porcao": "1 fatia",
         "g": 100,
@@ -1618,5 +1636,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-14T01:43:52.187Z"
+  "_updatedAt": "2026-12-14T01:44:28.430Z"
 }
