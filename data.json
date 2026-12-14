@@ -517,8 +517,7 @@
     },
     "2026-12-14": {
       "creatina_0": true,
-      "sono_0": true,
-      "agua_0": true
+      "sono_0": true
     }
   },
   "suplementos": {
@@ -1481,6 +1480,13 @@
           "icon": "🥤",
           "ml": 250,
           "effective": 213
+        },
+        {
+          "id": "agua-1797277136758",
+          "name": "Outra bebida",
+          "icon": "🍹",
+          "ml": 250,
+          "effective": 188
         }
       ]
     }
@@ -1489,7 +1495,7 @@
   "aguaHist": [
     {
       "date": "14/12/2026",
-      "ml": 926,
+      "ml": 1114,
       "meta": 2500
     },
     {
@@ -1670,5 +1676,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-14T19:30:23.734Z"
+  "_updatedAt": "2026-12-14T19:38:59.275Z"
 }
