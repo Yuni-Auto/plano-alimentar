@@ -520,7 +520,9 @@
     },
     "2026-12-14": {
       "creatina_0": true,
-      "sono_0": true
+      "sono_0": true,
+      "proteina_0": true,
+      "agua_0": true
     }
   },
   "suplementos": {
@@ -1703,5 +1705,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-14T22:28:13.986Z"
+  "_updatedAt": "2026-12-14T22:28:22.153Z"
 }
