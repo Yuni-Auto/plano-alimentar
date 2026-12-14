@@ -508,7 +508,8 @@
       "creatina_3": true,
       "creatina_2": true,
       "creatina_1": true,
-      "creatina_0": true
+      "creatina_0": true,
+      "oracao_6": true
     }
   },
   "suplementos": {
@@ -1643,5 +1644,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-14T01:44:55.470Z"
+  "_updatedAt": "2026-12-14T01:45:00.053Z"
 }
