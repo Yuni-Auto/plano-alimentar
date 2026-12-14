@@ -1600,7 +1600,11 @@
         "ter-alm": true,
         "ter-jan": true,
         "qua-alm": true,
-        "qua-jan": true
+        "qua-jan": true,
+        "qui-alm": true,
+        "qui-jan": true,
+        "sex-alm": true,
+        "sex-jan": true
       }
     },
     "alimentosRecentes": [
@@ -1614,5 +1618,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-14T01:43:46.670Z"
+  "_updatedAt": "2026-12-14T01:43:52.187Z"
 }
