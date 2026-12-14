@@ -503,7 +503,12 @@
       "proteina_5": true,
       "sono_6": true,
       "alim_6": true,
-      "agua_6": true
+      "agua_6": true,
+      "creatina_4": true,
+      "creatina_3": true,
+      "creatina_2": true,
+      "creatina_1": true,
+      "creatina_0": true
     }
   },
   "suplementos": {
@@ -1638,5 +1643,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-14T01:44:47.685Z"
+  "_updatedAt": "2026-12-14T01:44:55.470Z"
 }
