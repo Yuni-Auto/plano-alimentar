@@ -16,7 +16,7 @@
   "hist": [
     {
       "date": "14/12/2026",
-      "kcal": 1262
+      "kcal": 1412
     },
     {
       "date": "13/12/2026",
@@ -1664,6 +1664,16 @@
         "fora": true,
         "livre": false
       }
+    ],
+    "almoco": [
+      {
+        "id": "ext-almoco-1797297528052",
+        "name": "Trento (1 porção)",
+        "kcal": 150,
+        "checked": true,
+        "fora": true,
+        "livre": false
+      }
     ]
   },
   "pesoHist": [
@@ -1688,6 +1698,14 @@
   "treinoLog": {},
   "evolucao": {},
   "meusAlimentos": [
+    {
+      "nome": "Trento",
+      "porcao": "1 porção",
+      "g": 100,
+      "kcal": 150,
+      "cat": "Meus alimentos",
+      "semG": true
+    },
     {
       "nome": "Pão com queijo",
       "porcao": "1 porção",
@@ -1714,6 +1732,14 @@
     },
     "alimentosRecentes": [
       {
+        "nome": "Trento",
+        "porcao": "1 porção",
+        "g": 100,
+        "kcal": 150,
+        "cat": "Meus alimentos",
+        "semG": true
+      },
+      {
         "nome": "Pão com queijo",
         "porcao": "1 porção",
         "g": 100,
@@ -1739,5 +1765,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-15T01:18:21.421Z"
+  "_updatedAt": "2026-12-15T01:18:50.560Z"
 }
