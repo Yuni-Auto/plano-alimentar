@@ -1,18 +1,6 @@
 {
-  "checked": {
-    "cafe-1": 102,
-    "cafe-2": 60,
-    "cafe-3": 55,
-    "alm-1": 215,
-    "alm-2": 105,
-    "alm-3": 85,
-    "alm-4": 65,
-    "lt-2": 200,
-    "lt-5": 30,
-    "lm-1": 75,
-    "jan-3": 70
-  },
-  "checkedDate": "2026-12-14",
+  "checked": {},
+  "checkedDate": "2026-12-15",
   "hist": [
     {
       "date": "14/12/2026",
@@ -1656,28 +1644,7 @@
       "meta": 2500
     }
   ],
-  "extras": {
-    "jantar": [
-      {
-        "id": "ext-jantar-1797297082865",
-        "name": "Pão com queijo (1 porção)",
-        "kcal": 200,
-        "checked": true,
-        "fora": true,
-        "livre": false
-      }
-    ],
-    "almoco": [
-      {
-        "id": "ext-almoco-1797297528052",
-        "name": "Trento (1 porção)",
-        "kcal": 150,
-        "checked": true,
-        "fora": true,
-        "livre": false
-      }
-    ]
-  },
+  "extras": {},
   "pesoHist": [
     {
       "date": "13/12/2026",
@@ -1767,5 +1734,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-15T01:36:18.139Z"
+  "_updatedAt": "2026-12-15T12:59:48.271Z"
 }
