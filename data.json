@@ -520,7 +520,6 @@
       "creatina_0": true,
       "sono_0": true,
       "proteina_0": true,
-      "agua_0": true,
       "treino_0": true,
       "alim_0": true
     }
@@ -1516,6 +1515,13 @@
           "icon": "🥤",
           "ml": 250,
           "effective": 213
+        },
+        {
+          "id": "agua-1797297498913",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 250,
+          "effective": 250
         }
       ]
     }
@@ -1524,7 +1530,7 @@
   "aguaHist": [
     {
       "date": "14/12/2026",
-      "ml": 1827,
+      "ml": 2077,
       "meta": 2500
     },
     {
@@ -1733,5 +1739,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-15T01:18:09.422Z"
+  "_updatedAt": "2026-12-15T01:18:21.421Z"
 }
