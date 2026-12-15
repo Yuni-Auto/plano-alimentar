@@ -522,7 +522,8 @@
       "proteina_0": true,
       "treino_0": true,
       "alim_0": true,
-      "agua_0": true
+      "agua_0": true,
+      "oracao_0": true
     }
   },
   "suplementos": {
@@ -1766,5 +1767,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-15T01:19:13.654Z"
+  "_updatedAt": "2026-12-15T01:32:15.125Z"
 }
