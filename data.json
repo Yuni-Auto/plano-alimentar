@@ -1685,6 +1685,44 @@
     }
   ],
   "extrasRaw": {
+    "rotina": {
+      "escritorio": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "pos": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "treino": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "influencer": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
     "marmitasPrep2": {
       "2026-12-14": {
         "seg-alm": true,
@@ -1734,5 +1772,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-15T12:59:48.271Z"
+  "_updatedAt": "2026-12-15T12:59:56.175Z"
 }
