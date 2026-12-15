@@ -16,7 +16,7 @@
   "hist": [
     {
       "date": "14/12/2026",
-      "kcal": 1062
+      "kcal": 1262
     },
     {
       "date": "13/12/2026",
@@ -1646,7 +1646,18 @@
       "meta": 2500
     }
   ],
-  "extras": {},
+  "extras": {
+    "jantar": [
+      {
+        "id": "ext-jantar-1797297082865",
+        "name": "Pão com queijo (1 porção)",
+        "kcal": 200,
+        "checked": true,
+        "fora": true,
+        "livre": false
+      }
+    ]
+  },
   "pesoHist": [
     {
       "date": "13/12/2026",
@@ -1668,7 +1679,16 @@
   "pesoMeta": 65,
   "treinoLog": {},
   "evolucao": {},
-  "meusAlimentos": [],
+  "meusAlimentos": [
+    {
+      "nome": "Pão com queijo",
+      "porcao": "1 porção",
+      "g": 100,
+      "kcal": 200,
+      "cat": "Meus alimentos",
+      "semG": true
+    }
+  ],
   "extrasRaw": {
     "marmitasPrep2": {
       "2026-12-14": {
@@ -1685,6 +1705,14 @@
       }
     },
     "alimentosRecentes": [
+      {
+        "nome": "Pão com queijo",
+        "porcao": "1 porção",
+        "g": 100,
+        "kcal": 200,
+        "cat": "Meus alimentos",
+        "semG": true
+      },
       {
         "nome": "Hambúrguer artesanal",
         "porcao": "1 unidade",
@@ -1703,5 +1731,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-15T01:10:27.269Z"
+  "_updatedAt": "2026-12-15T01:11:25.377Z"
 }
