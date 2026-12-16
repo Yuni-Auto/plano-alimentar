@@ -1,16 +1,6 @@
 {
-  "checked": {
-    "cafe-1": 102,
-    "cafe-2": 60,
-    "cafe-3": 55,
-    "lm-1": 75,
-    "alm-1": 215,
-    "alm-2": 105,
-    "alm-3": 85,
-    "alm-4": 65,
-    "lt-2": 200
-  },
-  "checkedDate": "2026-12-15",
+  "checked": {},
+  "checkedDate": "2026-12-16",
   "hist": [
     {
       "date": "15/12/2026",
@@ -1708,28 +1698,7 @@
       "meta": 2500
     }
   ],
-  "extras": {
-    "almoco": [
-      {
-        "id": "ext-almoco-1797381368873",
-        "name": "Trento (1 porção)",
-        "kcal": 150,
-        "checked": true,
-        "fora": true,
-        "livre": false
-      }
-    ],
-    "jantar": [
-      {
-        "id": "ext-jantar-1797381412188",
-        "name": "Wafer Oreo Cobertura Chocolate Branco E Biscoito Lacta Bis Xtra · BIS (1 porção (45g))",
-        "kcal": 237,
-        "checked": true,
-        "fora": true,
-        "livre": false
-      }
-    ]
-  },
+  "extras": {},
   "pesoHist": [
     {
       "date": "13/12/2026",
@@ -1865,5 +1834,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-16T00:37:16.290Z"
+  "_updatedAt": "2026-12-16T16:50:20.915Z"
 }
