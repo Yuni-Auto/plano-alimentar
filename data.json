@@ -13,7 +13,7 @@
   "hist": [
     {
       "date": "15/12/2026",
-      "kcal": 762
+      "kcal": 912
     },
     {
       "date": "14/12/2026",
@@ -1705,7 +1705,18 @@
       "meta": 2500
     }
   ],
-  "extras": {},
+  "extras": {
+    "almoco": [
+      {
+        "id": "ext-almoco-1797381368873",
+        "name": "Trento (1 porção)",
+        "kcal": 150,
+        "checked": true,
+        "fora": true,
+        "livre": false
+      }
+    ]
+  },
   "pesoHist": [
     {
       "date": "13/12/2026",
@@ -1833,5 +1844,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-16T00:35:58.276Z"
+  "_updatedAt": "2026-12-16T00:36:11.381Z"
 }
