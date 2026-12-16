@@ -516,7 +516,6 @@
       "alim_0": true,
       "agua_0": true,
       "oracao_0": true,
-      "agua_1": true,
       "cardio_1": true,
       "sono_1": true,
       "oracao_1": true
@@ -1536,6 +1535,20 @@
           "icon": "☕",
           "ml": 250,
           "effective": 213
+        },
+        {
+          "id": "agua-1797381326890",
+          "name": "Água",
+          "icon": "💧",
+          "ml": 250,
+          "effective": 250
+        },
+        {
+          "id": "agua-1797381330938",
+          "name": "Refrigerante",
+          "icon": "🥤",
+          "ml": 500,
+          "effective": 425
         }
       ]
     }
@@ -1544,7 +1557,7 @@
   "aguaHist": [
     {
       "date": "15/12/2026",
-      "ml": 463,
+      "ml": 1138,
       "meta": 2500
     },
     {
@@ -1801,5 +1814,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-16T00:35:18.101Z"
+  "_updatedAt": "2026-12-16T00:35:33.443Z"
 }
