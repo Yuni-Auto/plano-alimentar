@@ -14,7 +14,7 @@
   "hist": [
     {
       "date": "15/12/2026",
-      "kcal": 1112
+      "kcal": 1349
     },
     {
       "date": "14/12/2026",
@@ -1716,6 +1716,16 @@
         "fora": true,
         "livre": false
       }
+    ],
+    "jantar": [
+      {
+        "id": "ext-jantar-1797381412188",
+        "name": "Wafer Oreo Cobertura Chocolate Branco E Biscoito Lacta Bis Xtra · BIS (1 porção (45g))",
+        "kcal": 237,
+        "checked": true,
+        "fora": true,
+        "livre": false
+      }
     ]
   },
   "pesoHist": [
@@ -1812,6 +1822,14 @@
     },
     "alimentosRecentes": [
       {
+        "nome": "Wafer Oreo Cobertura Chocolate Branco E Biscoito Lacta Bis Xtra · BIS",
+        "porcao": "1 porção (45g)",
+        "g": 45,
+        "kcal": 237,
+        "cat": "Produtos de marca",
+        "semG": false
+      },
+      {
         "nome": "Trento",
         "porcao": "1 porção",
         "g": 100,
@@ -1845,5 +1863,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-16T00:36:14.445Z"
+  "_updatedAt": "2026-12-16T00:36:54.697Z"
 }
