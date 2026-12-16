@@ -524,7 +524,8 @@
       "oracao_0": true,
       "cardio_1": true,
       "sono_1": true,
-      "oracao_1": true
+      "oracao_1": true,
+      "agua_1": true
     }
   },
   "suplementos": {
@@ -1863,5 +1864,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-16T00:36:54.697Z"
+  "_updatedAt": "2026-12-16T00:36:59.490Z"
 }
