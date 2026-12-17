@@ -519,7 +519,8 @@
       "alim_1": true,
       "sono_2": true,
       "alim_2": true,
-      "proteina_2": true
+      "proteina_2": true,
+      "agua_2": true
     }
   },
   "suplementos": {
@@ -1837,5 +1838,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-17T11:05:08.429Z"
+  "_updatedAt": "2026-12-17T11:31:03.895Z"
 }
