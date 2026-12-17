@@ -520,7 +520,10 @@
       "sono_2": true,
       "alim_2": true,
       "proteina_2": true,
-      "agua_2": true
+      "agua_2": true,
+      "treino_2": true,
+      "cardio_2": true,
+      "oracao_2": true
     }
   },
   "suplementos": {
@@ -1838,5 +1841,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-17T11:31:03.895Z"
+  "_updatedAt": "2026-12-17T11:31:09.297Z"
 }
