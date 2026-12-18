@@ -1,6 +1,6 @@
 {
   "checked": {},
-  "checkedDate": "2026-12-17",
+  "checkedDate": "2026-12-18",
   "hist": [
     {
       "date": "16/12/2026",
@@ -523,7 +523,12 @@
       "agua_2": true,
       "treino_2": true,
       "cardio_2": true,
-      "oracao_2": true
+      "oracao_2": true,
+      "alim_3": true,
+      "proteina_3": true,
+      "agua_3": true,
+      "creatina_4": true,
+      "treino_3": true
     }
   },
   "suplementos": {
@@ -1841,5 +1846,5 @@
       }
     ]
   },
-  "_updatedAt": "2026-12-17T19:20:11.232Z"
+  "_updatedAt": "2026-12-18T11:16:37.700Z"
 }
